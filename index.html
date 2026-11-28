@@ -673,10 +673,15 @@ function pn(m,delay,gain){try{const c=acx(),t=c.currentTime+(delay||0),g=c.creat
 function play(d){const s=d+2;pn(12*(4+Math.floor(s/7)+1)+SEMI[s%7],0,.75)}
 function playChord(c,arp){[0,c.q?3:4,7].forEach((iv,k)=>pn(60+c.r+iv,arp?k*.4:0,.6))}
 function playMidi(ms,delay){ms.forEach(m=>pn(m,delay||0,ms.length>1?.5:.8))}
-const MUS=new Audio('sounds/menu.mp3');MUS.loop=true;MUS.preload='auto';MUS.volume=.45;
+let musBuf=null,musSrc=null,musGain=null,musLoading=false,musWant=false;
+function musLoad(){if(musBuf||musLoading)return;musLoading=true;fetch('sounds/menu.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>acx().decodeAudioData(a)).then(b=>{musBuf=b;musLoading=false;if(musWant)musStart()}).catch(()=>{musLoading=false})}
+function musStart(){if(!musBuf)return;const c=acx();if(musSrc){musGain.gain.cancelScheduledValues(c.currentTime);musGain.gain.setTargetAtTime(.45,c.currentTime,.15);return}
+  musGain=c.createGain();musGain.gain.value=0;musSrc=c.createBufferSource();musSrc.buffer=musBuf;musSrc.loop=true;musSrc.connect(musGain);musGain.connect(c.destination);musSrc.start();musGain.gain.setTargetAtTime(.45,c.currentTime,.3)}
+function musStop(){if(!musSrc)return;const c=ac,s=musSrc,g=musGain;musSrc=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.12);setTimeout(()=>{try{s.stop()}catch(e){}s.disconnect();g.disconnect()},500)}
+try{if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}
 let muOn=true,muFade=0;try{muOn=localStorage.getItem('mus')!='0'}catch(e){}
 function muTo(v,done){clearInterval(muFade);muFade=setInterval(()=>{const d=v-MUS.volume;if(Math.abs(d)<.05){MUS.volume=v;clearInterval(muFade);if(done)done()}else MUS.volume=Math.max(0,Math.min(1,MUS.volume+Math.sign(d)*.05))},40)}
-function musicSync(id){const want=(id=='menu'||id=='gi')&&muOn&&!document.hidden;if(want){MUS.play().then(()=>muTo(.45)).catch(()=>{})}else if(!MUS.paused)muTo(0,()=>MUS.pause())}
+function musicSync(id){musWant=(id=='menu'||id=='gi')&&muOn&&!document.hidden;if(musWant){musLoad();musStart()}else musStop()}
 const inMenu=()=>!$('menu').classList.contains('hide')||!$('gi').classList.contains('hide');
 function muTog(){muOn=!muOn;try{localStorage.setItem('mus',muOn?'1':'0')}catch(e){}$('mu').classList.toggle('off',!muOn);musicSync(inMenu()?'menu':'x')}
 $('mu').classList.toggle('off',!muOn);
