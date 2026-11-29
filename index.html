@@ -125,6 +125,51 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 #ga{width:min(58%,220px);aspect-ratio:1/1.1;border-radius:22px;border:4px solid #1d1a24;overflow:hidden;position:relative}#ga svg{position:absolute;inset:0;width:100%;height:100%}
 #gp{width:80%;max-width:300px;padding:12px;border-radius:999px;background:#329fa9;color:#fbc65d;font-size:2rem;font-weight:600;letter-spacing:.05em;box-shadow:0 5px 0 #23737a}
 #gb{margin:20px 0 28px;flex:none;background:#e0907a;color:#fff;padding:12px 46px;border-radius:16px;font-size:1.2rem;font-weight:800;box-shadow:0 5px 0 #b86b57}
+#pe{position:fixed;inset:0;z-index:5;background:linear-gradient(#7fd3ff,#d6f2ff);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+#pe>*{width:100%;max-width:480px}
+#pe .cl{position:absolute;opacity:.85;pointer-events:none;width:120px;left:6%;top:14%}
+#pe .cl.b{left:auto;right:4%;top:30%;width:90px}
+#pet{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px;position:relative}
+#peh{font-size:1.6rem;display:flex;gap:2px;filter:drop-shadow(0 2px 0 #0003)}
+#pea{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 14px;position:relative}
+#peb{position:relative;background:#fff;color:#2b2430;border:4px solid #1d1a24;border-radius:22px;padding:10px 16px;font-weight:800;font-size:1.08rem;line-height:1.5;text-align:center;min-height:3.4em;display:flex;align-items:center;justify-content:center;max-width:340px;width:92%;box-shadow:0 5px 0 #0002}
+#peb::before{content:'';position:absolute;left:50%;bottom:-18px;margin-left:-12px;border:12px solid transparent;border-top-color:#1d1a24;border-bottom:0}
+#peb::after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#pbird{width:min(56vw,230px);max-height:100%;height:auto;display:block;overflow:visible;transform-origin:50% 100%;flex:0 1 auto;min-height:0}
+#pbird .hd,#pbird .wl,#pbird .wr,#pbird .lb,#pbird .ft{transform-box:fill-box}
+#pbird .hd{transform-origin:50% 100%}#pbird .wl,#pbird .wr{transform-origin:50% 8%}#pbird .ft{transform-origin:center;opacity:0}
+#pbird .sp,#pbird .tg{display:none}#pbird .mo{opacity:0}
+#pbird.sing .hd{animation:pebob .32s ease-out}
+#pbird.sing .lb{animation:pebk .32s ease-out}
+#pbird.sing .mo{opacity:1}
+#pbird.happy{animation:pehop .7s ease-in-out 2}
+#pbird.happy .wl{animation:pefl .18s linear 8}
+#pbird.happy .wr{animation:pefr .18s linear 8}
+#pbird.happy .mo{opacity:1}#pbird.happy .lb{transform:translateY(9px)}
+#pbird.dizzy{animation:pewob 1.4s ease-in-out}
+#pbird.dizzy .pup{display:none}#pbird.dizzy .sp,#pbird.dizzy .tg{display:block}
+#pbird.dizzy .mo{opacity:1}#pbird.dizzy .lb{transform:translateY(10px)}
+#pbird.dizzy .ft{animation:pefea 1.2s ease-out}
+@keyframes pebob{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-7px) rotate(-4deg)}}
+@keyframes pebk{0%,100%{transform:translateY(0)}40%{transform:translateY(11px)}}
+@keyframes pehop{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-26px) rotate(-5deg)}50%{transform:translateY(0)}75%{transform:translateY(-18px) rotate(5deg)}}
+@keyframes pefl{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
+@keyframes pefr{0%,100%{transform:rotate(0)}50%{transform:rotate(30deg)}}
+@keyframes pewob{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}60%{transform:rotate(10deg)}}
+@keyframes pefea{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),110px) rotate(220deg)}}
+#pep{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:6px 14px;min-height:34px;position:relative}
+#pep i{width:16px;height:16px;border-radius:50%;background:#fff8;border:3px solid #1d1a24;transition:transform .12s}
+#pep i.d{background:#37b24d}#pep i.c{background:#fff;transform:scale(1.3)}
+#pezone{background:#6cbf5a;border-top:4px solid #1d1a24;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;gap:12px;align-items:center;position:relative}
+#pepad{direction:ltr;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:min(30vh,230px);width:100%}
+.ppad{flex:1;max-width:96px;border:4px solid #1d1a24;border-radius:18px 18px 8px 8px;color:#fff;font-size:1.35rem;font-weight:900;padding:8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-shadow:0 2px 0 #0006;box-shadow:0 6px 0 #0004;touch-action:manipulation;transition:filter .08s,transform .08s}
+.ppad small{font-size:.8rem;font-weight:700;opacity:.9}
+.ppad.lit{filter:brightness(1.3) saturate(1.1);transform:translateY(5px);box-shadow:0 1px 0 #0004,0 0 0 6px #fffa}
+#pepad.lk .ppad{pointer-events:none}
+#pere{display:flex;align-items:center;gap:6px;font-size:1rem;padding:8px 18px}
+#pere:disabled{opacity:.5}
+@media (max-height:640px){#pbird{width:min(40vw,170px)}#peb{min-height:2.8em;font-size:.95rem}#pepad{height:26vh}}
+@media (prefers-reduced-motion:reduce){#pbird,#pbird *{animation:none!important}.ppad{transition:none}}
 </style>
 </head>
 <body>
@@ -162,6 +207,9 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
   </div>
   <h2 class="sec" id="s1">1 Player</h2>
   <div class="grid">
+    <div class="gc" style="background:#fab005" onclick="start('echo')">
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></svg>
+      <em>Kids</em><b>Parrot Echo</b></div>
     <div class="gc" style="background:#00b8f0" onclick="start('solo',false)">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#1d1a24"><ellipse cx="40" cy="88" rx="13" ry="9"/><ellipse cx="85" cy="64" rx="13" ry="9"/><ellipse cx="130" cy="48" rx="13" ry="9"/></g><circle cx="150" cy="150" r="30" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 150V130M150 150l14 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
       <b>Note Sprint</b></div>
@@ -217,6 +265,49 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 <div id="gi" class="hide"><div id="gh"><b id="gt"></b></div><div id="gc"><p id="gd"></p><div id="ga"></div><button id="gp">PLAY</button></div><button id="gb">Back</button></div>
 <div id="hm" class="hide"><div class="hh"><b id="ht"></b><button class="pill" onclick="exitGame()">EXIT</button></div><div id="hi"></div><div class="hcard" id="hc"><svg id="hs" viewBox="0 0 320 240" onpointerdown="hTap(event)"></svg></div><div id="hv"></div><div id="ha"></div><div id="hr"></div></div>
 <div id="chd" class="hide"><div id="ct"></div><div id="cs"></div><div id="cx"></div><div id="cm"><span class="pill" id="csc"></span><button class="pill" onclick="exitGame()">EXIT</button></div></div>
+<div id="pe" class="hide">
+  <svg class="cl" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg>
+  <svg class="cl b" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg>
+  <div id="pet"><button class="pill" onclick="exitGame()">EXIT</button><span id="peh"></span><span class="pill" id="pes"></span></div>
+  <div id="pea">
+    <div id="peb" role="status"></div>
+    <svg id="pbird" viewBox="0 0 220 262" aria-hidden="true">
+      <g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="94" cy="234" rx="9" ry="22" fill="#ff5f57" transform="rotate(12 94 234)"/>
+        <ellipse cx="110" cy="238" rx="9" ry="22" fill="#00b8f0"/>
+        <ellipse cx="126" cy="234" rx="9" ry="22" fill="#ffd23f" transform="rotate(-12 126 234)"/>
+        <rect x="22" y="204" width="176" height="16" rx="8" fill="#9c6b3a"/>
+        <g class="bd">
+          <ellipse cx="110" cy="140" rx="58" ry="62" fill="#37b24d"/>
+          <ellipse cx="110" cy="156" rx="36" ry="42" fill="#ffe066" stroke="none"/>
+          <ellipse cx="94" cy="203" rx="11" ry="7" fill="#ff9f1c"/><ellipse cx="126" cy="203" rx="11" ry="7" fill="#ff9f1c"/>
+          <path class="wl" d="M58 112Q22 140 34 192Q64 186 72 150Z" fill="#2b8a3e"/>
+          <path class="wr" d="M162 112Q198 140 186 192Q156 186 148 150Z" fill="#2b8a3e"/>
+        </g>
+        <g class="hd">
+          <path d="M88 48Q74 16 90 8Q100 24 98 48Z" fill="#ff5f57"/>
+          <path d="M106 44Q104 8 122 4Q128 24 118 46Z" fill="#ff9f1c"/>
+          <path d="M124 50Q140 26 156 32Q148 50 134 60Z" fill="#ffd23f"/>
+          <circle cx="110" cy="84" r="46" fill="#37b24d"/>
+          <ellipse cx="70" cy="100" rx="9" ry="6" fill="#ff8fab" stroke="none"/><ellipse cx="150" cy="100" rx="9" ry="6" fill="#ff8fab" stroke="none"/>
+          <circle cx="92" cy="78" r="17" fill="#fff"/><circle cx="128" cy="78" r="17" fill="#fff"/>
+          <circle class="pup" cx="97" cy="83" r="7" fill="#1d1a24" stroke="none"/><circle class="pup" cx="123" cy="83" r="7" fill="#1d1a24" stroke="none"/>
+          <path class="sp" d="M92 78a2 2 0 0 1 4 0a4.5 4.5 0 0 1-9 0a7 7 0 0 1 14 0a9.5 9.5 0 0 1-19 0" fill="none" stroke-width="3"/>
+          <path class="sp" d="M128 78a2 2 0 0 1 4 0a4.5 4.5 0 0 1-9 0a7 7 0 0 1 14 0a9.5 9.5 0 0 1-19 0" fill="none" stroke-width="3"/>
+          <ellipse class="mo" cx="110" cy="124" rx="13" ry="9" fill="#5c1a1a" stroke="none"/>
+          <g class="lb"><path d="M98 120Q110 126 122 120Q120 138 110 140Q100 138 98 120Z" fill="#f08c00"/><path class="tg" d="M103 130q7 20 14 0z" fill="#ff6b81"/></g>
+          <path d="M88 96Q110 76 132 96Q134 114 110 124Q86 114 88 96Z" fill="#ff9f1c"/>
+          <circle cx="104" cy="98" r="2" fill="#1d1a24" stroke="none"/><circle cx="116" cy="98" r="2" fill="#1d1a24" stroke="none"/>
+        </g>
+        <ellipse class="ft" cx="70" cy="60" rx="5" ry="12" fill="#ff5f57" style="--dx:-60px"/>
+        <ellipse class="ft" cx="150" cy="56" rx="5" ry="12" fill="#ffd23f" style="--dx:56px"/>
+        <ellipse class="ft" cx="110" cy="40" rx="5" ry="12" fill="#00b8f0" style="--dx:8px"/>
+      </g>
+    </svg>
+  </div>
+  <div id="pep"></div>
+  <div id="pezone"><div id="pepad"></div><button id="pere" class="pill" onclick="peRep()">🔊 Listen again</button></div>
+</div>
 <div id="over" class="hide card res"></div>
 </main>
 
@@ -489,12 +580,12 @@ function tugQ(){
 }
 function rend(){$('trk').innerHTML=Array.from({length:2*TN+1},(_,j)=>{const k=j-TN;return `<i style="background:${k<0?'#00c2f0':k>0?'#ff5f57':'#fff'};opacity:${k==st.m?1:.5}">${k==st.m?'<u></u>':Math.abs(k)==TN?'🏁':''}</i>`}).join('')}
 function push(q){st.m+=q?-1:1;rend();if(Math.abs(st.m)>=TN)st.out=[1,1]}
-function show(id){['menu','game','duel','mem','chd','hm','gi','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
-function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true}
+function show(id){['menu','game','duel','mem','chd','hm','gi','pe','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
+function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true;peStop()}
 function exitGame(){stop();st=null;show('menu')}
 
 let lastGame=['solo',false];
-function start(mode,ear,sym){lastGame=[mode,ear,sym];if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');
+function start(mode,ear,sym){lastGame=[mode,ear,sym];if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();
   $('keys').innerHTML=sym?'':keyHtml(0);$('keys').classList.toggle('w2',!!sym);
   $('dk0').innerHTML=mode=='tug'?'':keyHtml(0);$('dk1').innerHTML=mode=='tug'?'':keyHtml(1);['dk0','dk1'].forEach(id=>$(id).classList.toggle('w2',mode=='tug'));
   stop();
@@ -716,6 +807,67 @@ $('gp').onclick=()=>Function(GO)();$('gb').onclick=()=>show('menu');
 function clk(){try{const c=acx(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(1100,t);o.frequency.exponentialRampToValueAtTime(520,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08)}catch(e){}}
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.gc,.tabs button,.lang button,#gp,#gb,#over button,#dgo,#hr .big'))clk()});
 document.addEventListener('pointerdown',()=>{try{acx();loadSamples()}catch(e){}},{once:true});
+/* ===== Parrot Echo (kids) ===== */
+Object.assign(TRD,{'Parrot Echo':'طوطی مقلد','Kids':'کودکان','Listen again':'دوباره گوش بده'});
+GI.set("start('echo')",['Pico the parrot sings a short tune. Listen, then copy it by tapping the coloured bars. Low notes are short, high notes are tall! Every round the tune grows by one note. You have 3 hearts.','پیکوی طوطی یه آهنگ کوتاه می‌خونه. خوب گوش کن و با لمس نوارهای رنگی تکرارش کن. نت‌های بم کوتاه‌ترن و نت‌های زیر بلندترن! هر دور آهنگ یه نت بلندتر می‌شه. ۳ تا قلب داری.']);
+var pe=null,peT=[];
+const PE_N=['Do','Re','Mi','Fa','Sol'],PE_L=['C','D','E','F','G'],PE_M=[60,62,64,65,67],PE_C=['#ff5f57','#ff9f1c','#ffd23f','#37b24d','#00b8f0'],PE_MAX=10;
+const pL=(e,f)=>LANG=='fa'?f:e,pPick=a=>a[Math.floor(Math.random()*a.length)];
+const PE_OK=[['Squawk! Perfect!','You are a music star!','My feathers are tingling!','That tune was tweet-tastic!','Wow! Again, again!'],['قاقا! عالی بود!','تو یه ستاره‌ی موسیقی هستی!','پرهای من از خوشحالی سیخ شد!','این آهنگ حرف نداشت!','آفرین! خیلی خوب بود!']];
+const PE_BAD=[['Oopsie! My beak tripped!','Whoa, I am dizzy!','Not quite! Listen again.','Even parrots make mistakes!','Tweet-tweet... try again!'],['اوپس! منقارم لیز خورد!','وای، سرم گیج رفت!','نزدیک بود! دوباره گوش بده.','طوطی‌ها هم گاهی اشتباه می‌کنن!','جیک‌جیک... دوباره امتحان کن!']];
+const peSay=t=>{const b=$('peb');b.dir=LANG=='fa'?'rtl':'ltr';b.textContent=t};
+function peAt(f,ms){peT.push(setTimeout(f,ms))}
+function peStop(){(peT||[]).forEach(clearTimeout);peT=[]}
+function peBird(c,ms){const b=$('pbird');b.classList.remove('sing','happy','dizzy');void b.getBoundingClientRect();b.classList.add(c);peAt(()=>b.classList.remove(c),ms)}
+function peLock(on){$('pepad').classList.toggle('lk',on);$('pere').disabled=on}
+function peChirp(ok){try{const c=acx(),t=c.currentTime;
+  const bl=(f1,f2,s,d,type,g)=>{const o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t+s);o.frequency.exponentialRampToValueAtTime(f2,t+s+d);v.gain.setValueAtTime(.0001,t+s);v.gain.exponentialRampToValueAtTime(g,t+s+.02);v.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(v);v.connect(c.destination);o.start(t+s);o.stop(t+s+d+.03)};
+  if(ok){bl(900,1700,0,.09,'sine',.2);bl(1200,2200,.12,.09,'sine',.2);bl(1500,2600,.24,.14,'sine',.18)}
+  else{bl(420,110,0,.5,'sawtooth',.14);bl(300,90,.05,.5,'triangle',.1)}}catch(e){}}
+function peHud(){$('peh').innerHTML='❤'.repeat(pe.lives)+(pe.lives<3?'<span style="opacity:.3">'+'❤'.repeat(3-pe.lives)+'</span>':'');$('pes').innerHTML='⭐ '+pe.stars}
+function peDots(){$('pep').innerHTML=pe.seq.map((k,i)=>`<i class="${i<pe.pos?'d':i==pe.pos&&pe.phase=='play'?'c':''}"></i>`).join('')}
+function peBuild(){$('pepad').innerHTML=Array.from({length:pe.n},(_,i)=>`<button class="ppad" data-k="${i}" aria-label="${PE_N[i]} (${PE_L[i]})" style="background:${PE_C[i]};height:${52+48*i/(pe.n-1)}%${i==2?';color:#2b2430;text-shadow:none':''}" onpointerdown="peTap(${i})">${PE_N[i]}<small>${PE_L[i]}</small></button>`).join('')}
+function peNote(k,bird){pn(PE_M[k],0,.85);const b=document.querySelector('.ppad[data-k="'+k+'"]');if(b){b.classList.add('lit');peAt(()=>b.classList.remove('lit'),300)}if(bird)peBird('sing',320)}
+function peStart(){
+  stop();st=null;let b=0;try{b=+localStorage.getItem('ne')||0}catch(e){}
+  pe={len:2,lives:3,stars:0,best:b,phase:'wait',seq:[],pos:0,n:3,first:true,again:false};
+  show('pe');peHud();peRound();
+}
+function peRound(){
+  const re=pe.again;pe.n=Math.min(5,3+Math.floor((pe.len-2)/2));
+  if(!re){pe.seq=[];for(let i=0;i<pe.len;i++){let k;do k=Math.floor(Math.random()*pe.n);while(i>0&&k==pe.seq[i-1]);pe.seq.push(k)}}
+  pe.again=false;pe.pos=0;pe.phase='listen';
+  peBuild();peDots();peLock(true);
+  peSay(pe.first?pL("Hi, I'm Pico! Copy my tune!",'سلام! من پیکوام. آهنگم رو تکرار کن!'):re?pL('Listen again!','دوباره گوش بده!'):pL('Listen to me!','خوب گوش کن!'));
+  pe.first=false;peAt(peSeq,1000);
+}
+function peSeq(){
+  pe.phase='listen';peLock(true);pe.pos=0;peDots();
+  const gap=pe.len>6?520:640;
+  pe.seq.forEach((k,i)=>peAt(()=>peNote(k,true),i*gap));
+  peAt(()=>{pe.phase='play';pe.pos=0;peDots();peSay(pL('Your turn!','نوبت توئه!'));peLock(false)},pe.seq.length*gap+300);
+}
+function peRep(){if(!pe||pe.phase!='play')return;peSay(pL('Listen again!','دوباره گوش بده!'));peSeq()}
+function peTap(k){
+  if(!pe||pe.phase!='play')return;
+  peNote(k,false);
+  if(pe.seq[pe.pos]==k){pe.pos++;peDots();if(pe.pos>=pe.seq.length)peWin()}else peMiss();
+}
+function peWin(){
+  pe.phase='between';peLock(true);pe.stars++;
+  if(pe.stars>pe.best){pe.best=pe.stars;try{localStorage.setItem('ne',pe.best)}catch(e){}}
+  peAt(()=>peChirp(1),250);peBird('happy',1500);peSay(pPick(PE_OK[LANG=='fa'?1:0]));peHud();
+  peAt(()=>{pe.len++;if(pe.len>PE_MAX)return peEnd(true);peRound()},1800);
+}
+function peMiss(){
+  pe.phase='between';peLock(true);pe.lives--;
+  peChirp(0);peBird('dizzy',1500);peSay(pPick(PE_BAD[LANG=='fa'?1:0]));peHud();
+  peAt(()=>{if(pe.lives<=0)return peEnd(false);pe.again=true;peRound()},2000);
+}
+function peEnd(win){
+  peStop();show('over');
+  $('over').innerHTML=`<p>${win?pL('You are a Parrot Master!','تو استاد طوطی‌ها شدی!'):'Game over!'}</p><b>${pe.stars}</b><p>Your score</p><p>🏆 Best: ${pe.best}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
+}
 setLang(LANG);
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
