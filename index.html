@@ -170,6 +170,53 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 #pere:disabled{opacity:.5}
 @media (max-height:640px){#pbird{width:min(40vw,170px)}#peb{min-height:2.8em;font-size:.95rem}#pepad{height:26vh}}
 @media (prefers-reduced-motion:reduce){#pbird,#pbird *{animation:none!important}.ppad{transition:none}}
+#mz{position:fixed;inset:0;z-index:5;background:linear-gradient(#5ec8ff,#d9f3ff);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+#mz>*{width:100%;max-width:480px}
+#mzt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px;position:relative;z-index:2}
+#mzh{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
+#mzh i{width:13px;height:13px;border-radius:50%;background:#fff8;border:3px solid #1d1a24;transition:transform .12s}
+#mzh i.d{background:#37b24d}#mzh i.x{background:#ff5f57}#mzh i.c{background:#fff;transform:scale(1.35)}
+#mzb{position:relative;z-index:2;background:#fff;color:#2b2430;border:4px solid #1d1a24;border-radius:22px;padding:8px 14px;font-weight:800;font-size:1.02rem;line-height:1.5;text-align:center;min-height:3.3em;display:flex;align-items:center;justify-content:center;white-space:pre-line;max-width:350px;width:92%;margin:0 auto 12px;box-shadow:0 5px 0 #0002}
+#mzb::before{content:'';position:absolute;left:50%;bottom:-18px;margin-left:-12px;border:12px solid transparent;border-top-color:#1d1a24;border-bottom:0}
+#mzb::after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#mzw{--f:.5;--l:.5;--ch:150px;flex:1;min-height:0;position:relative;width:100%;max-width:480px;overflow:hidden}
+#mzw::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7%;background:#6cbf5a;border-top:4px solid #1d1a24}
+#mzw .sun{position:absolute;right:8%;top:3%;width:64px}
+#mzw .cl{position:absolute;opacity:.9;pointer-events:none}
+#mzw.nt *{transition:none!important}
+#mzl{position:absolute;left:0;right:0;border-top:4px dashed #fff;opacity:0;bottom:calc(var(--l)*(100% - var(--ch)) + var(--ch)/2 + 7%);transition:opacity .3s}
+#mzw.rev #mzl{opacity:.9}
+#mzm{position:absolute;right:12px;top:14%;bottom:9%;width:14px;border-radius:8px;border:3px solid #1d1a24;background:linear-gradient(#ffe066,#ff9f1c 40%,#37b24d)}
+#mzd{position:absolute;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #1d1a24;bottom:calc(var(--f)*(100% - 22px));transition:bottom .9s cubic-bezier(.3,1.3,.5,1)}
+#mzcat{position:absolute;width:128px;height:var(--ch);left:calc(50% - 64px);bottom:calc(var(--f)*(100% - var(--ch) - 7%) + 7%);transition:bottom .9s cubic-bezier(.3,1.3,.5,1);overflow:visible;transform-origin:50% 60%}
+#mzcat .fl,#mzcat .hap,#mzcat .sp,#mzcat .mo,#mzcat .st{display:none}
+#mzcat .pr{transform-box:fill-box;transform-origin:center;animation:mzspin .22s linear infinite}
+#mzcat.sing .mo{display:block}#mzcat.sing .mw{display:none}
+#mzcat.sing{animation:mzbob .3s ease-out}
+#mzcat.fly .fl{display:block;animation:mzfl .12s linear infinite}
+#mzcat.goup{transform:rotate(-7deg)}#mzcat.godown{transform:rotate(7deg)}
+#mzcat.happy{animation:mzhop .6s ease-in-out 2}
+#mzcat.happy .hap,#mzcat.happy .mo{display:block}#mzcat.happy .pupil,#mzcat.happy .mw{display:none}
+#mzcat.bonk{animation:mzwob 1.4s ease-in-out}
+#mzcat.bonk .sp,#mzcat.bonk .st,#mzcat.bonk .mo{display:block}#mzcat.bonk .pupil,#mzcat.bonk .mw{display:none}
+#mzcat .st{transform-box:fill-box;transform-origin:center;animation:mzorb 1s linear infinite}
+@keyframes mzspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes mzfl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.8)}}
+@keyframes mzbob{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes mzhop{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-22px) rotate(-6deg)}75%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes mzwob{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg) translateY(8px)}45%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}}
+@keyframes mzorb{to{transform:rotate(360deg)}}
+#mzz{background:#6cbf5a;border-top:4px solid #1d1a24;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;gap:10px;align-items:center;position:relative;z-index:2}
+#mzz .bt{display:flex;gap:12px;width:100%}
+#mzz .bt button{flex:1;height:84px;border:4px solid #1d1a24;border-radius:20px;color:#fff;font-size:1.25rem;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-shadow:0 2px 0 #0006;box-shadow:0 6px 0 #0004;touch-action:manipulation}
+#mzz .bt button:active{transform:translateY(4px);box-shadow:0 2px 0 #0004}
+#mzz .bt button:disabled{opacity:.55}
+#mzu{background:#37b24d}#mzn{background:#7048e8}
+#mzz .bt svg{width:34px;height:30px}
+#mzr{display:flex;align-items:center;gap:6px;font-size:1rem;padding:6px 18px}
+#mzr:disabled{opacity:.5}
+@media (max-height:640px){#mzw{--ch:118px}#mzcat{width:100px;left:calc(50% - 50px)}#mzz .bt button{height:70px}#mzb{min-height:2.8em;font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){#mzcat,#mzcat *{animation:none!important}#mzcat,#mzd{transition:none}}
 </style>
 </head>
 <body>
@@ -210,6 +257,9 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
     <div class="gc" style="background:#fab005" onclick="start('echo')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></svg>
       <em>Kids</em><b>Parrot Echo</b></div>
+    <div class="gc" style="background:#20c997" onclick="start('cat')">
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g><circle cx="88" cy="102" r="5" fill="#1d1a24"/><circle cx="112" cy="102" r="5" fill="#1d1a24"/></svg>
+      <em>Kids</em><b>Rocket Cat</b></div>
     <div class="gc" style="background:#00b8f0" onclick="start('solo',false)">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#1d1a24"><ellipse cx="40" cy="88" rx="13" ry="9"/><ellipse cx="85" cy="64" rx="13" ry="9"/><ellipse cx="130" cy="48" rx="13" ry="9"/></g><circle cx="150" cy="150" r="30" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 150V130M150 150l14 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
       <b>Note Sprint</b></div>
@@ -307,6 +357,46 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
   </div>
   <div id="pep"></div>
   <div id="pezone"><div id="pepad"></div><button id="pere" class="pill" onclick="peRep()">🔊 Listen again</button></div>
+</div>
+<div id="mz" class="hide">
+  <div id="mzt"><button class="pill" onclick="exitGame()">EXIT</button><span id="mzh"></span><span class="pill" id="mzs"></span></div>
+  <div id="mzb" role="status"></div>
+  <div id="mzw">
+    <svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="14" fill="#ffd23f" stroke="#1d1a24" stroke-width="4"/><g stroke="#ffd23f" stroke-width="5" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M18 46l-6 6"/></g></svg>
+    <svg class="cl" style="left:6%;top:20%;width:96px" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg>
+    <svg class="cl" style="left:14%;top:58%;width:78px" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg>
+    <div id="mzl"></div>
+    <div id="mzm"><i id="mzd"></i></div>
+    <svg id="mzcat" viewBox="0 0 200 240" aria-hidden="true">
+      <g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <g class="fl"><path d="M64 198Q56 226 74 238Q92 226 84 198Z" fill="#ff9f1c"/><path d="M70 200Q66 218 74 228Q82 218 78 200Z" fill="#ffe066" stroke="none"/><path d="M116 198Q108 226 126 238Q144 226 136 198Z" fill="#ff9f1c"/><path d="M122 200Q118 218 126 228Q134 218 130 200Z" fill="#ffe066" stroke="none"/></g>
+        <path d="M142 156Q190 158 184 116Q180 96 162 104" fill="none" stroke-width="16"/><path d="M142 156Q190 158 184 116Q180 96 162 104" fill="none" stroke="#ff9f1c" stroke-width="8"/>
+        <rect x="62" y="176" width="28" height="24" rx="7" fill="#e03131"/><rect x="62" y="184" width="28" height="6" fill="#fff" stroke="none"/>
+        <rect x="110" y="176" width="28" height="24" rx="7" fill="#e03131"/><rect x="110" y="184" width="28" height="6" fill="#fff" stroke="none"/>
+        <ellipse cx="100" cy="140" rx="44" ry="46" fill="#ff9f1c"/>
+        <ellipse cx="100" cy="150" rx="27" ry="32" fill="#ffe8c2" stroke="none"/>
+        <ellipse cx="56" cy="140" rx="10" ry="16" fill="#ff9f1c"/><ellipse cx="144" cy="140" rx="10" ry="16" fill="#ff9f1c"/>
+        <path d="M58 58L50 20L88 44Z" fill="#ff9f1c"/><path d="M60 50L56 30L76 44Z" fill="#ff8fab" stroke="none"/>
+        <path d="M142 58L150 20L112 44Z" fill="#ff9f1c"/><path d="M140 50L144 30L124 44Z" fill="#ff8fab" stroke="none"/>
+        <circle cx="100" cy="86" r="46" fill="#ff9f1c"/>
+        <path d="M82 54L84 66M100 50V64M118 54L116 66" fill="none" stroke-width="3"/>
+        <ellipse cx="68" cy="102" rx="9" ry="6" fill="#ff8fab" stroke="none"/><ellipse cx="132" cy="102" rx="9" ry="6" fill="#ff8fab" stroke="none"/>
+        <circle cx="82" cy="86" r="14" fill="#fff"/><circle cx="118" cy="86" r="14" fill="#fff"/>
+        <circle class="pupil" cx="85" cy="88" r="7" fill="#1d1a24" stroke="none"/><circle class="pupil" cx="115" cy="88" r="7" fill="#1d1a24" stroke="none"/>
+        <path class="hap" d="M70 88Q82 72 94 88M106 88Q118 72 130 88" fill="none" stroke-width="5"/>
+        <path class="sp" d="M82 86a2 2 0 0 1 4 0a4.5 4.5 0 0 1-9 0a7 7 0 0 1 14 0a9.5 9.5 0 0 1-19 0M118 86a2 2 0 0 1 4 0a4.5 4.5 0 0 1-9 0a7 7 0 0 1 14 0a9.5 9.5 0 0 1-19 0" fill="none" stroke-width="3"/>
+        <path d="M93 100L107 100L100 108Z" fill="#ff6b81" stroke-width="3"/>
+        <path class="mw" d="M100 108V113M100 113Q92 122 85 113M100 113Q108 122 115 113" fill="none" stroke-width="3"/>
+        <ellipse class="mo" cx="100" cy="120" rx="11" ry="9" fill="#5c1a1a"/>
+        <path d="M64 100L36 94M64 108L36 112M136 100L164 94M136 108L164 112" fill="none" stroke-width="3"/>
+        <path d="M70 52Q100 14 130 52Z" fill="#3b5bdb"/><circle cx="100" cy="30" r="6" fill="#e03131" stroke-width="3"/>
+        <path d="M100 26V14" fill="none" stroke-width="3"/>
+        <ellipse class="pr" cx="100" cy="12" rx="26" ry="6" fill="#ffd23f"/>
+        <g class="st"><path d="M62 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23f" stroke-width="2.5"/><path d="M138 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23f" stroke-width="2.5"/><path d="M100 -6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23f" stroke-width="2.5"/></g>
+      </g>
+    </svg>
+  </div>
+  <div id="mzz"><div class="bt"><button id="mzu" onclick="mzAns(1)"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 3L31 26H3Z" fill="#fff" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/></svg>Higher</button><button id="mzn" onclick="mzAns(-1)"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 27L31 4H3Z" fill="#fff" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/></svg>Lower</button></div><button id="mzr" class="pill" onclick="mzRep()">🔊 Listen again</button></div>
 </div>
 <div id="over" class="hide card res"></div>
 </main>
@@ -580,12 +670,12 @@ function tugQ(){
 }
 function rend(){$('trk').innerHTML=Array.from({length:2*TN+1},(_,j)=>{const k=j-TN;return `<i style="background:${k<0?'#00c2f0':k>0?'#ff5f57':'#fff'};opacity:${k==st.m?1:.5}">${k==st.m?'<u></u>':Math.abs(k)==TN?'🏁':''}</i>`}).join('')}
 function push(q){st.m+=q?-1:1;rend();if(Math.abs(st.m)>=TN)st.out=[1,1]}
-function show(id){['menu','game','duel','mem','chd','hm','gi','pe','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
+function show(id){['menu','game','duel','mem','chd','hm','gi','pe','mz','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
 function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true;peStop()}
 function exitGame(){stop();st=null;show('menu')}
 
 let lastGame=['solo',false];
-function start(mode,ear,sym){lastGame=[mode,ear,sym];if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();
+function start(mode,ear,sym){lastGame=[mode,ear,sym];if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();
   $('keys').innerHTML=sym?'':keyHtml(0);$('keys').classList.toggle('w2',!!sym);
   $('dk0').innerHTML=mode=='tug'?'':keyHtml(0);$('dk1').innerHTML=mode=='tug'?'':keyHtml(1);['dk0','dk1'].forEach(id=>$(id).classList.toggle('w2',mode=='tug'));
   stop();
@@ -867,6 +957,70 @@ function peMiss(){
 function peEnd(win){
   peStop();show('over');
   $('over').innerHTML=`<p>${win?pL('You are a Parrot Master!','تو استاد طوطی‌ها شدی!'):'Game over!'}</p><b>${pe.stars}</b><p>Your score</p><p>🏆 Best: ${pe.best}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
+}
+/* ===== Rocket Cat (kids) ===== */
+Object.assign(TRD,{'Rocket Cat':'گربه‌ی موشکی','Higher':'بالاتر','Lower':'پایین‌تر'});
+GI.set("start('cat')",['Mishi the rocket cat hears two notes. Is the second note higher or lower than the first? Tap the green arrow for higher or the purple arrow for lower, then watch Mishi fly to the right place! High notes are up, low notes are down. 10 flights per game.','میشی گربه‌ی موشکی دو تا نت می‌شنوه. نت دوم بالاتره یا پایین‌تر از نت اول؟ فلش سبز رو برای بالاتر و فلش بنفش رو برای پایین‌تر بزن و ببین میشی کجا پرواز می‌کنه! نت‌های زیر بالا و نت‌های بم پایین‌ان. هر بازی ۱۰ پرواز داره.']);
+var mz=null;
+const MZ_S=[48,50,52,53,55,57,59,60,62,64,65,67,69,71,72,74,76,77,79,81,83],MZ_G=[7,6,6,5,5,4,3,3,2,2];
+const MZ_NM=[['Do','Re','Mi','Fa','Sol','La','Si'],['دو','ر','می','فا','سل','لا','سی']];
+const MZ_OK=[['Meow-velous!','You have super ears!','Purr-fect! Zoom zoom!','Wow, what a flight!','Meeeow! You are a star!'],['میییو! عالی بود!','تو گوش‌های جادویی داری!','ویییژ! آفرین!','چه پروازی بود!','میو میو! تو ستاره‌ای!']];
+const MZ_BAD=[['Oops! Mishi bonked his head!','Whoa! Dizzy kitty!','Meow-ch! Listen closer!','Oopsie! Wrong way, kitty!','Hee hee! Try the next one!'],['اوپس! میشی سرش خورد!','وای! گربه گیج شد!','میو! دقیق‌تر گوش کن!','اوپس! اشتباه رفت!','هه‌هه! بعدی رو امتحان کن!']];
+const mzF=m=>(m-48)/35,mzHz=m=>440*Math.pow(2,(m-69)/12);
+const mzSay=(t,s)=>{const b=$('mzb');b.dir=LANG=='fa'?'rtl':'ltr';b.textContent=t+(s?'\n'+s:'')};
+function mzCat(c,ms){const e=$('mzcat');e.classList.remove('sing','happy','bonk');void e.getBoundingClientRect();e.classList.add(c);peAt(()=>e.classList.remove(c),ms)}
+function mzLock(on){$('mzu').disabled=on;$('mzn').disabled=on;$('mzr').disabled=on}
+function mzMeow(){try{const c=acx(),t=c.currentTime,o=c.createOscillator(),f=c.createBiquadFilter(),v=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(480,t);o.frequency.linearRampToValueAtTime(720,t+.15);o.frequency.linearRampToValueAtTime(420,t+.5);f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2200,t+.18);f.frequency.linearRampToValueAtTime(1000,t+.5);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.3,t+.05);v.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(f);f.connect(v);v.connect(c.destination);o.start(t);o.stop(t+.6)}catch(e){}}
+function mzSweep(a,b){try{const c=acx(),t=c.currentTime,o=c.createOscillator(),v=c.createGain();o.type='triangle';o.frequency.setValueAtTime(mzHz(a),t);o.frequency.exponentialRampToValueAtTime(mzHz(b),t+.9);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.16,t+.06);v.gain.exponentialRampToValueAtTime(.0001,t+.95);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+1)}catch(e){}}
+function mzHud(){$('mzs').innerHTML='⭐ '+mz.ok}
+function mzDots(){$('mzh').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<mz.res.length?(mz.res[i]?'d':'x'):i==mz.res.length&&mz.phase!='reveal'?'c':''}"></i>`).join('')}
+function mzStart(){
+  stop();st=null;
+  mz={r:0,ok:0,res:[],hist:[],phase:'wait',first:true,dir:1,n1:60,n2:64,i1:7,i2:9};
+  show('mz');mzHud();mzRound();
+}
+function mzRound(){
+  if(mz.r>=10)return mzEnd();
+  const g=MZ_G[mz.r];let d=Math.random()<.5?1:-1;
+  if(mz.hist.length>1&&mz.hist.slice(-2).every(x=>x==d))d=-d;
+  const lo=d>0?0:g,hi=d>0?20-g:20,i1=lo+Math.floor(Math.random()*(hi-lo+1));
+  mz.hist.push(d);mz.dir=d;mz.i1=i1;mz.i2=i1+d*g;mz.n1=MZ_S[mz.i1];mz.n2=MZ_S[mz.i2];mz.phase='listen';
+  const w=$('mzw');w.classList.add('nt');w.classList.remove('rev');w.style.setProperty('--f',mzF(mz.n1));w.style.setProperty('--l',mzF(mz.n1));
+  $('mzcat').classList.remove('sing','happy','bonk','fly','goup','godown');void w.offsetHeight;w.classList.remove('nt');
+  mzDots();mzLock(true);
+  mzSay(mz.first?pL("Hi! I'm Mishi the rocket cat! Listen to two notes.",'سلام! من میشی گربه‌ی موشکی‌ام! دو تا نت رو گوش کن.'):pL('Listen to the two notes!','دو تا نت رو گوش کن!'));
+  mz.first=false;peAt(mzPlay,1100);
+}
+function mzNote(m){pn(m,0,.9);mzCat('sing',320)}
+function mzPlay(){
+  mz.phase='listen';mzLock(true);mzNote(mz.n1);
+  peAt(()=>mzNote(mz.n2),900);
+  peAt(()=>{mz.phase='ask';mzSay(pL('Is the 2nd note higher or lower?','نت دوم بالاتره یا پایین‌تر؟'));mzDots();mzLock(false)},1900);
+}
+function mzRep(){if(!mz||mz.phase!='ask')return;mzSay(pL('Listen again!','دوباره گوش بده!'));mzPlay()}
+function mzAns(d){
+  if(!mz||mz.phase!='ask')return;
+  mz.phase='reveal';mzLock(true);
+  const ok=d==mz.dir,c=$('mzcat'),fa=LANG=='fa'?1:0;
+  $('mzw').classList.add('rev');
+  c.classList.remove('sing','happy','bonk');c.classList.add('fly',mz.dir>0?'goup':'godown');
+  $('mzw').style.setProperty('--f',mzF(mz.n2));
+  mzSweep(mz.n1,mz.n2);
+  peAt(()=>{
+    c.classList.remove('fly','goup','godown');
+    const nm=MZ_NM[fa],sub=nm[mz.i1%7]+' → '+nm[mz.i2%7]+'  '+(mz.dir>0?pL('Higher!','بالاتر!'):pL('Lower!','پایین‌تر!'));
+    mz.res.push(ok);
+    if(ok){mz.ok++;mzCat('happy',1300);mzMeow();mzSay(pPick(MZ_OK[fa]),sub)}
+    else{mzCat('bonk',1500);peChirp(0);mzSay(pPick(MZ_BAD[fa]),sub)}
+    mzHud();mzDots();
+  },1000);
+  peAt(()=>{mz.r++;mzRound()},3500);
+}
+function mzEnd(){
+  peStop();let b=0;try{b=+localStorage.getItem('nc')||0;if(mz.ok>b){b=mz.ok;localStorage.setItem('nc',b)}}catch(e){}if(mz.ok>b)b=mz.ok;
+  const t=mz.ok==10?pL('You are a Rocket Master!','تو استاد موشک‌سواری شدی!'):mz.ok>=7?pL('Great flying!','پرواز عالی!'):pL('Nice try! Fly again!','آفرین! دوباره پرواز کن!');
+  show('over');
+  $('over').innerHTML=`<p>${t}</p><b>${mz.ok}</b><p>Your score</p><p>🏆 Best: ${b}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
 }
 setLang(LANG);
 </script>
