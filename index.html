@@ -217,6 +217,62 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
 #mzr:disabled{opacity:.5}
 @media (max-height:640px){#mzw{--ch:118px}#mzcat{width:100px;left:calc(50% - 50px)}#mzz .bt button{height:70px}#mzb{min-height:2.8em;font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){#mzcat,#mzcat *{animation:none!important}#mzcat,#mzd{transition:none}}
+
+/* ===== Visual upgrade (typography + chunky cartoon UI) ===== */
+:root{--fd:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-family:var(--fd);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='230'%3E%3Cg stroke='%232b2430' stroke-opacity='.06' stroke-width='1.6'%3E%3Cpath d='M0 60H300M0 72H300M0 84H300M0 96H300M0 108H300'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='230'%3E%3Cg stroke='white' stroke-opacity='.05' stroke-width='1.6'%3E%3Cpath d='M0 60H300M0 72H300M0 84H300M0 96H300M0 108H300'/%3E%3C/g%3E%3C/svg%3E")}}
+:root[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='230'%3E%3Cg stroke='white' stroke-opacity='.05' stroke-width='1.6'%3E%3Cpath d='M0 60H300M0 72H300M0 84H300M0 96H300M0 108H300'/%3E%3C/g%3E%3C/svg%3E")}
+body.fa{font-family:Vazirmatn,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.7}
+body.fa .sec,body.fa .gc b,body.fa #gt,body.fa #gp,body.fa .top,body.fa .lang button{letter-spacing:0;text-transform:none}
+.hud,.pill,.res b,#over b,.keys button,#h1,#h2,#mid{font-variant-numeric:tabular-nums}
+:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+button{transition:transform .08s,box-shadow .08s,filter .12s}
+.gc::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(#ffffff2b,transparent 34%),linear-gradient(0deg,#0000004d,transparent 46%)}
+.gc b,.gc em{z-index:2}
+.big{border:4px solid #1d1a24;border-radius:18px;box-shadow:0 6px 0 #1d1a24;font-weight:900;letter-spacing:.01em}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #1d1a24}
+.big.alt{background:#fff;color:#1d1a24}
+/* --- solo games --- */
+#game{--gc:#00b8f0;position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='180'%3E%3Cg stroke='white' stroke-opacity='.15' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M0 40H240M0 58H240M0 76H240M0 94H240M0 112H240'/%3E%3C/g%3E%3C/svg%3E"),var(--gc);overflow:auto}
+#game>*{width:100%;max-width:480px;flex:none}
+#game .hud{margin:0;font-size:1.12rem;color:#2b2430}
+#h1,#h2{background:#fff;color:#2b2430;border:3px solid #1d1a24;border-radius:999px;padding:3px 14px;box-shadow:0 3px 0 #0004;font-weight:900;min-height:38px;display:inline-flex;align-items:center;gap:4px}
+#h1:empty,#h2:empty{display:none}
+#game .bar{height:18px;border:3px solid #1d1a24;border-radius:12px;background:#fff;margin:0;box-shadow:0 3px 0 #0003}
+#game .bar i{background:linear-gradient(#ffe066,#ffbc2e)}
+#game .card{--ln:#2b2430;background:#fff;color:#2b2430;border:4px solid #1d1a24;border-radius:26px;box-shadow:0 7px 0 #1d1a24;padding:14px;margin:auto 0;flex:0 1 auto;min-height:34vh;max-height:46vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#game .stf{max-height:100%;transform:scale(1.12)}
+#game .row{margin:4px 0 0}
+#game .row .alt{background:#fff;color:#2b2430;border:3px solid #1d1a24;border-radius:999px;font-weight:900;box-shadow:0 3px 0 #1d1a24}
+#game .msg{color:#fff;text-shadow:0 2px 0 #0005;font-size:1.1rem;margin:0}
+#game .keys{gap:10px}
+#game .keys button{background:#fff;color:#2b2430;border:4px solid #1d1a24;border-radius:16px;box-shadow:0 5px 0 #1d1a24;padding:14px 0;font-size:1.5rem;font-weight:900}
+#game .keys button:active{transform:translateY(3px);box-shadow:0 2px 0 #1d1a24}
+#game .keys small{opacity:.6;font-weight:700}
+#game .keys.w2 button{font-size:1.05rem;padding:14px 8px;line-height:1.3}
+#game .keys button.ok{background:#37b24d!important;color:#fff!important}
+#game .keys button.no{background:#ff5f57!important;color:#fff!important}
+/* --- result screen --- */
+@keyframes ovpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes ovdrift{to{background-position:0 260px}}
+#over{position:fixed;inset:0;z-index:7;margin:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% -10%,#8b6cf0,#4a3668 72%)}
+#over::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260'%3E%3Ccircle cx='125' cy='231' r='5' fill='%23ffd23f'/%3E%3Crect x='129' y='125' width='9' height='16' rx='3' fill='%2300b8f0' transform='rotate(130 133 133)'/%3E%3Crect x='160' y='58' width='9' height='16' rx='3' fill='%23ff5f57' transform='rotate(47 164 66)'/%3E%3Ccircle cx='141' cy='131' r='5' fill='%2337b24d'/%3E%3Crect x='167' y='213' width='9' height='16' rx='3' fill='%23ff9f1c' transform='rotate(47 171 221)'/%3E%3Crect x='34' y='124' width='9' height='16' rx='3' fill='%23ffffff' transform='rotate(77 38 132)'/%3E%3Ccircle cx='46' cy='33' r='5' fill='%23ffd23f'/%3E%3Crect x='187' y='172' width='9' height='16' rx='3' fill='%2300b8f0' transform='rotate(10 191 180)'/%3E%3Crect x='162' y='111' width='9' height='16' rx='3' fill='%23ff5f57' transform='rotate(115 166 119)'/%3E%3Ccircle cx='177' cy='199' r='5' fill='%2337b24d'/%3E%3Crect x='176' y='50' width='9' height='16' rx='3' fill='%23ff9f1c' transform='rotate(159 180 58)'/%3E%3Crect x='13' y='222' width='9' height='16' rx='3' fill='%23ffffff' transform='rotate(135 17 230)'/%3E%3C/svg%3E");animation:ovdrift 16s linear infinite}
+#over>*{position:relative;width:100%;max-width:360px;margin:0;text-align:center}
+#over p{unicode-bidi:plaintext;font-size:1.15rem;font-weight:800;text-shadow:0 2px 0 #0005}
+#over p:first-child{font-size:1.9rem;font-weight:900;line-height:1.3}
+#over p b{font-size:2.5rem;color:#ffd23f;text-shadow:0 3px 0 #0006}
+#over>b{width:auto;min-width:150px;height:150px;padding:0 26px;border-radius:80px;background:#fff;color:#7048e8;border:6px solid #1d1a24;box-shadow:0 8px 0 #1d1a24;display:flex;align-items:center;justify-content:center;align-self:center;font-size:clamp(2.2rem,12vw,3.5rem);font-weight:900;white-space:nowrap;animation:ovpop .55s cubic-bezier(.3,1.6,.5,1)}
+#over .big{background:#ffd23f;color:#2b2430}
+#over .big.alt{background:#fff;color:#2b2430}
+/* --- harmony --- */
+#hm{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 18%,var(--bg)),var(--bg) 260px)}
+.hh b{font-size:1.15rem;font-weight:900}
+.hcard{--ln:#2b2430;border:3px solid #1d1a24;border-radius:20px;box-shadow:0 5px 0 #1d1a24}
+.hvb{border-radius:14px;font-weight:900;box-shadow:0 4px 0 #0003}.hvb.on{box-shadow:0 4px 0 #111}
+#ha button{border-radius:16px;font-weight:900;box-shadow:0 4px 0 #0003}
+.he{border-radius:14px}
+@media (prefers-reduced-motion:reduce){#over::before{animation:none}#over>b{animation:none}}
 </style>
 </head>
 <body>
@@ -255,10 +311,10 @@ img,svg{-webkit-user-drag:none}img{pointer-events:none}
   <h2 class="sec" id="s1">1 Player</h2>
   <div class="grid">
     <div class="gc" style="background:#fab005" onclick="start('echo')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(10 2) scale(.9)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
       <em>Kids</em><b>Parrot Echo</b></div>
     <div class="gc" style="background:#20c997" onclick="start('cat')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g><circle cx="88" cy="102" r="5" fill="#1d1a24"/><circle cx="112" cy="102" r="5" fill="#1d1a24"/></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(10 2) scale(.9)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g><circle cx="88" cy="102" r="5" fill="#1d1a24"/><circle cx="112" cy="102" r="5" fill="#1d1a24"/></g></svg>
       <em>Kids</em><b>Rocket Cat</b></div>
     <div class="gc" style="background:#00b8f0" onclick="start('solo',false)">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#1d1a24"><ellipse cx="40" cy="88" rx="13" ry="9"/><ellipse cx="85" cy="64" rx="13" ry="9"/><ellipse cx="130" cy="48" rx="13" ry="9"/></g><circle cx="150" cy="150" r="30" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 150V130M150 150l14 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
@@ -675,7 +731,7 @@ function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true;peStop
 function exitGame(){stop();st=null;show('menu')}
 
 let lastGame=['solo',false];
-function start(mode,ear,sym){lastGame=[mode,ear,sym];if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();
+function start(mode,ear,sym){lastGame=[mode,ear,sym];gameTheme(mode,ear,sym);if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();
   $('keys').innerHTML=sym?'':keyHtml(0);$('keys').classList.toggle('w2',!!sym);
   $('dk0').innerHTML=mode=='tug'?'':keyHtml(0);$('dk1').innerHTML=mode=='tug'?'':keyHtml(1);['dk0','dk1'].forEach(id=>$(id).classList.toggle('w2',mode=='tug'));
   stop();
@@ -1022,6 +1078,9 @@ function mzEnd(){
   show('over');
   $('over').innerHTML=`<p>${t}</p><b>${mz.ok}</b><p>Your score</p><p>🏆 Best: ${b}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
 }
+
+/* ===== per-game theme colour for the solo screen ===== */
+function gameTheme(m,e,s){const c=m!='solo'?null:s=='key'?'#3b5bdb':s=='iv'?'#f76707':s===true?'#d6336c':e?'#5b3a9e':'#00b8f0';if(c)$('game').style.setProperty('--gc',c)}
 setLang(LANG);
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
