@@ -301,6 +301,51 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 .dpads .ppad{font-size:1.15rem;padding-top:6px}
 .dpads.lk .ppad{pointer-events:none;opacity:.5}
 .dpads.lk .ppad.lit{opacity:1}
+/* Duel screen v23: rainbow keys, music-paper card, player chips, effects */
+#duel .wrap.t{background:radial-gradient(circle at 12% 20%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 90% 78%,#fff2 0 13%,transparent 14%),linear-gradient(#2ad2ff,#0092d8)}
+#duel .wrap.b{background:radial-gradient(circle at 88% 20%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 10% 78%,#fff2 0 13%,transparent 14%),linear-gradient(#ff7a6e,#e8453c)}
+#duel .wrap{position:relative}
+#duel .wrap::before,#duel .wrap::after{position:absolute;color:#fff;opacity:.15;font-weight:900;pointer-events:none;animation:ndrift 11s ease-in-out infinite alternate}
+#duel .wrap::before{content:'\266A';font-size:92px;left:3%;top:2%}
+#duel .wrap::after{content:'\266B';font-size:118px;right:2%;bottom:0;animation-duration:14s}
+@keyframes ndrift{from{transform:translateY(0) rotate(-9deg)}to{transform:translateY(-16px) rotate(9deg)}}
+#duel .half{position:relative;z-index:1}
+#duel .half .card{background:linear-gradient(#fffdf6,#fff1cf);box-shadow:0 6px 0 #0004,inset 0 0 0 3px #fff}
+#duel .half .msg:not(:empty){background:#0004;border-radius:14px;padding:3px 12px;align-self:center}
+#duel .keys:not(.w2) button{position:relative;color:#fff;font-weight:900;text-shadow:0 2px 0 #0006;border:3px solid #111;border-radius:16px;box-shadow:0 5px 0 #111;transition:transform .08s,box-shadow .08s}
+#duel .keys:not(.w2) button:nth-child(1){background:#ff5f57}
+#duel .keys:not(.w2) button:nth-child(2){background:#ff9f1c}
+#duel .keys:not(.w2) button:nth-child(3){background:#ffd23f;color:#2b2430;text-shadow:none}
+#duel .keys:not(.w2) button:nth-child(4){background:#37b24d}
+#duel .keys:not(.w2) button:nth-child(5){background:#00b8f0}
+#duel .keys:not(.w2) button:nth-child(6){background:#5c7cfa}
+#duel .keys:not(.w2) button:nth-child(7){background:#cc5de8}
+#duel .keys:not(.w2) button::after{content:'';position:absolute;left:9px;right:9px;top:3px;height:30%;border-radius:10px;background:#fff4;pointer-events:none}
+#duel .keys.w2 button{background:linear-gradient(#fff,#efe9ff);font-weight:900;border-radius:14px;box-shadow:0 5px 0 #111}
+#duel .keys button:active{transform:translateY(3px);box-shadow:0 2px 0 #111}
+#duel .keys button.ok{animation:dpulse .5s ease-out}
+#duel .keys button.no{animation:dshake .35s}
+@keyframes dpulse{40%{transform:scale(1.1)}}
+@keyframes dshake{20%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+.pl{position:absolute;top:0;left:14px;z-index:2;display:flex;align-items:center;gap:5px;height:24px;padding:0 3px 0 9px;background:#fff;color:#2b2430;border:3px solid #111;border-radius:999px;box-shadow:0 2px 0 #111;font-size:.78rem;font-weight:900}
+.pl em{font-style:normal;min-width:22px;padding:0 6px;border-radius:999px;background:#ffd23f;text-align:center;font-size:.85rem;line-height:18px}
+.pl em.pop{animation:dpop .45s ease-out}
+@keyframes dpop{40%{transform:scale(1.5)}}
+.dfx{position:absolute;left:50%;top:34%;z-index:3;pointer-events:none;white-space:nowrap;font-size:1.8rem;font-weight:900;color:#ffd23f;-webkit-text-stroke:1px #111;text-shadow:0 3px 0 #111;animation:dfx 1s ease-out forwards}
+@keyframes dfx{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+#duel .wrap.win{animation:dwin .7s}
+@keyframes dwin{30%{filter:brightness(1.25) saturate(1.25)}}
+.rdyn{transform-box:fill-box;transform-origin:50% 100%;animation:rbounce 1s ease-in-out infinite}
+@keyframes rbounce{50%{transform:translateY(-8px) rotate(-4deg)}}
+#duel #mid .bar{height:14px;border:3px solid #fff3;border-radius:10px;background:#333;box-sizing:border-box}
+#duel #mid .bar i{background:linear-gradient(#ffe066,#ffbc2e);border-radius:6px}
+#mid.low .bar i{background:linear-gradient(#ff8a80,#ff3b30);animation:dlow .4s ease-in-out infinite alternate}
+@keyframes dlow{to{opacity:.55}}
+#dgo{background:#37b24d;color:#fff;box-shadow:0 0 0 3px #fff4;animation:dgo 1s ease-in-out infinite}
+@keyframes dgo{50%{transform:scale(1.08)}}
+#trk u{box-shadow:0 0 10px #ffd23f}
+@media (max-height:780px){.pl{height:20px;font-size:.7rem}.pl em{line-height:14px;font-size:.75rem}}
+@media (prefers-reduced-motion:reduce){#duel .wrap::before,#duel .wrap::after,.rdyn,#dgo,.dfx,#mid.low .bar i{animation:none}}
 .wrap.act{box-shadow:inset 0 0 0 7px #ffd23f}
 /* Parrot Duel v22: one parrot per player */
 #dpe .wrap.t{background:radial-gradient(circle at 15% 25%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 85% 70%,#fff2 0 12%,transparent 13%),linear-gradient(#28d0ff,#0090d0)}
@@ -317,8 +362,8 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 .dbm .msg{width:100%}
 .dst{font-size:1.2rem;line-height:1;color:#ffd23f;letter-spacing:3px;text-shadow:0 2px 0 #0005}
 .dbeads{flex:1;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;min-height:20px}
-.dbeads i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;transition:transform .15s}
-.dbeads i.on{transform:scale(1.6);box-shadow:0 0 8px #fff}
+.dbeads i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:#fff4;box-sizing:border-box;transition:transform .15s}
+.dbeads i.on{transform:scale(1.6);background:#fff;box-shadow:0 0 8px #fff}
 .dbeads i.em{background:#fff2!important;border-style:dashed;border-color:#fff6}
 #dpe .ppad{position:relative}
 #dpe .ppad::after{content:'';position:absolute;top:6px;right:7px;width:9px;height:38%;border-radius:6px;background:#fff5;pointer-events:none}
@@ -372,6 +417,12 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #dcr .keys button:active{transform:translateY(3px);box-shadow:0 2px 0 #1d1a24}
 #dcr .keys button svg{width:24px;height:22px;flex:none}
 #dcr .keys button:disabled{opacity:.45}
+/* Rocket Cat Duel: top player = day scene + gray cat */
+.sky.day{background:linear-gradient(0deg,#6cbf5a 0 8%,#e6f7ff 8%,#9be3ff 34%,#4cb8ff 100%)}
+.sky.day .stars{display:none}
+.sky.day .moon{width:28px;height:28px;background:radial-gradient(circle at 35% 35%,#fff9bf,#ffd23f);box-shadow:0 0 0 5px #ffe06666,0 0 18px #ffd23f}
+.sky.day::before{content:'';position:absolute;left:-12%;width:124%;aspect-ratio:1;bottom:-78%;border-radius:50%;opacity:.8;background:radial-gradient(circle,transparent 57%,#ff6b6b 57% 62%,#ffa94d 62% 67%,#ffe066 67% 72%,#69db7c 72% 77%,#4dabf7 77% 82%,#9775fa 82% 87%,transparent 87%)}
+.sky .cld.c3{left:46%;top:20%;width:40px;animation-duration:8s}
 /* solo Rocket Cat: same space-to-ground scenery */
 #mz{background:linear-gradient(#2b1f5c,#3b5bdb 26%,#5ec8ff 58%,#d9f3ff)}
 #mzw .sun{display:none}
@@ -393,10 +444,10 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <h2 class="sec" id="s2">2 Players</h2>
   <div class="grid">
     <div class="gc" style="background:#fab005" onclick="start('echo2')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(16 -2) scale(.84)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 6)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><g stroke-width="4"><circle cx="58" cy="158" r="26" fill="#ff5f57"/><circle cx="142" cy="158" r="26" fill="#00b8f0"/><path d="M100 136l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#ffd23f"/></g></g><g transform="translate(0 6)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(24 28) scale(.76)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 6)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><g stroke-width="4"><circle cx="58" cy="158" r="26" fill="#ff5f57"/><circle cx="142" cy="158" r="26" fill="#00b8f0"/><path d="M100 136l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#ffd23f"/></g></g><g transform="translate(0 6)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
       <em>Kids</em><b>Parrot Echo Duel</b></div>
     <div class="gc" style="background:#20c997" onclick="start('cat2')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(16 -2) scale(.84)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 11)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><g stroke-width="4"><circle cx="58" cy="158" r="26" fill="#ff5f57"/><circle cx="142" cy="158" r="26" fill="#00b8f0"/><path d="M100 136l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#ffd23f"/></g></g><g transform="translate(0 11)"><circle cx="88" cy="88" r="5" fill="#1d1a24"/><circle cx="112" cy="88" r="5" fill="#1d1a24"/></g></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(34 34) scale(.66)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 11)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><g stroke-width="4"><circle cx="58" cy="158" r="26" fill="#ff5f57"/><circle cx="142" cy="158" r="26" fill="#00b8f0"/><path d="M100 136l7 14 15 2-11 10 3 15-14-8-14 8 3-15-11-10 15-2z" fill="#ffd23f"/></g></g><g transform="translate(0 11)"><circle cx="88" cy="88" r="5" fill="#1d1a24"/><circle cx="112" cy="88" r="5" fill="#1d1a24"/></g></g></svg>
       <em>Kids</em><b>Rocket Cat Duel</b></div>
     <div class="gc" style="background:#00b8f0" onclick="start('two',false)">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><ellipse cx="140" cy="72" rx="20" ry="14" fill="#1d1a24" transform="rotate(-20 140 72)"/><path d="M157 68V15" stroke="#1d1a24" stroke-width="5"/><circle cx="55" cy="150" r="30" fill="#ff5f57" stroke="#1d1a24" stroke-width="4"/><circle cx="115" cy="140" r="36" fill="#0aa0e0" stroke="#1d1a24" stroke-width="4"/><path d="M82 120l8 14 14-12-4 18 18 2-16 8 10 16-18-6-4 14-8-14-14 6 4-16-16-6 16-6z" fill="#ffd23f" stroke="#1d1a24" stroke-width="3"/></svg>
@@ -470,7 +521,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 </div>
 
 <div id="duel" class="hide">
-  <div class="wrap t"><div class="half t"><div class="card"><svg class="stf" viewBox="0 0 300 150"></svg></div><div class="msg"></div><div class="keys" id="dk1"></div></div></div>
+  <div class="wrap t"><div class="half t"><div class="pl"><span>🔵</span><b>Player 2</b><em id="dpt1">0</em></div><div class="card"><svg class="stf" viewBox="0 0 300 150"></svg></div><div class="msg"></div><div class="keys" id="dk1"></div></div></div>
   <div id="trk" class="hide"></div>
   <div id="mid">
     <button class="pill" onclick="exitGame()">EXIT</button>
@@ -479,7 +530,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
     <button class="pill hide" id="drep" onclick="play(cur)">🔊</button>
     <span class="pill" id="dsc"></span>
   </div>
-  <div class="wrap b"><div class="half"><div class="card"><svg class="stf" viewBox="0 0 300 150"></svg></div><div class="msg"></div><div class="keys" id="dk0"></div></div></div>
+  <div class="wrap b"><div class="half"><div class="pl"><span>🔴</span><b>Player 1</b><em id="dpt0">0</em></div><div class="card"><svg class="stf" viewBox="0 0 300 150"></svg></div><div class="msg"></div><div class="keys" id="dk0"></div></div></div>
 </div>
 
 <div id="mem" class="hide"><div id="mt"></div><div id="mr"></div><div id="mg"></div><div id="mb"><span class="pill" id="msc"></span><button class="pill" onclick="exitGame()">EXIT</button></div></div>
@@ -575,18 +626,18 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <div class="wrap b" id="dpew0"><div class="half"><div class="dbr"><div class="dbird" id="dpeb0"></div><div class="dbm"><div class="msg" id="dpem0"></div><span class="dst" id="dpes0"></span></div></div><div class="dpads" id="dpep0"></div></div></div>
 </div>
 <div id="dcr" class="hide dscr">
-  <div class="wrap t"><div class="half t"><div class="card cdcard"><div class="sky"><i class="stars"></i><i class="moon"></i><svg class="cld c1" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg><svg class="cld c2" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg><i class="cdl"></i><i class="fw"></i><svg class="dcat" viewBox="0 0 200 240" aria-hidden="true">
+  <div class="wrap t"><div class="half t"><div class="card cdcard"><div class="sky day"><i class="stars"></i><i class="moon"></i><svg class="cld c1" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg><svg class="cld c2" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg><svg class="cld c3" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 52a18 18 0 0 1 6-35a24 24 0 0 1 46-6a22 22 0 0 1 30 20a16 16 0 0 1-4 21z" fill="#fff"/></svg><i class="cdl"></i><i class="fw"></i><svg class="dcat" viewBox="0 0 200 240" aria-hidden="true">
       <g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <g class="fl"><path d="M64 198Q56 226 74 238Q92 226 84 198Z" fill="#ff9f1c"/><path d="M70 200Q66 218 74 228Q82 218 78 200Z" fill="#ffe066" stroke="none"/><path d="M116 198Q108 226 126 238Q144 226 136 198Z" fill="#ff9f1c"/><path d="M122 200Q118 218 126 228Q134 218 130 200Z" fill="#ffe066" stroke="none"/></g>
-        <path d="M142 156Q190 158 184 116Q180 96 162 104" fill="none" stroke-width="16"/><path d="M142 156Q190 158 184 116Q180 96 162 104" fill="none" stroke="#ff9f1c" stroke-width="8"/>
-        <rect x="62" y="176" width="28" height="24" rx="7" fill="#e03131"/><rect x="62" y="184" width="28" height="6" fill="#fff" stroke="none"/>
-        <rect x="110" y="176" width="28" height="24" rx="7" fill="#e03131"/><rect x="110" y="184" width="28" height="6" fill="#fff" stroke="none"/>
-        <ellipse cx="100" cy="140" rx="44" ry="46" fill="#ff9f1c"/>
-        <ellipse cx="100" cy="150" rx="27" ry="32" fill="#ffe8c2" stroke="none"/>
-        <ellipse cx="56" cy="140" rx="10" ry="16" fill="#ff9f1c"/><ellipse cx="144" cy="140" rx="10" ry="16" fill="#ff9f1c"/>
-        <path d="M58 58L50 20L88 44Z" fill="#ff9f1c"/><path d="M60 50L56 30L76 44Z" fill="#ff8fab" stroke="none"/>
-        <path d="M142 58L150 20L112 44Z" fill="#ff9f1c"/><path d="M140 50L144 30L124 44Z" fill="#ff8fab" stroke="none"/>
-        <circle cx="100" cy="86" r="46" fill="#ff9f1c"/>
+        <g class="fl"><path d="M64 198Q56 226 74 238Q92 226 84 198Z" fill="#4dabf7"/><path d="M70 200Q66 218 74 228Q82 218 78 200Z" fill="#e7f5ff" stroke="none"/><path d="M116 198Q108 226 126 238Q144 226 136 198Z" fill="#4dabf7"/><path d="M122 200Q118 218 126 228Q134 218 130 200Z" fill="#e7f5ff" stroke="none"/></g>
+        <path d="M142 156Q190 158 184 116Q180 96 162 104" fill="none" stroke-width="16"/><path d="M142 156Q190 158 184 116Q180 96 162 104" fill="none" stroke="#9aa5b1" stroke-width="8"/>
+        <rect x="62" y="176" width="28" height="24" rx="7" fill="#7048e8"/><rect x="62" y="184" width="28" height="6" fill="#fff" stroke="none"/>
+        <rect x="110" y="176" width="28" height="24" rx="7" fill="#7048e8"/><rect x="110" y="184" width="28" height="6" fill="#fff" stroke="none"/>
+        <ellipse cx="100" cy="140" rx="44" ry="46" fill="#9aa5b1"/>
+        <ellipse cx="100" cy="150" rx="27" ry="32" fill="#ffffff" stroke="none"/>
+        <ellipse cx="56" cy="140" rx="10" ry="16" fill="#9aa5b1"/><ellipse cx="144" cy="140" rx="10" ry="16" fill="#9aa5b1"/>
+        <path d="M58 58L50 20L88 44Z" fill="#9aa5b1"/><path d="M60 50L56 30L76 44Z" fill="#ff8fab" stroke="none"/>
+        <path d="M142 58L150 20L112 44Z" fill="#9aa5b1"/><path d="M140 50L144 30L124 44Z" fill="#ff8fab" stroke="none"/>
+        <circle cx="100" cy="86" r="46" fill="#9aa5b1"/>
         <path d="M82 54L84 66M100 50V64M118 54L116 66" fill="none" stroke-width="3"/>
         <ellipse cx="68" cy="102" rx="9" ry="6" fill="#ff8fab" stroke="none"/><ellipse cx="132" cy="102" rx="9" ry="6" fill="#ff8fab" stroke="none"/>
         <circle cx="82" cy="86" r="14" fill="#fff"/><circle cx="118" cy="86" r="14" fill="#fff"/>
@@ -597,7 +648,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
         <path class="mw" d="M100 108V113M100 113Q92 122 85 113M100 113Q108 122 115 113" fill="none" stroke-width="3"/>
         <ellipse class="mo" cx="100" cy="120" rx="11" ry="9" fill="#5c1a1a"/>
         <path d="M64 100L36 94M64 108L36 112M136 100L164 94M136 108L164 112" fill="none" stroke-width="3"/>
-        <path d="M70 52Q100 14 130 52Z" fill="#3b5bdb"/><circle cx="100" cy="30" r="6" fill="#e03131" stroke-width="3"/>
+        <path d="M70 52Q100 14 130 52Z" fill="#12b886"/><circle cx="100" cy="30" r="6" fill="#7048e8" stroke-width="3"/>
         <path d="M100 26V14" fill="none" stroke-width="3"/>
         <ellipse class="pr" cx="100" cy="12" rx="26" ry="6" fill="#ffd23f"/>
         <g class="st"><path d="M62 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23f" stroke-width="2.5"/><path d="M138 18l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23f" stroke-width="2.5"/><path d="M100 -6l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffd23f" stroke-width="2.5"/></g>
@@ -662,7 +713,7 @@ function draw(d,hidden){
     if(d>=10)s+=`<line x1="135" x2="165" y1="40" y2="40" stroke="var(--ln)" stroke-width="1.2"/>`;
     s+=`<ellipse cx="150" cy="${y}" rx="7" ry="5" fill="var(--ln)" transform="rotate(-20 150 ${y})"/>`;
     s+=d>=5?`<line x1="143" x2="143" y1="${y}" y2="${y+30}" stroke="var(--ln)" stroke-width="1.5"/>`:`<line x1="157" x2="157" y1="${y}" y2="${y-30}" stroke="var(--ln)" stroke-width="1.5"/>`;
-  }else s+=`<text x="150" y="85" text-anchor="middle" font-size="30">🎧</text>`;
+  }else s+=`<text class="rdyn" x="150" y="98" text-anchor="middle" font-size="52">🎧</text>`;
   setStaff(s);
 }
 
@@ -921,7 +972,7 @@ function start(mode,ear,sym){lastGame=[mode,ear,sym];gameTheme(mode,ear,sym);if(
 function ready(){
   $('trk').classList.toggle('hide',st.mode!='tug');rend();
   setMsg('');setBar('100%');
-  setStaff('<text x="150" y="85" text-anchor="middle" font-size="26" font-family="system-ui,sans-serif" fill="#2b2430">Ready?</text>');
+  setStaff('<g class="rdyn"><path d="M112 40L170 28V42L112 54Z" fill="#2b2430"/><path d="M112 40V88M170 28V80" stroke="#2b2430" stroke-width="6" stroke-linecap="round"/><ellipse cx="99" cy="90" rx="15" ry="11" fill="#ff5f57" stroke="#2b2430" stroke-width="4" transform="rotate(-20 99 90)"/><ellipse cx="157" cy="82" rx="15" ry="11" fill="#00b8f0" stroke="#2b2430" stroke-width="4" transform="rotate(-20 157 82)"/></g><text x="150" y="134" text-anchor="middle" font-size="24" font-weight="900" font-family="system-ui,sans-serif" fill="#2b2430">Ready?</text>');
   hud();$('dgo').classList.remove('hide');$('drep').classList.add('hide');
 }
 function hud(){
@@ -932,6 +983,7 @@ function hud(){
     $('rep').classList.toggle('hide',!st.ear);
   }else{
     $('dsc').innerHTML=`🔴 ${st.sc[0]} : ${st.sc[1]} 🔵<small>${st.mode=='tug'?'':Math.min(st.turn+1,ROUNDS)+'/'+ROUNDS}</small>`;
+    [0,1].forEach(p=>{const e=$('dpt'+p);if(e&&e.textContent!=st.sc[p]){e.textContent=st.sc[p];e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}});
     $('drep').classList.toggle('hide',!st.ear||!$('dgo').classList.contains('hide'));
   }
 }
@@ -949,6 +1001,7 @@ function next(){
 }
 function tick(){
   const r=(dl-performance.now())/(st.t*1000);
+  $('mid').classList.toggle('low',r<.3&&r>0);
   setBar(Math.max(0,r*100)+'%');
   if(r<=0){ans(-1,0);return}
   raf=requestAnimationFrame(tick);
@@ -963,7 +1016,7 @@ function ans(i,pl){
     st.out[p]=1;document.querySelectorAll(sel+' button')[i].classList.add('no');if(st.mode=='tug')push(1-p);
     if(!(st.out[0]&&st.out[1])){setMsg('❌ Player '+(p+1)+' missed!');return}
   }
-  locked=true;cancelAnimationFrame(raf);
+  locked=true;cancelAnimationFrame(raf);$('mid').classList.remove('low');
   all('.keys',c=>c.children[right]&&c.children[right].classList.add('ok'));
   if(st.snd)st.snd.forEach(play);else if(st.mode!='tug'&&!st.sym){play(cur);draw(cur,false)}
   if(ok){
@@ -971,6 +1024,7 @@ function ans(i,pl){
     const pts=10+Math.ceil(rem*2)+(two?0:Math.min(st.streak,10));
     st.sc[p]+=st.mode=='tug'?1:pts;if(st.mode=='tug')push(p);
     setMsg(two?'⚡ Player '+(p+1)+' was first!'+(st.mode=='tug'?' Pull!':' +'+pts):'✅ Correct! +'+pts);
+    if(two)dFx(p,st.mode=='tug'?'⚡ '+pL('Pull!','بکش!'):'⚡ +'+pts);
     if(!two)st.t=Math.max(2.5,st.t-.2);
   }else{
     st.streak=0;
@@ -981,6 +1035,7 @@ function ans(i,pl){
   hud();
   timer=setTimeout(after,1400);
 }
+function dFx(p,t){const h=document.querySelectorAll('#duel .half')[1-p],w=h&&h.parentNode;if(!h)return;const f=document.createElement('div');f.className='dfx';f.textContent=t;h.appendChild(f);w.classList.remove('win');void w.offsetWidth;w.classList.add('win');setTimeout(()=>{f.remove();w.classList.remove('win')},1000)}
 function after(){
   if(!st)return;
   if(st.mode=='solo'){st.lives<=0?end():next();return}
@@ -1261,6 +1316,7 @@ function mzEnd(){
 /* ===== per-game theme colour for the solo screen ===== */
 function gameTheme(m,e,s){const c=m!='solo'?null:s=='key'?'#3b5bdb':s=='iv'?'#f76707':s===true?'#d6336c':e?'#5b3a9e':'#00b8f0';if(c)$('game').style.setProperty('--gc',c)}
 /* ===== Two-player kids games: Parrot Echo Duel + Rocket Cat Duel ===== */
+Object.assign(TRD,{'Player 1':'بازیکن ۱','Player 2':'بازیکن ۲'});
 Object.assign(TRD,{'Parrot Echo Duel':'دوئل طوطی مقلد','Rocket Cat Duel':'دوئل گربه‌ی موشکی'});
 GI.set("start('echo2')",["Echo chain! Players take turns. Repeat the whole tune from the start, then add one new note for your friend. Whoever plays a wrong note loses the round. First to win 2 rounds wins!","زنجیره‌ی طوطی! نوبتی بازی می‌کنید. آهنگ رو از اول تکرار کن و بعد یه نت جدید برای دوستت اضافه کن. هر کس نت اشتباه بزنه، اون دور رو می‌بازه. اولی که ۲ دور ببره برنده‌ست!"]);
 GI.set("start('cat2')",["Both players hear two notes. Is the second one higher or lower? The first to tap the right answer wins the point, but a wrong tap locks you out of that question. 10 rounds!","هر دو نفر دو تا نت می‌شنوید. نت دوم بالاتره یا پایین‌تر؟ هر کس زودتر جواب درست رو بزنه امتیاز می‌گیره، ولی جواب اشتباه شما رو از اون سوال بیرون می‌کنه. ۱۰ دور!"]);
@@ -1311,7 +1367,7 @@ function dpeStart(){
 function dpeHud(){
   [0,1].forEach(p=>{const w=Math.min(DPE.sc[p],2);$('dpes'+p).textContent='\u2605'.repeat(w)+'\u2606'.repeat(2-w)});
   $('dpec').textContent=pL('Notes','نت‌ها')+': '+DPE.chain.length;
-  $('dpebd').innerHTML=DPE.chain.map(k=>`<i style="background:${PE_C[k]}"></i>`).join('')||'<i class="em"></i>';
+  $('dpebd').innerHTML=DPE.chain.map(()=>'<i></i>').join('')||'<i class="em"></i>';
 }
 function dpeUI(){
   [0,1].forEach(p=>{
@@ -1382,8 +1438,8 @@ function dcrRound(){
   dcrHud();peAt(dcrPlay,1000);
 }
 function dcrPlay(){
-  pn(DCR.n1,0,.9);dcrCats('sing',320);
-  peAt(()=>{pn(DCR.n2,0,.9);dcrCats('sing',320)},900);
+  pn(DCR.n1,0,.9);dcrCats('sing',320);dcrMew(0,'sing',mzHz(DCR.n1));dcrMew(1,'sing',mzHz(DCR.n1));
+  peAt(()=>{pn(DCR.n2,0,.9);dcrCats('sing',320);dcrMew(0,'sing',mzHz(DCR.n2));dcrMew(1,'sing',mzHz(DCR.n2))},900);
   peAt(()=>{
     DCR.phase='ask';const tk=++DCR.tk;
     [0,1].forEach(p=>{dcrKeys(p,false);ddMsg('dcrm'+p,pL('Higher or lower? GO!','بالاتر یا پایین‌تر؟ بزن!'))});
@@ -1391,11 +1447,17 @@ function dcrPlay(){
     peAt(()=>{if(DCR.tk==tk)dcrReveal(-1)},6000);
   },1900);
 }
+function dcrMew(p,m,hz){try{const c=acx(),t=c.currentTime,k=p?.8:1,o=c.createOscillator(),f=c.createBiquadFilter(),v=c.createGain();
+  o.type='sawtooth';f.type='bandpass';f.Q.value=3.5;let d=.5,g=.28;
+  if(m=='sing'){g=.1;o.frequency.setValueAtTime(hz*.97,t);o.frequency.linearRampToValueAtTime(hz,t+.08);f.frequency.setValueAtTime(900*k,t);f.frequency.linearRampToValueAtTime(1900*k,t+.2);f.frequency.linearRampToValueAtTime(1100*k,t+.5)}
+  else if(m=='happy'){o.frequency.setValueAtTime(500*k,t);o.frequency.linearRampToValueAtTime(820*k,t+.15);o.frequency.linearRampToValueAtTime(560*k,t+.5);f.frequency.setValueAtTime(900*k,t);f.frequency.linearRampToValueAtTime(2200*k,t+.18);f.frequency.linearRampToValueAtTime(1000*k,t+.5)}
+  else{d=.65;g=.24;o.frequency.setValueAtTime(520*k,t);o.frequency.exponentialRampToValueAtTime(240*k,t+.6);f.frequency.setValueAtTime(1400*k,t);f.frequency.linearRampToValueAtTime(700*k,t+.6)}
+  v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.05);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(f);f.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 function dcrAns(p,d){
   if(!DCR||DCR.phase!='ask'||DCR.lock[p])return;
   if(d==DCR.dir)return dcrReveal(p);
-  DCR.lock[p]=true;dcrKeys(p,true);peChirp(0);ddMsg('dcrm'+p,pL('Oops! Wrong. Wait...','اوپس! اشتباه بود. صبر کن...'));
-  if(DCR.lock[0]&&DCR.lock[1])dcrReveal(-1);
+  DCR.lock[p]=true;dcrKeys(p,true);dcrReveal(1-p);
 }
 function dcrReveal(w){
   if(DCR.phase!='ask')return;DCR.phase='reveal';DCR.tk++;
@@ -1410,10 +1472,10 @@ function dcrReveal(w){
     cats.forEach(c=>c.classList.remove('fly','goup','godown'));
     [0,1].forEach(p=>{
       const c=cats[1-p];
-      if(p==w){c.classList.add('happy');ddMsg('dcrm'+p,pL('You got it! +1 · ','درست بود! ۱+ · ')+say)}
+      if(p==w){c.classList.add('happy');ddMsg('dcrm'+p,(DCR.lock[1-w]?pL('The other player missed! +1 · ','حریف اشتباه زد! ۱+ · '):pL('You got it! +1 · ','درست بود! ۱+ · '))+say)}
       else{c.classList.add('bonk');ddMsg('dcrm'+p,(DCR.lock[p]?pL('Wrong! · ','اشتباه! · '):pL('Too slow! · ','دیر شد! · '))+say)}
     });
-    if(w>=0)mzMeow();else peChirp(0);
+    [0,1].forEach(p=>dcrMew(p,p==w?'happy':'sad'));
     dcrHud();
   },1000);
   peAt(()=>{DCR.r++;dcrRound()},3400);
