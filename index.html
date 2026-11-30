@@ -411,6 +411,18 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #pe .ppad{position:relative}
 #pe .ppad::after{content:'';position:absolute;top:6px;right:7px;width:9px;height:38%;border-radius:6px;background:#fff5;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#game::before,#game::after,#mem::before,#mem::after,#chd::before,#chd::after,#hm::before,#hm::after,.mc.o{animation:none}}
+/* interstitial ad page */
+#adv{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 30%,#12525c,#071a1f);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 58px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#adl{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+#adi{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;box-shadow:0 10px 40px #0008}
+.adtop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.adlb{background:#fff2;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:800}
+#adc{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff}
+#adc svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#adc circle{fill:none;stroke-width:4}.adb{stroke:#fff3}.adr{stroke:#ffd23f;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0}
+#adc b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+#adx{width:44px;height:44px;border-radius:50%;background:#fff;color:#2b2430;font-size:1.3rem;font-weight:900;padding:0;box-shadow:0 3px 0 #0006}
+#adv.rtl .adtop{flex-direction:row-reverse}
 .wrap.act{box-shadow:inset 0 0 0 7px #ffd23f}
 /* Parrot Duel v22: one parrot per player */
 #dpe .wrap.t{background:radial-gradient(circle at 15% 25%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 85% 70%,#fff2 0 12%,transparent 13%),linear-gradient(#28d0ff,#0090d0)}
@@ -751,7 +763,9 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 </div>
 <div id="over" class="hide card res"></div>
 </main>
+<div id="adv" class="hide" role="dialog" aria-modal="true"><div class="adtop"><span class="adlb">Ad</span><span id="adc"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="adb" cx="22" cy="22" r="19"/><circle class="adr" cx="22" cy="22" r="19"/></svg><b id="adn">10</b></span><button id="adx" class="hide" aria-label="Close">✕</button></div><a id="adl" target="_blank" rel="noopener"><img id="adi" alt=""></a></div>
 
+<script src="ad-config.js"></script>
 <script>
 const NAMES=['C','D','E','F','G','A','B'],SOL=['Do','Re','Mi','Fa','Sol','La','Si'],SEMI=[0,2,4,5,7,9,11];
 const ROUNDS=10,TN=4;
@@ -1546,6 +1560,36 @@ function dcrReveal(w){
   },1000);
   peAt(()=>{DCR.r++;dcrRound()},3400);
 }
+/* ===== interstitial ad after a finished game ===== */
+(function(){
+  const C=Object.assign({enabled:true,seconds:10,everyN:1,image:'ad.jpg',link:''},window.AD_CONFIG||{});
+  let cnt=0,tm=0,busy=false;
+  const v=$('adv'),img=$('adi'),lnk=$('adl'),num=$('adn'),ring=document.querySelector('#adc .adr'),xb=$('adx'),box=$('adc');
+  function close(go){clearInterval(tm);v.classList.add('hide');busy=false;img.removeAttribute('src');if(go)go()}
+  function open(go){
+    busy=true;v.classList.toggle('rtl',LANG=='fa');document.querySelector('.adlb').textContent=pL('Ad','تبلیغ');
+    lnk.href=C.link||'#';lnk.style.pointerEvents=C.link?'':'none';
+    xb.classList.add('hide');box.classList.remove('hide');num.textContent=C.seconds;
+    ring.style.transition='none';ring.style.strokeDashoffset=0;
+    img.onerror=()=>close(go);
+    img.onload=()=>{
+      v.classList.remove('hide');void ring.getBoundingClientRect();
+      ring.style.transition='stroke-dashoffset '+C.seconds+'s linear';ring.style.strokeDashoffset=119.4;
+      let n=C.seconds;
+      tm=setInterval(()=>{n--;num.textContent=Math.max(n,0);if(n<=0){clearInterval(tm);box.classList.add('hide');xb.classList.remove('hide')}},1000);
+      xb.onclick=()=>close(go);
+    };
+    img.src=C.image;
+  }
+  $('over').addEventListener('click',e=>{
+    const b=e.target.closest('button.big');
+    if(!b||busy||!C.enabled||!C.image)return;
+    if(++cnt%Math.max(1,C.everyN|0||1)!==0)return;
+    const fn=b.onclick;if(!fn)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    open(()=>fn.call(b));
+  },true);
+})();
 setLang(LANG);
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
