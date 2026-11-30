@@ -346,6 +346,71 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #trk u{box-shadow:0 0 10px #ffd23f}
 @media (max-height:780px){.pl{height:20px;font-size:.7rem}.pl em{line-height:14px;font-size:.75rem}}
 @media (prefers-reduced-motion:reduce){#duel .wrap::before,#duel .wrap::after,.rdyn,#dgo,.dfx,#mid.low .bar i{animation:none}}
+/* ===== v26 visual pack: solo, memory, chord, harmony, parrot ===== */
+#game::before,#game::after,#mem::before,#mem::after,#chd::before,#chd::after,#hm::before,#hm::after{position:fixed;color:#fff;opacity:.14;font-weight:900;pointer-events:none;z-index:0;animation:ndrift 11s ease-in-out infinite alternate}
+#game::before,#mem::before,#chd::before,#hm::before{content:'\266A';font-size:96px;left:4%;top:14%}
+#game::after,#mem::after,#chd::after,#hm::after{content:'\266B';font-size:120px;right:3%;bottom:16%;animation-duration:14s}
+#hm::before,#hm::after{color:var(--ac);opacity:.13}
+#game>*,#mem>*,#chd>*,#hm>*{position:relative;z-index:1}
+#game .card{background:linear-gradient(#fffdf6,#fff1cf);box-shadow:0 7px 0 #1d1a24,inset 0 0 0 3px #fff}
+#game .keys:not(.w2) button{position:relative;color:#fff;text-shadow:0 2px 0 #0006}
+#game .keys:not(.w2) button small{color:#fff;opacity:.9}
+#game .keys:not(.w2) button:nth-child(1){background:#ff5f57}
+#game .keys:not(.w2) button:nth-child(2){background:#ff9f1c}
+#game .keys:not(.w2) button:nth-child(3){background:#ffd23f;color:#2b2430;text-shadow:none}
+#game .keys:not(.w2) button:nth-child(4){background:#37b24d}
+#game .keys:not(.w2) button:nth-child(5){background:#00b8f0}
+#game .keys:not(.w2) button:nth-child(6){background:#5c7cfa}
+#game .keys:not(.w2) button:nth-child(7){background:#cc5de8}
+#game .keys:not(.w2) button:nth-child(3) small{color:#2b2430}
+#game .keys:not(.w2) button::after{content:'';position:absolute;left:9px;right:9px;top:4px;height:28%;border-radius:10px;background:#fff4;pointer-events:none}
+#game .keys.w2 button{background:linear-gradient(#fff,#efe9ff)}
+#game .keys button.ok{animation:dpulse .5s ease-out}
+#game .keys button.no{animation:dshake .35s}
+#game.low .bar i{background:linear-gradient(#ff8a80,#ff3b30);animation:dlow .4s ease-in-out infinite alternate}
+#game .card{position:relative}
+/* memory */
+#mem{background:radial-gradient(circle at 18% 12%,#ffffff14 0 10%,transparent 11%),radial-gradient(circle at 88% 84%,#ffffff10 0 14%,transparent 15%),linear-gradient(#4a5568,#262d3a)}
+#mt{background:#0004;border-radius:999px;padding:6px 20px;margin-top:10px;font-size:1.45rem}
+.mc{position:relative;overflow:hidden;box-shadow:0 5px 0 #0006,inset 0 0 0 3px #fff3}
+.mc:not(.o){background:linear-gradient(#ffffff3a 0 45%,transparent 45%),var(--c,#ffbc2e)}
+.mc:not(.o)::before{content:'\266A';display:flex;align-items:center;justify-content:center;height:100%;font-size:2rem;color:#fff;text-shadow:0 2px 0 #0004}
+.mc:nth-child(2n):not(.o)::before{content:'\266B'}
+.mc.o{animation:dflip .3s ease-out}
+@keyframes dflip{from{transform:scaleX(.1)}}
+.mc:nth-child(7n+1){--c:#ff5f57}
+.mc:nth-child(7n+2){--c:#ff9f1c}
+.mc:nth-child(7n+3){--c:#ffd23f}
+.mc:nth-child(7n+4){--c:#37b24d}
+.mc:nth-child(7n+5){--c:#00b8f0}
+.mc:nth-child(7n+6){--c:#5c7cfa}
+.mc:nth-child(7n+7){--c:#cc5de8}
+/* chord guess */
+#chd{background:radial-gradient(circle at 82% 8%,#ffffff18 0 12%,transparent 13%),linear-gradient(#43377f,#1f1a3d)}
+#ct{background:#0004;border-radius:18px;padding:8px 12px}
+.cg button,.cq button{position:relative;color:#fff;font-weight:900;text-shadow:0 2px 0 #0006;border-radius:14px}
+.cg button:nth-child(1){background:#ff5f57}
+.cg button:nth-child(2){background:#ff7a45}
+.cg button:nth-child(3){background:#ff9f1c}
+.cg button:nth-child(4){background:#ffbb2e;color:#2b2430;text-shadow:none}
+.cg button:nth-child(5){background:#ffd23f;color:#2b2430;text-shadow:none}
+.cg button:nth-child(6){background:#37b24d}
+.cg button:nth-child(7){background:#1aa985}
+.cg button:nth-child(8){background:#00b8f0}
+.cg button:nth-child(9){background:#339af0}
+.cg button:nth-child(10){background:#5c7cfa}
+.cg button:nth-child(11){background:#9775fa}
+.cg button:nth-child(12){background:#cc5de8}
+.cq button:nth-child(1){background:#ffe066;color:#2b2430;text-shadow:none}.cq button:nth-child(2){background:#a5b4fc;color:#2b2430;text-shadow:none}
+.cg button.s,.cq button.s{background:#fff!important;color:#2b2430!important;text-shadow:none;box-shadow:0 0 0 4px #ffd23f,0 3px 0 #111;transform:scale(1.06)}
+#chd .big{background:linear-gradient(#69db7c,#37b24d);color:#fff;border:3px solid #111;box-shadow:0 4px 0 #111;font-weight:900;text-shadow:0 2px 0 #0005;border-radius:16px}
+/* harmony */
+.hh{background:#fff;border:3px solid #1d1a24;border-radius:18px;padding:6px 12px;box-shadow:0 3px 0 #1d1a24}
+.hcard{background:linear-gradient(#fffdf6,#fff1cf)}
+/* parrot echo (solo) */
+#pe .ppad{position:relative}
+#pe .ppad::after{content:'';position:absolute;top:6px;right:7px;width:9px;height:38%;border-radius:6px;background:#fff5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#game::before,#game::after,#mem::before,#mem::after,#chd::before,#chd::after,#hm::before,#hm::after,.mc.o{animation:none}}
 .wrap.act{box-shadow:inset 0 0 0 7px #ffd23f}
 /* Parrot Duel v22: one parrot per player */
 #dpe .wrap.t{background:radial-gradient(circle at 15% 25%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 85% 70%,#fff2 0 12%,transparent 13%),linear-gradient(#28d0ff,#0090d0)}
@@ -477,10 +542,10 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <h2 class="sec" id="s1">1 Player</h2>
   <div class="grid">
     <div class="gc" style="background:#fab005" onclick="start('echo')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(10 2) scale(.9)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(20 29) scale(.8)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
       <em>Kids</em><b>Parrot Echo</b></div>
     <div class="gc" style="background:#20c997" onclick="start('cat')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(10 2) scale(.9)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g><circle cx="88" cy="102" r="5" fill="#1d1a24"/><circle cx="112" cy="102" r="5" fill="#1d1a24"/></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(18 18) scale(.84)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g><circle cx="88" cy="102" r="5" fill="#1d1a24"/><circle cx="112" cy="102" r="5" fill="#1d1a24"/></g></svg>
       <em>Kids</em><b>Rocket Cat</b></div>
     <div class="gc" style="background:#00b8f0" onclick="start('solo',false)">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#1d1a24"><ellipse cx="40" cy="88" rx="13" ry="9"/><ellipse cx="85" cy="64" rx="13" ry="9"/><ellipse cx="130" cy="48" rx="13" ry="9"/></g><circle cx="150" cy="150" r="30" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 150V130M150 150l14 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
@@ -1001,7 +1066,7 @@ function next(){
 }
 function tick(){
   const r=(dl-performance.now())/(st.t*1000);
-  $('mid').classList.toggle('low',r<.3&&r>0);
+  $('mid').classList.toggle('low',r<.3&&r>0);$('game').classList.toggle('low',r<.3&&r>0);
   setBar(Math.max(0,r*100)+'%');
   if(r<=0){ans(-1,0);return}
   raf=requestAnimationFrame(tick);
@@ -1016,7 +1081,7 @@ function ans(i,pl){
     st.out[p]=1;document.querySelectorAll(sel+' button')[i].classList.add('no');if(st.mode=='tug')push(1-p);
     if(!(st.out[0]&&st.out[1])){setMsg('❌ Player '+(p+1)+' missed!');return}
   }
-  locked=true;cancelAnimationFrame(raf);$('mid').classList.remove('low');
+  locked=true;cancelAnimationFrame(raf);$('mid').classList.remove('low');$('game').classList.remove('low');
   all('.keys',c=>c.children[right]&&c.children[right].classList.add('ok'));
   if(st.snd)st.snd.forEach(play);else if(st.mode!='tug'&&!st.sym){play(cur);draw(cur,false)}
   if(ok){
@@ -1024,17 +1089,18 @@ function ans(i,pl){
     const pts=10+Math.ceil(rem*2)+(two?0:Math.min(st.streak,10));
     st.sc[p]+=st.mode=='tug'?1:pts;if(st.mode=='tug')push(p);
     setMsg(two?'⚡ Player '+(p+1)+' was first!'+(st.mode=='tug'?' Pull!':' +'+pts):'✅ Correct! +'+pts);
-    if(two)dFx(p,st.mode=='tug'?'⚡ '+pL('Pull!','بکش!'):'⚡ +'+pts);
+    if(two)dFx(p,st.mode=='tug'?'⚡ '+pL('Pull!','بکش!'):'⚡ +'+pts);else sFx('+'+pts+(st.streak>2?' 🔥'+st.streak:''));
     if(!two)st.t=Math.max(2.5,st.t-.2);
   }else{
     st.streak=0;
     if(!two&&i>=0)document.querySelectorAll('#keys button')[i].classList.add('no');
     setMsg((i<0?"⏰ Time's up! ":two?'Both missed! ':'❌ ')+'Answer: '+((st.mode=='tug'||st.sym)?st.opts[right]:NAMES[right]+' ('+SOL[right]+')'));
-    if(!two)st.lives--;
+    if(!two){st.lives--;sFx(i<0?'⏰':'💔')}
   }
   hud();
   timer=setTimeout(after,1400);
 }
+function sFx(t){const c=document.querySelector('#game .card');if(!c)return;const f=document.createElement('div');f.className='dfx';f.textContent=t;c.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function dFx(p,t){const h=document.querySelectorAll('#duel .half')[1-p],w=h&&h.parentNode;if(!h)return;const f=document.createElement('div');f.className='dfx';f.textContent=t;h.appendChild(f);w.classList.remove('win');void w.offsetWidth;w.classList.add('win');setTimeout(()=>{f.remove();w.classList.remove('win')},1000)}
 function after(){
   if(!st)return;
