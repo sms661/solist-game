@@ -426,6 +426,51 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 /* 7 bell-coloured pads */
 #dpe .ppad,#pepad .ppad{padding:0 2px;font-size:.95rem;min-width:0}
 #dpe .ppad small,#pepad .ppad small{font-size:.7rem}
+/* Note Flyer */
+#fy{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:linear-gradient(#8fdcff,#e8f8ff);padding-top:env(safe-area-inset-top,0px);overflow:hidden}
+#fyt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
+#fyh{font-size:1.5rem;filter:drop-shadow(0 2px 0 #0003)}
+#fyl{display:flex;gap:6px;justify-content:center;padding:2px 10px 8px;direction:ltr}
+#fyl i{font-style:normal;font-size:.72rem;font-weight:900;min-width:38px;text-align:center;padding:3px 0;border-radius:999px;border:3px solid #1d1a24;background:#fff8;color:#2b2430;opacity:.6}
+#fyl i.d{background:var(--c);color:#fff;opacity:1;text-shadow:0 1px 0 #0005}
+#fyl i.c{background:#fff;opacity:1;box-shadow:0 0 0 3px var(--c);transform:scale(1.1)}
+#fyw{position:relative;flex:1;min-height:230px;margin:0 10px;border:4px solid #1d1a24;border-radius:22px;overflow:hidden;background:linear-gradient(#4fc0ff 0,#a9e4ff 62%,#e6f7ff 100%);box-shadow:0 6px 0 #1d1a24}
+.fc{position:absolute;width:62px;height:22px;background:#fff;border-radius:20px;box-shadow:18px -10px 0 5px #fff,36px 0 0 0 #fff;opacity:.9;animation:fcl 24s linear infinite alternate}
+@keyframes fcl{to{margin-left:30px}}
+.fsun{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9bf,#ffd23f);border:3px solid #1d1a24;box-shadow:0 0 0 5px #ffe06655}
+#fyb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;background:#0005;color:#fff;font-weight:800;border-radius:16px;padding:5px 14px;white-space:nowrap;font-size:.98rem;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+#fyb:empty{display:none}
+.fwall{position:absolute;z-index:2;border:4px solid #1d1a24;border-radius:10px;box-sizing:border-box;background:linear-gradient(90deg,#fff3 0 14%,transparent 14% 86%,#0003 86%),repeating-linear-gradient(0deg,transparent 0 22px,#0003 22px 24px),var(--wc,#8b5cf6)}
+#fgrd{position:absolute;left:0;right:0;bottom:0;height:10%;z-index:1;background:linear-gradient(#6cbf5a,#4aa23d);border-top:4px solid #1d1a24}
+#fnote{position:absolute;z-index:4;width:56px;height:56px;filter:drop-shadow(0 3px 0 #0003)}
+#fnote.tr{transition:left .8s ease-in,top .8s ease-in-out}
+#fnote .wg{transform-box:fill-box;transform-origin:50% 100%;animation:flap .28s ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(-24deg) scaleY(.8)}}
+#fnote .mo{transform-box:fill-box;transform-origin:center;transform:scaleY(.45)}
+#fnote.vc .mo{transform:scaleY(1.5)}
+#fnote.dz svg{animation:fspin .6s linear infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+#fnote.sq svg{transform:scaleY(.6);transform-origin:50% 100%}
+#fym{padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;gap:6px;align-items:center}
+#fytn{position:relative;width:100%;max-width:380px;height:22px;border-radius:12px;background:#33415c;border:3px solid #1d1a24;direction:ltr;overflow:hidden}
+#fyz{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:35%;background:linear-gradient(#8ce99a,#37b24d)}
+#fyd{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;border-radius:4px;background:#fff;border:2px solid #1d1a24;left:50%;opacity:.25;transition:left .08s linear}
+.fyx{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:380px;direction:ltr;font-size:.8rem;font-weight:800;color:#2b2430}
+.fyx b{font-size:1rem;min-width:90px;text-align:center}
+.fyf{display:flex;align-items:center;gap:12px;width:100%;max-width:380px;justify-content:center}
+.fylv{flex:1;max-width:140px;height:12px;border-radius:8px;background:#0003;overflow:hidden}
+.fylv i{display:block;height:100%;width:0;background:linear-gradient(90deg,#69db7c,#ffd23f)}
+.fyp{position:absolute;inset:0;z-index:20;background:#0b2b3aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#fff}
+.fyp h2{margin:0;font-size:1.5rem}.fyp p{margin:0;max-width:340px;line-height:1.6}
+.fyp .big{max-width:300px;background:#ffd23f;color:#2b2430}
+.fyp .big.alt{background:#fff}
+.fyi{font-size:3.2rem}
+.fys{font-size:.85rem;opacity:.8}
+.fypg{width:70%;max-width:260px;height:12px;border-radius:8px;background:#fff3;overflow:hidden}
+.fypg i{display:block;height:100%;width:0;background:#ffd23f}
+.fyp .fylv{width:70%;max-width:260px;max-height:12px}
+.fyk{display:flex;gap:8px}
+@media (prefers-reduced-motion:reduce){.fc,#fnote .wg{animation:none}}
 .wrap.act{box-shadow:inset 0 0 0 7px #ffd23f}
 /* Parrot Duel v22: one parrot per player */
 #dpe .wrap.t{background:radial-gradient(circle at 15% 25%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 85% 70%,#fff2 0 12%,transparent 13%),linear-gradient(#28d0ff,#0090d0)}
@@ -586,6 +631,9 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
     <div class="gc" style="background:#7048e8" onclick="start('hm')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g stroke="#1d1a24" stroke-width="4"><ellipse cx="60" cy="40" rx="13" ry="9" fill="#ff5f57"/><ellipse cx="60" cy="64" rx="13" ry="9" fill="#ff9f1c"/><ellipse cx="60" cy="88" rx="13" ry="9" fill="#00b8f0"/><ellipse cx="60" cy="112" rx="13" ry="9" fill="#37b24d"/><ellipse cx="130" cy="48" rx="13" ry="9" fill="#ff5f57"/><ellipse cx="130" cy="72" rx="13" ry="9" fill="#ff9f1c"/><ellipse cx="130" cy="96" rx="13" ry="9" fill="#00b8f0"/><ellipse cx="130" cy="120" rx="13" ry="9" fill="#37b24d"/></g></svg>
       <b>Harmony Challenge</b></div>
+    <div class="gc" style="background:#e64980" onclick="start('fly')">
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="120" y="54" width="34" height="52" rx="6" fill="#8b5cf6"/><rect x="120" y="136" width="34" height="46" rx="6" fill="#8b5cf6"/><path d="M14 150Q40 140 60 134" fill="none" stroke="#fff" stroke-dasharray="2 11" stroke-width="5"/><g transform="translate(40 69) scale(1.25)"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 8V38" stroke-width="5"/><path d="M38 8Q50 12 52 28Q44 22 38 22Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></g></g><g fill="#ffd23f" stroke="#1d1a24" stroke-width="3"><path d="M176 108l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/></g></svg>
+      <em>Voice</em><b>Note Flyer</b></div>
   </div>
 </div>
 
@@ -699,6 +747,18 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
     </svg>
   </div>
   <div id="mzz"><div class="bt"><button id="mzu" onclick="mzAns(1)"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 3L31 26H3Z" fill="#fff" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/></svg>Higher</button><button id="mzn" onclick="mzAns(-1)"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 27L31 4H3Z" fill="#fff" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/></svg>Lower</button></div><button id="mzr" class="pill" onclick="mzRep()">🔊 Listen again</button></div>
+</div>
+<div id="fy" class="hide">
+  <div id="fyt"><button class="pill" onclick="exitGame()">EXIT</button><span id="fyh"></span><span class="pill" id="fys"></span></div>
+  <div id="fyl"></div>
+  <div id="fyw"><b class="fc" style="left:6%;top:9%"></b><b class="fc" style="left:50%;top:22%;transform:scale(.7)"></b><b class="fsun"></b>
+    <div id="fyb" role="status"></div>
+    <div class="fwall" id="fwt"></div><div class="fwall" id="fwb"></div>
+    <div id="fgrd"></div>
+    <div id="fnote"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 8V38" stroke-width="5"/><path d="M38 8Q50 12 52 28Q44 22 38 22Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></svg></div>
+  </div>
+  <div id="fym"><div id="fytn"><i id="fyz"></i><i id="fyd"></i></div><div class="fyx"><span>Lower</span><b id="fynm"></b><span>Higher</span></div><div class="fyf"><button class="pill" id="fyre" onclick="flyListen()"><span aria-hidden="true">🔊</span> <span>Listen again</span></button><div class="fylv"><i id="fylv2"></i></div></div></div>
+  <div id="fyc" class="fyp hide"></div>
 </div>
 <div id="dpe" class="hide dscr">
   <div class="wrap t" id="dpew1"><div class="half t"><div class="dbr"><div class="dbird" id="dpeb1"></div><div class="dbm"><div class="msg" id="dpem1"></div><span class="dst" id="dpes1"></span></div></div><div class="dpads" id="dpep1"></div></div></div>
@@ -1038,12 +1098,12 @@ function tugQ(){
 }
 function rend(){$('trk').innerHTML=Array.from({length:2*TN+1},(_,j)=>{const k=j-TN;return `<i style="background:${k<0?'#00c2f0':k>0?'#ff5f57':'#fff'};opacity:${k==st.m?1:.5}">${k==st.m?'<u></u>':Math.abs(k)==TN?'🏁':''}</i>`}).join('')}
 function push(q){st.m+=q?-1:1;rend();if(Math.abs(st.m)>=TN)st.out=[1,1]}
-function show(id){['menu','game','duel','mem','chd','hm','gi','pe','mz','dpe','dcr','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
-function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true;peStop()}
+function show(id){['menu','game','duel','mem','chd','hm','gi','pe','mz','fy','dpe','dcr','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
+function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true;peStop();flyStop()}
 function exitGame(){stop();st=null;show('menu')}
 
 let lastGame=['solo',false];
-function start(mode,ear,sym){lastGame=[mode,ear,sym];gameTheme(mode,ear,sym);if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();if(mode=='echo2')return dpeStart();if(mode=='cat2')return dcrStart();
+function start(mode,ear,sym){lastGame=[mode,ear,sym];gameTheme(mode,ear,sym);if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();if(mode=='fly')return flyStart();if(mode=='echo2')return dpeStart();if(mode=='cat2')return dcrStart();
   $('keys').innerHTML=sym?'':keyHtml(0);$('keys').classList.toggle('w2',!!sym);
   $('dk0').innerHTML=mode=='tug'?'':keyHtml(0);$('dk1').innerHTML=mode=='tug'?'':keyHtml(1);['dk0','dk1'].forEach(id=>$(id).classList.toggle('w2',mode=='tug'));
   stop();
@@ -1332,8 +1392,8 @@ function peEnd(win){
   $('over').innerHTML=`<p>${win?pL('You are a Parrot Master!','تو استاد طوطی‌ها شدی!'):'Game over!'}</p><b>${pe.stars}</b><p>Your score</p><p>🏆 Best: ${pe.best}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
 }
 /* ===== Rocket Cat (kids) ===== */
-Object.assign(TRD,{'Rocket Cat':'گربه‌ی موشکی','Higher':'بالاتر','Lower':'پایین‌تر'});
-GI.set("start('cat')",['Mishi the rocket cat hears two notes. Is the second note higher or lower than the first? Tap the green arrow for higher or the purple arrow for lower, then watch Mishi fly to the right place! High notes are up, low notes are down. 10 flights per game.','میشی گربه‌ی موشکی دو تا نت می‌شنوه. نت دوم بالاتره یا پایین‌تر از نت اول؟ فلش سبز رو برای بالاتر و فلش بنفش رو برای پایین‌تر بزن و ببین میشی کجا پرواز می‌کنه! نت‌های زیر بالا و نت‌های بم پایین‌ان. هر بازی ۱۰ پرواز داره.']);
+Object.assign(TRD,{'Rocket Cat':'گربه‌ی موشکی','Higher':'زیرتر','Lower':'بم‌تر'});
+GI.set("start('cat')",['Mishi the rocket cat hears two notes. Is the second note higher or lower than the first? Tap the green arrow for higher or the purple arrow for lower, then watch Mishi fly to the right place! High notes are up, low notes are down. 10 flights per game.','میشی گربه‌ی موشکی دو تا نت می‌شنوه. نت دوم زیرتره یا بم‌تر از نت اول؟ فلش سبز رو برای زیرتر و فلش بنفش رو برای بم‌تر بزن و ببین میشی کجا پرواز می‌کنه! نت‌های زیر بالا و نت‌های بم پایین‌ان. هر بازی ۱۰ پرواز داره.']);
 var mz=null;
 const MZ_S=[48,50,52,53,55,57,59,60,62,64,65,67,69,71,72,74,76,77,79,81,83],MZ_G=[7,6,6,5,5,4,3,3,2,2];
 const MZ_NM=[['Do','Re','Mi','Fa','Sol','La','Si'],['دو','ر','می','فا','سل','لا','سی']];
@@ -1368,7 +1428,7 @@ function mzNote(m){pn(m,0,.9);mzCat('sing',320)}
 function mzPlay(){
   mz.phase='listen';mzLock(true);mzNote(mz.n1);
   peAt(()=>mzNote(mz.n2),900);
-  peAt(()=>{mz.phase='ask';mzSay(pL('Is the 2nd note higher or lower?','نت دوم بالاتره یا پایین‌تر؟'));mzDots();mzLock(false)},1900);
+  peAt(()=>{mz.phase='ask';mzSay(pL('Is the 2nd note higher or lower?','نت دوم زیرتره یا بم‌تر؟'));mzDots();mzLock(false)},1900);
 }
 function mzRep(){if(!mz||mz.phase!='ask')return;mzSay(pL('Listen again!','دوباره گوش بده!'));mzPlay()}
 function mzAns(d){
@@ -1381,7 +1441,7 @@ function mzAns(d){
   mzSweep(mz.n1,mz.n2);
   peAt(()=>{
     c.classList.remove('fly','goup','godown');
-    const nm=MZ_NM[fa],sub=nm[mz.i1%7]+' → '+nm[mz.i2%7]+'  '+(mz.dir>0?pL('Higher!','بالاتر!'):pL('Lower!','پایین‌تر!'));
+    const nm=MZ_NM[fa],sub=nm[mz.i1%7]+' → '+nm[mz.i2%7]+'  '+(mz.dir>0?pL('Higher!','زیرتر!'):pL('Lower!','بم‌تر!'));
     mz.res.push(ok);
     if(ok){mz.ok++;mzCat('happy',1300);mzMeow();mzSay(pPick(MZ_OK[fa]),sub)}
     else{mzCat('bonk',1500);peChirp(0);mzSay(pPick(MZ_BAD[fa]),sub)}
@@ -1402,7 +1462,7 @@ function gameTheme(m,e,s){const c=m!='solo'?null:s=='key'?'#3b5bdb':s=='iv'?'#f7
 Object.assign(TRD,{'Player 1':'بازیکن ۱','Player 2':'بازیکن ۲'});
 Object.assign(TRD,{'Parrot Echo Duel':'دوئل طوطی مقلد','Rocket Cat Duel':'دوئل گربه‌ی موشکی'});
 GI.set("start('echo2')",["Echo chain! Players take turns. Repeat the whole tune from the start, then add one new note for your friend. Whoever plays a wrong note loses the round. First to win 2 rounds wins!","زنجیره‌ی طوطی! نوبتی بازی می‌کنید. آهنگ رو از اول تکرار کن و بعد یه نت جدید برای دوستت اضافه کن. هر کس نت اشتباه بزنه، اون دور رو می‌بازه. اولی که ۲ دور ببره برنده‌ست!"]);
-GI.set("start('cat2')",["Both players hear two notes. Is the second one higher or lower? The first to tap the right answer wins the point, but a wrong tap locks you out of that question. 10 rounds!","هر دو نفر دو تا نت می‌شنوید. نت دوم بالاتره یا پایین‌تر؟ هر کس زودتر جواب درست رو بزنه امتیاز می‌گیره، ولی جواب اشتباه شما رو از اون سوال بیرون می‌کنه. ۱۰ دور!"]);
+GI.set("start('cat2')",["Both players hear two notes. Is the second one higher or lower? The first to tap the right answer wins the point, but a wrong tap locks you out of that question. 10 rounds!","هر دو نفر دو تا نت می‌شنوید. نت دوم زیرتره یا بم‌تر؟ هر کس زودتر جواب درست رو بزنه امتیاز می‌گیره، ولی جواب اشتباه شما رو از اون سوال بیرون می‌کنه. ۱۰ دور!"]);
 const ddOver=(a,c)=>{show('over');$('over').innerHTML=`<p>${a==c?"🤝 It's a tie!":'🏆 Winner: Player '+(a>c?'1 🔴':'2 🔵')}</p><p>🔴 <b>${a}</b> &nbsp; 🔵 <b>${c}</b></p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`};
 const ddMsg=(id,t)=>{const e=$(id);e.dir=LANG=='fa'?'rtl':'ltr';e.textContent=t};
 /* ---------- Parrot Echo Duel ---------- */
@@ -1525,7 +1585,7 @@ function dcrPlay(){
   peAt(()=>{pn(DCR.n2,0,.9);dcrCats('sing',320);dcrMew(0,'sing',mzHz(DCR.n2));dcrMew(1,'sing',mzHz(DCR.n2))},900);
   peAt(()=>{
     DCR.phase='ask';const tk=++DCR.tk;
-    [0,1].forEach(p=>{dcrKeys(p,false);ddMsg('dcrm'+p,pL('Higher or lower? GO!','بالاتر یا پایین‌تر؟ بزن!'))});
+    [0,1].forEach(p=>{dcrKeys(p,false);ddMsg('dcrm'+p,pL('Higher or lower? GO!','زیرتر یا بم‌تر؟ بزن!'))});
     const bi=document.querySelector('#dcrbar i');bi.style.transition='none';bi.style.width='100%';void bi.offsetWidth;bi.style.transition='width 6s linear';bi.style.width='0%';
     peAt(()=>{if(DCR.tk==tk)dcrReveal(-1)},6000);
   },1900);
@@ -1551,7 +1611,7 @@ function dcrReveal(w){
   const el=$('dcr');el.classList.add('rev');el.style.setProperty('--f',mzF(DCR.n2));mzSweep(DCR.n1,DCR.n2);
   if(w>=0)DCR.sc[w]++;
   peAt(()=>{
-    const say=DCR.dir>0?pL('Higher!','بالاتر!'):pL('Lower!','پایین‌تر!');
+    const say=DCR.dir>0?pL('Higher!','زیرتر!'):pL('Lower!','بم‌تر!');
     cats.forEach(c=>c.classList.remove('fly','goup','godown'));
     [0,1].forEach(p=>{
       const c=cats[1-p];
@@ -1563,6 +1623,172 @@ function dcrReveal(w){
   },1000);
   peAt(()=>{DCR.r++;dcrRound()},3400);
 }
+/* ===== Note Flyer: sing the C major scale to fly a note through the wall ===== */
+Object.assign(TRD,{'Note Flyer':'نت پرنده','Voice':'خوانش'});
+GI.set("start('fly')",["Sing the notes of the C major scale into the microphone! The flying note must pass through the gap in the wall. Sing it in tune and it flies through. Too low and it sinks into the wall below, too high and it bumps the wall above. Stay silent and it drops to the ground. Sing the same note one octave higher and it flies right over the wall! Do – Re – Mi – Fa – Sol – La – Si. Headphones work best. You have 3 hearts.","نت‌های گام دو ماژور رو جلوی میکروفون بخون! نت پرنده باید از شکاف دیوار رد بشه. درست بخونی رد می‌شه. بم‌تر بخونی پایین میاد و به دیوار می‌خوره، زیرتر بخونی بالا می‌ره و به دیوار می‌خوره. ساکت بمونی روی زمین می‌افته. همون نت رو یک اکتاو بالاتر بخونی از بالای دیوار رد می‌شه! دو – ر – می – فا – سل – لا – سی. با هدفون بهتر کار می‌کنه. ۳ تا قلب داری."]);
+const FLY_SEMI=[0,2,4,5,7,9,11],FLY_TOL=[70,65,60,55,50,45,40],FLY_C0=261.6256;
+const FLY_SOL=[['Do','Re','Mi','Fa','Sol','La','Si'],['دو','ر','می','فا','سل','لا','سی']];
+const FLY_CHR=[['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],['دو','دو♯','ر','می♭','می','فا','فا♯','سل','لا♭','لا','سی♭','سی']];
+var fy=null;
+const flyF=()=>LANG=='fa'?1:0;
+function flyYin(b,sr){
+  const half=b.length>>1,tmin=Math.max(2,Math.floor(sr/1100)),tmax=Math.min(half-2,Math.floor(sr/70)),d=new Float32Array(tmax+2);
+  for(let t=1;t<=tmax+1;t++){let s=0;for(let i=0;i<half;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
+  let run=0;d[0]=1;for(let t=1;t<=tmax+1;t++){run+=d[t];d[t]=run?d[t]*t/run:1}
+  let tau=-1;for(let t=tmin;t<=tmax;t++){if(d[t]<.15){while(t+1<=tmax&&d[t+1]<d[t])t++;tau=t;break}}
+  if(tau<0)return null;
+  const a=d[tau-1],c0=d[tau],c=d[tau+1],den=a-2*c0+c,sh=den?(a-c)/(2*den):0;
+  return {f:sr/(tau+sh),p:1-c0};
+}
+function flyStop(){if(!fy)return;cancelAnimationFrame(fy.raf);try{fy.stream&&fy.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{fy.src&&fy.src.disconnect()}catch(e){}fy=null}
+function flyPanel(h){const p=$('fyc');p.innerHTML=h;p.classList.remove('hide')}
+function flyPanelHide(){$('fyc').classList.add('hide')}
+function flyHud(){$('fyh').innerHTML='❤'.repeat(fy.lives)+(fy.lives<3?'<span style="opacity:.3">'+'❤'.repeat(3-fy.lives)+'</span>':'');$('fys').innerHTML='⭐ '+fy.score}
+function flyDots(){$('fyl').innerHTML=FLY_SOL[flyF()].map((n,i)=>`<i class="${i<fy.lvl?'d':i==fy.lvl?'c':''}" style="--c:${PE_C[i]}">${n}</i>`).join('')}
+function flyStart(){
+  stop();st=null;let b=0;try{b=+localStorage.getItem('nf')||0}catch(e){}
+  fy={ph:'init',lives:3,score:0,lvl:0,k:0,best:b,acc:[],hist:[],vc:[],cv:[],lt:0,lf:0,rms:0,sil:0,vy:0,y:0,x:0,tp:0,tol:70,tf:FLY_C0,cal:0};
+  show('fy');flyHud();flyDots();flyResetNote();$('fyb').textContent='';
+  flyPanel(`<div class="fyi">🎤</div><h2>${pL('Note Flyer','نت پرنده')}</h2><p>${pL('Sing the scale to fly the note through the wall! Headphones work best.','گام رو بخون تا نت از دیوار رد بشه! با هدفون بهتر کار می‌کنه.')}</p><button class="big" onclick="flyBegin()">🎤 ${pL('Start','شروع')}</button><p class="fys">${pL('The microphone is only used live to hear your pitch. Nothing is recorded.','میکروفون فقط لحظه‌ای برای تشخیص صدات استفاده می‌شه. چیزی ضبط نمی‌شه.')}</p>`);
+}
+async function flyBegin(mock){
+  if(!fy)return;
+  if(mock){fy.force=0;return flyCalStart()}
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw {name:'NoAPI'};
+    const c=acx();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if(!fy){stream.getTracks().forEach(t=>t.stop());return}
+    fy.stream=stream;fy.sr=c.sampleRate;fy.src=c.createMediaStreamSource(stream);fy.an=c.createAnalyser();fy.an.fftSize=2048;fy.buf=new Float32Array(2048);fy.src.connect(fy.an);
+    flyCalStart();
+  }catch(e){
+    const n=e&&e.name,m=n=='NotAllowedError'||n=='SecurityError'?pL('The microphone is blocked. Allow microphone access for this app, then try again.','میکروفون بسته‌ست. دسترسی میکروفون رو برای این برنامه مجاز کن و دوباره امتحان کن.'):n=='NotFoundError'?pL('No microphone was found on this device.','میکروفونی روی این دستگاه پیدا نشد.'):pL('The microphone could not be started on this device.','میکروفون روی این دستگاه راه نیفتاد.');
+    if(fy)flyPanel(`<div class="fyi">🎤</div><p>${m}</p><button class="big" onclick="flyBegin()">${pL('Try again','دوباره امتحان کن')}</button><button class="big alt" onclick="exitGame()">${pL('Exit','خروج')}</button>`);
+  }
+}
+function flyCalStart(){
+  fy.ph='cal';fy.cv=[];fy.calWait=1.5;fy.k=0;
+  flyPanel(`<h2>${pL('Sing along: Do (C)','همراه من بخون: دو (C)')}</h2><p>${pL('Sing “laaa” on the note you hear, in your comfy voice.','روی نتی که می‌شنوی «لااا» بخون، با صدای راحت خودت.')}</p><div class="fylv"><i id="fycl"></i></div><div class="fypg"><i id="fycp"></i></div><button class="pill" onclick="flyCalStart()">🔊 ${pL('Listen again','دوباره گوش بده')}</button><p class="fys">${pL('Or pick your voice:','یا صدات رو انتخاب کن:')}</p><div class="fyk"><button class="pill" onclick="flySetK(-1)">${pL('Deep','بم')}</button><button class="pill" onclick="flySetK(0)">${pL('Medium','متوسط')}</button><button class="pill" onclick="flySetK(1)">${pL('High','زیر')}</button></div>`);
+  pn(60,0,1);
+  if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
+}
+function flySetK(k){if(!fy)return;fy.k=k;flyPanel(`<div class="fyi">✅</div><h2>${pL('Got it! Let’s fly.','فهمیدم! بریم پرواز.')}</h2>`);fy.ph='wait';peAt(()=>{flyPanelHide();flyLevel()},900)}
+function flyLayout(){const w=$('fyw'),W=w.clientWidth,H=w.clientHeight,k=Math.max(.7,Math.min(1.5,H/420)),wx=Math.round(W*.68);return {W,H,k,ww:56,wx,gnd:Math.round(H*.9),wt:Math.round(H*.2),gy:Math.round(H*.62),x0:Math.round(W*.12),xe:wx-28}}
+function flyResetNote(){const n=$('fnote');if(!n)return;n.className='';n.style.transition='none';if(fy&&fy.L){n.style.left=(fy.L.x0-28)+'px';n.style.top=(fy.L.gy-28)+'px'}}
+function flyPlace(x,y){const n=$('fnote');n.style.left=(x-28)+'px';n.style.top=(y-28)+'px'}
+function flyY(c){const L=fy.L,a=Math.abs(c),p=a<=100?a*L.k:100*L.k+(a-100)*L.k*.12,y=L.gy-(c<0?-p:p);return Math.max(L.wt+20,Math.min(L.gnd-30,y))}
+function flyLevel(){
+  if(!fy)return;
+  const i=fy.lvl,L=flyLayout();fy.L=L;fy.tol=FLY_TOL[i];fy.tf=FLY_C0*Math.pow(2,fy.k+FLY_SEMI[i]/12);
+  const th=Math.round(fy.tol*L.k),col=PE_C[i];
+  const wt=$('fwt'),wb=$('fwb');
+  [wt,wb].forEach(e=>{e.style.left=L.wx+'px';e.style.width=L.ww+'px';e.style.setProperty('--wc',col)});
+  wt.style.top=L.wt+'px';wt.style.height=Math.max(8,L.gy-th-L.wt)+'px';
+  wb.style.top=(L.gy+th)+'px';wb.style.height=Math.max(8,L.gnd-(L.gy+th))+'px';
+  $('fnote').style.setProperty('--nc',col);
+  fy.ph='ref';fy.vc=[];fy.hist=[];fy.sil=0;fy.vy=0;fy.y=L.gy;fy.x=L.x0;fy.t0=0;fy.dur=5.2;fy.done=false;
+  flyResetNote();flyHud();flyDots();flyTunerZone();
+  $('fyb').textContent=pL('Listen: ','گوش کن: ')+FLY_SOL[flyF()][i]+' ('+'CDEFGAB'[i]+')';
+  $('fyre').disabled=false;
+  pn(60+12*fy.k+FLY_SEMI[i],0,1);
+  if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
+  peAt(()=>{if(fy&&fy.ph=='ref'){fy.ph='fly';fy.t0=performance.now();fy.tp=0;fy.vc=[];fy.hist=[];fy.sil=0}},1500);
+}
+function flyListen(){if(!fy||(fy.ph!='fly'&&fy.ph!='ref'))return;peStop();flyLevel()}
+function flyTunerZone(){const z=$('fyz');z.style.width=(fy.tol/200*100)+'%'}
+function flyRead(now){
+  if(fy.force!==undefined)return fy.force||0;
+  if(!fy.an)return 0;
+  if(now-fy.lt<30)return fy.lf;
+  fy.lt=now;fy.an.getFloatTimeDomainData(fy.buf);
+  let s=0;const b=fy.buf;for(let i=0;i<b.length;i++)s+=b[i]*b[i];
+  const rms=Math.sqrt(s/b.length);fy.rms=rms;
+  let f=0;if(rms>.012){const r=flyYin(b,fy.sr);if(r&&r.p>.8)f=r.f}
+  fy.hist.push(f);if(fy.hist.length>3)fy.hist.shift();
+  const v=fy.hist.filter(x=>x>0).sort((a,c)=>a-c);
+  fy.lf=v.length>=2?v[v.length>>1]:0;
+  return fy.lf;
+}
+function flyLoop(now){
+  if(!fy)return;
+  fy.raf=requestAnimationFrame(flyLoop);
+  const dt=fy.tp?Math.min(.05,(now-fy.tp)/1000):.016;fy.tp=now;
+  const f=flyRead(now);
+  fy.f=f;
+  if(fy.ph=='cal')flyCal(f,now,dt);
+  else if(fy.ph=='fly')flyStep(f,now,dt);
+  flyMeter(f);
+}
+function flyCal(f,now,dt){
+  const lv=$('fycl'),pg=$('fycp');if(lv)lv.style.width=Math.min(100,(fy.rms||0)*900)+'%';
+  if(fy.calWait>0){fy.calWait-=dt;if(pg)pg.style.width='0%';return}
+  if(f){fy.cv.push(f);if(fy.cv.length>60)fy.cv.shift()}else if(fy.cv.length)fy.cv.shift();
+  const n=fy.cv.length;if(pg)pg.style.width=Math.min(100,n/30*100)+'%';
+  if(n>=30){
+    const s=fy.cv.slice().sort((a,b)=>a-b),med=s[s.length>>1],spread=1200*Math.log2(s[s.length-1]/s[0]);
+    if(spread<=160){flySetK(Math.max(-1,Math.min(1,Math.round(Math.log2(med/FLY_C0))))+0)}else fy.cv=fy.cv.slice(-10);
+  }
+}
+function flyStep(f,now,dt){
+  const L=fy.L,el=(now-fy.t0)/1000,prog=Math.min(1,el/fy.dur);
+  let c=null;
+  if(f){c=1200*Math.log2(f/fy.tf);fy.sil=0;fy.vc.push([now,c]);while(fy.vc.length&&now-fy.vc[0][0]>400)fy.vc.shift()}else fy.sil+=dt;
+  fy.c=c;
+  const oct=c!=null&&Math.abs(c-1200)<=fy.tol*1.4;
+  if(c!=null){fy.vy=0;fy.y+=((oct?L.wt-40:flyY(c))-fy.y)*Math.min(1,dt*14)}
+  else if(fy.sil>(el<1?1:.35)){fy.vy+=1100*L.k*dt;fy.y=Math.min(L.gnd-30,fy.y+fy.vy*dt)}
+  fy.x=L.x0+(L.xe-L.x0)*prog;
+  flyPlace(fy.x,fy.y);$('fnote').classList.toggle('vc',c!=null);
+  if(fy.y>=L.gnd-30-.5&&fy.sil>.35)return flyResolve('land',null);
+  if(prog>=1){
+    const r=fy.vc.filter(v=>now-v[0]<=300).map(v=>v[1]),a=(r.length?r:fy.vc.map(v=>v[1])).sort((p,q)=>p-q);
+    if(!a.length)return flyResolve('land',null);
+    const m=a[a.length>>1];
+    flyResolve(Math.abs(m-1200)<=fy.tol*1.4?'over':Math.abs(m)<=fy.tol?'pass':m>0?'high':'low',m);
+  }
+}
+function flyMeter(f){
+  const lv=$('fylv2');if(lv)lv.style.width=Math.min(100,(fy.rms||0)*900)+'%';
+  const nd=$('fyd'),nm=$('fynm');
+  if(fy.ph!='fly'||!f){nd.style.opacity=.25;nm.textContent=fy.ph=='fly'?'—':'';if(fy.ph=='fly'&&!f)$('fyb').textContent=pL('Sing! 🎤','بخون! 🎤');return}
+  const c=fy.c,cc=Math.max(-200,Math.min(200,c));nd.style.opacity=1;nd.style.left=(50+cc/4)+'%';
+  const midi=69+12*Math.log2(f/440),mi=Math.round(midi),ct=Math.round((midi-mi)*100),ix=((mi%12)+12)%12;
+  nm.textContent=FLY_CHR[flyF()][ix]+'\u200E '+(ct>0?'+':'')+ct+'¢';
+  const oct=Math.abs(c-1200)<=fy.tol*1.4;
+  $('fyb').textContent=oct?pL('Octave! 🎉','اکتاو! 🎉'):Math.abs(c)<=fy.tol?pL('Perfect! ✓','عالی! ✓'):c>0?pL('A bit lower ▼','کمی بم‌تر ▼'):pL('A bit higher ▲','کمی زیرتر ▲');
+}
+function flyFx(t){const w=$('fyw'),f=document.createElement('div');f.className='dfx';f.textContent=t;w.appendChild(f);peAt(()=>f.remove(),1000)}
+function flyResolve(kind,c){
+  if(!fy||fy.done)return;fy.done=true;fy.ph='res';
+  const L=fy.L,n=$('fnote');n.classList.remove('vc');n.classList.add('tr');void n.offsetWidth;
+  let msg,pts=0,ok=false;
+  if(kind=='pass'||kind=='over'){
+    ok=true;pts=100+Math.max(0,Math.round(50-Math.abs(kind=='over'?c-1200:c)))+(kind=='over'?50:0);
+    n.style.top=(kind=='over'?L.wt-40:L.gy)+'px';n.style.left=(L.wx+L.ww+90)+'px';
+    msg=(kind=='over'?pL('Over the wall! Octave!','از بالای دیوار! اکتاو!'):pL('Through the gap!','از شکاف رد شد!'))+' +'+pts;
+    peAt(()=>peChirp(1),150);flyFx('⭐ +'+pts);
+    fy.score+=pts;fy.acc.push(Math.min(100,Math.abs(kind=='over'?c-1200:c)));
+  }else if(kind=='land'){
+    n.classList.add('sq');n.style.top=(L.gnd-30)+'px';msg=pL('Silence… the note fell!','ساکت موندی… نت افتاد!');peChirp(0);
+  }else{
+    n.classList.add('dz');n.style.left=(L.wx-60)+'px';peChirp(0);
+    peAt(()=>{if(fy)n.style.top=(L.gnd-30)+'px'},450);
+    msg=kind=='high'?pL('Too high! It bumped the wall.','زیر بود! به دیوار خورد.'):pL('Too low! It hit the wall.','بم بود! به دیوار خورد.');
+  }
+  $('fyb').textContent=msg;flyHud();
+  peAt(()=>{
+    if(!fy)return;
+    if(ok){fy.lvl++;try{if(fy.score>fy.best){fy.best=fy.score;localStorage.setItem('nf',fy.best)}}catch(e){}if(fy.lvl>=7)return flyEnd(true);flyLevel()}
+    else{fy.lives--;flyHud();if(fy.lives<=0)return flyEnd(false);flyLevel()}
+  },1900);
+}
+function flyEnd(win){
+  const sc=fy.score,bs=Math.max(fy.best,sc),a=fy.acc.length?Math.round(100-fy.acc.reduce((p,q)=>p+q,0)/fy.acc.length):0;
+  try{if(sc>+localStorage.getItem('nf'))localStorage.setItem('nf',sc)}catch(e){}
+  flyStop();peStop();show('over');
+  $('over').innerHTML=`<p>${win?pL('You sang the whole scale!','کل گام رو خوندی!'):'Game over!'}</p><b>${sc}</b><p>Your score</p><p>🎯 ${pL('Accuracy','دقت')}: ${a}%</p><p>🏆 Best: ${bs}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
+}
+
 /* ===== interstitial ad after a finished game ===== */
 (function(){
   const C=Object.assign({enabled:true,seconds:10,everyN:1,image:'ad.jpg',link:''},window.AD_CONFIG||{});
