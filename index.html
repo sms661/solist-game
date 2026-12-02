@@ -431,8 +431,9 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #fyt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
 #fyh{font-size:1.5rem;filter:drop-shadow(0 2px 0 #0003)}
 #fyl{display:flex;gap:6px;justify-content:center;padding:2px 10px 8px;direction:ltr}
-#fyl i{font-style:normal;font-size:.72rem;font-weight:900;min-width:38px;text-align:center;padding:3px 0;border-radius:999px;border:3px solid #1d1a24;background:#fff8;color:#2b2430;opacity:.6}
+#fyl i{font-style:normal;font-size:.66rem;font-weight:900;min-width:33px;text-align:center;padding:3px 0;border-radius:999px;border:3px solid #1d1a24;background:#fff8;color:#2b2430;opacity:.6}
 #fyl i.d{background:var(--c);color:#fff;opacity:1;text-shadow:0 1px 0 #0005}
+#fyl i.m{background:#c9ced6;color:#6b7280;opacity:1;text-decoration:line-through}
 #fyl i.c{background:#fff;opacity:1;box-shadow:0 0 0 3px var(--c);transform:scale(1.1)}
 #fyw{position:relative;flex:1;min-height:230px;margin:0 10px;border:4px solid #1d1a24;border-radius:22px;overflow:hidden;background:linear-gradient(#4fc0ff 0,#a9e4ff 62%,#e6f7ff 100%);box-shadow:0 6px 0 #1d1a24}
 .fc{position:absolute;width:62px;height:22px;background:#fff;border-radius:20px;box-shadow:18px -10px 0 5px #fff,36px 0 0 0 #fff;opacity:.9;animation:fcl 24s linear infinite alternate}
@@ -440,7 +441,12 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 .fsun{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9bf,#ffd23f);border:3px solid #1d1a24;box-shadow:0 0 0 5px #ffe06655}
 #fyb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;background:#0005;color:#fff;font-weight:800;border-radius:16px;padding:5px 14px;white-space:nowrap;font-size:.98rem;max-width:94%;overflow:hidden;text-overflow:ellipsis}
 #fyb:empty{display:none}
-.fwall{position:absolute;z-index:2;border:4px solid #1d1a24;border-radius:10px;box-sizing:border-box;background:linear-gradient(90deg,#fff3 0 14%,transparent 14% 86%,#0003 86%),repeating-linear-gradient(0deg,transparent 0 22px,#0003 22px 24px),var(--wc,#8b5cf6)}
+.fw{position:absolute;left:0;top:0;width:56px;height:100%;z-index:2}
+.fwp{position:absolute;left:0;width:56px;box-sizing:border-box;border:4px solid #1d1a24;border-radius:10px;background:linear-gradient(90deg,#fff3 0 14%,transparent 14% 86%,#0003 86%),repeating-linear-gradient(0deg,transparent 0 22px,#0003 22px 24px),var(--wc,#8b5cf6)}
+.fwl{position:absolute;left:50%;transform:translateX(-50%);z-index:1;background:#fff;color:#2b2430;border:3px solid #1d1a24;border-radius:10px;padding:0 6px;font-size:.72rem;font-weight:900;line-height:18px;direction:ltr;white-space:nowrap}
+.fw.wpass .fwp{filter:brightness(1.18)}
+.fw.brk{animation:fbrk .6s forwards}
+@keyframes fbrk{30%{filter:brightness(1.7)}100%{opacity:.2}}
 #fgrd{position:absolute;left:0;right:0;bottom:0;height:10%;z-index:1;background:linear-gradient(#6cbf5a,#4aa23d);border-top:4px solid #1d1a24}
 #fnote{position:absolute;z-index:4;width:56px;height:56px;filter:drop-shadow(0 3px 0 #0003)}
 #fnote.tr{transition:left .8s ease-in,top .8s ease-in-out}
@@ -753,11 +759,10 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <div id="fyl"></div>
   <div id="fyw"><b class="fc" style="left:6%;top:9%"></b><b class="fc" style="left:50%;top:22%;transform:scale(.7)"></b><b class="fsun"></b>
     <div id="fyb" role="status"></div>
-    <div class="fwall" id="fwt"></div><div class="fwall" id="fwb"></div>
     <div id="fgrd"></div>
     <div id="fnote"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 8V38" stroke-width="5"/><path d="M38 8Q50 12 52 28Q44 22 38 22Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></svg></div>
   </div>
-  <div id="fym"><div id="fytn"><i id="fyz"></i><i id="fyd"></i></div><div class="fyx"><span>Lower</span><b id="fynm"></b><span>Higher</span></div><div class="fyf"><button class="pill" id="fyre" onclick="flyListen()"><span aria-hidden="true">🔊</span> <span>Listen again</span></button><div class="fylv"><i id="fylv2"></i></div></div></div>
+  <div id="fym"><div id="fytn"><i id="fyz"></i><i id="fyd"></i></div><div class="fyx"><span>Lower</span><b id="fynm"></b><span>Higher</span></div><div class="fyf"><div class="fylv"><i id="fylv2"></i></div></div></div>
   <div id="fyc" class="fyp hide"></div>
 </div>
 <div id="dpe" class="hide dscr">
@@ -1623,13 +1628,14 @@ function dcrReveal(w){
   },1000);
   peAt(()=>{DCR.r++;dcrRound()},3400);
 }
-/* ===== Note Flyer: sing the C major scale to fly a note through the wall ===== */
+/* ===== Note Flyer: sing the C major scale (Do..Do↑) while walls fly toward the note ===== */
 Object.assign(TRD,{'Note Flyer':'نت پرنده','Voice':'خوانش'});
-GI.set("start('fly')",["Sing the notes of the C major scale into the microphone! The flying note must pass through the gap in the wall. Sing it in tune and it flies through. Too low and it sinks into the wall below, too high and it bumps the wall above. Stay silent and it drops to the ground. Sing the same note one octave higher and it flies right over the wall! Do – Re – Mi – Fa – Sol – La – Si. Headphones work best. You have 3 hearts.","نت‌های گام دو ماژور رو جلوی میکروفون بخون! نت پرنده باید از شکاف دیوار رد بشه. درست بخونی رد می‌شه. بم‌تر بخونی پایین میاد و به دیوار می‌خوره، زیرتر بخونی بالا می‌ره و به دیوار می‌خوره. ساکت بمونی روی زمین می‌افته. همون نت رو یک اکتاو بالاتر بخونی از بالای دیوار رد می‌شه! دو – ر – می – فا – سل – لا – سی. با هدفون بهتر کار می‌کنه. ۳ تا قلب داری."]);
-const FLY_SEMI=[0,2,4,5,7,9,11],FLY_TOL=[70,65,60,55,50,45,40],FLY_C0=261.6256;
-const FLY_SOL=[['Do','Re','Mi','Fa','Sol','La','Si'],['دو','ر','می','فا','سل','لا','سی']];
+GI.set("start('fly')",["Sing the C major scale into the microphone! One wall comes toward the flying note for every note: Do, Re, Mi, Fa, Sol, La, Si and the high Do. Every wall has a hole, and higher notes have higher holes. Sing the right note to fly through the hole. Too low and you hit the wall under the hole, too high and you hit the wall above it. Stay silent and the note drops to the ground. Sing the same note one octave higher and it flies over the wall! You have 3 hearts. Headphones work best.","گام دو ماژور رو جلوی میکروفون بخون! برای هر نت یه دیوار به سمت نت پرنده میاد: دو، ر، می، فا، سل، لا، سی و دوی بالا. هر دیوار یه سوراخ داره و هرچی نت زیرتر باشه سوراخش بالاتره. نت درست رو بخون تا از سوراخ رد بشی. بم‌تر بخونی به دیوار زیر سوراخ می‌خوری، زیرتر بخونی به دیوار بالای سوراخ. ساکت بمونی نت روی زمین می‌افته. همون نت رو یک اکتاو بالاتر بخونی از بالای دیوار رد می‌شه! ۳ تا قلب داری. با هدفون بهتر کار می‌کنه."]);
+const FLY_SEMI=[0,2,4,5,7,9,11,12],FLY_TOL=[70,65,60,55,50,45,40,40],FLY_C0=261.6256,FLY_P=2.4,FLY_LEAD=3.4,FLY_N=8;
+const FLY_SOL=[['Do','Re','Mi','Fa','Sol','La','Si','Do↑'],['دو','ر','می','فا','سل','لا','سی','دو↑']];
 const FLY_CHR=[['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],['دو','دو♯','ر','می♭','می','فا','فا♯','سل','لا♭','لا','سی♭','سی']];
-var fy=null;
+const flyCol=i=>PE_C[i%7],flyLet=i=>i==7?'C↑':'CDEFGAB'[i];
+var fy=null,flyK=null;
 const flyF=()=>LANG=='fa'?1:0;
 function flyYin(b,sr){
   const half=b.length>>1,tmin=Math.max(2,Math.floor(sr/1100)),tmax=Math.min(half-2,Math.floor(sr/70)),d=new Float32Array(tmax+2);
@@ -1644,12 +1650,14 @@ function flyStop(){if(!fy)return;cancelAnimationFrame(fy.raf);try{fy.stream&&fy.
 function flyPanel(h){const p=$('fyc');p.innerHTML=h;p.classList.remove('hide')}
 function flyPanelHide(){$('fyc').classList.add('hide')}
 function flyHud(){$('fyh').innerHTML='❤'.repeat(fy.lives)+(fy.lives<3?'<span style="opacity:.3">'+'❤'.repeat(3-fy.lives)+'</span>':'');$('fys').innerHTML='⭐ '+fy.score}
-function flyDots(){$('fyl').innerHTML=FLY_SOL[flyF()].map((n,i)=>`<i class="${i<fy.lvl?'d':i==fy.lvl?'c':''}" style="--c:${PE_C[i]}">${n}</i>`).join('')}
+function flyDots(){const run=fy.ph=='run'||fy.ph=='count';$('fyl').innerHTML=FLY_SOL[flyF()].map((n,i)=>`<i class="${fy.res[i]=='ok'?'d':fy.res[i]=='miss'?'m':run&&i==fy.i?'c':''}" style="--c:${flyCol(i)}">${n}</i>`).join('')}
 function flyStart(){
   stop();st=null;let b=0;try{b=+localStorage.getItem('nf')||0}catch(e){}
-  fy={ph:'init',lives:3,score:0,lvl:0,k:0,best:b,acc:[],hist:[],vc:[],cv:[],lt:0,lf:0,rms:0,sil:0,vy:0,y:0,x:0,tp:0,tol:70,tf:FLY_C0,cal:0};
-  show('fy');flyHud();flyDots();flyResetNote();$('fyb').textContent='';
-  flyPanel(`<div class="fyi">🎤</div><h2>${pL('Note Flyer','نت پرنده')}</h2><p>${pL('Sing the scale to fly the note through the wall! Headphones work best.','گام رو بخون تا نت از دیوار رد بشه! با هدفون بهتر کار می‌کنه.')}</p><button class="big" onclick="flyBegin()">🎤 ${pL('Start','شروع')}</button><p class="fys">${pL('The microphone is only used live to hear your pitch. Nothing is recorded.','میکروفون فقط لحظه‌ای برای تشخیص صدات استفاده می‌شه. چیزی ضبط نمی‌شه.')}</p>`);
+  fy={ph:'init',lives:3,score:0,i:0,res:[],walls:[],k:0,best:b,acc:[],hist:[],vc:[],cv:[],lt:0,lf:0,rms:0,sil:0,vy:0,y:0,tp:0,tol:70,tf:FLY_C0,stun:0,mu:0};
+  $('fyw').querySelectorAll('.fw').forEach(e=>e.remove());
+  show('fy');flyHud();flyDots();$('fyb').textContent='';
+  fy.L=flyLayout();fy.y=fy.L.yL;flyPlace(fy.L.xN,fy.y);$('fnote').className='';$('fnote').style.setProperty('--nc',PE_C[0]);
+  flyPanel(`<div class="fyi">🎤</div><h2>${pL('Note Flyer','نت پرنده')}</h2><p>${pL('Sing the whole scale and fly the note through the walls! Headphones work best.','کل گام رو بخون و نت رو از دیوارها رد کن! با هدفون بهتر کار می‌کنه.')}</p><button class="big" onclick="flyBegin()">🎤 ${pL('Start','شروع')}</button><p class="fys">${pL('The microphone is only used live to hear your pitch. Nothing is recorded.','میکروفون فقط لحظه‌ای برای تشخیص صدات استفاده می‌شه. چیزی ضبط نمی‌شه.')}</p>`);
 }
 async function flyBegin(mock){
   if(!fy)return;
@@ -1660,7 +1668,8 @@ async function flyBegin(mock){
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     if(!fy){stream.getTracks().forEach(t=>t.stop());return}
     fy.stream=stream;fy.sr=c.sampleRate;fy.src=c.createMediaStreamSource(stream);fy.an=c.createAnalyser();fy.an.fftSize=2048;fy.buf=new Float32Array(2048);fy.src.connect(fy.an);
-    flyCalStart();
+    if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
+    if(flyK!==null){fy.k=flyK;flyReady()}else flyCalStart();
   }catch(e){
     const n=e&&e.name,m=n=='NotAllowedError'||n=='SecurityError'?pL('The microphone is blocked. Allow microphone access for this app, then try again.','میکروفون بسته‌ست. دسترسی میکروفون رو برای این برنامه مجاز کن و دوباره امتحان کن.'):n=='NotFoundError'?pL('No microphone was found on this device.','میکروفونی روی این دستگاه پیدا نشد.'):pL('The microphone could not be started on this device.','میکروفون روی این دستگاه راه نیفتاد.');
     if(fy)flyPanel(`<div class="fyi">🎤</div><p>${m}</p><button class="big" onclick="flyBegin()">${pL('Try again','دوباره امتحان کن')}</button><button class="big alt" onclick="exitGame()">${pL('Exit','خروج')}</button>`);
@@ -1672,30 +1681,34 @@ function flyCalStart(){
   pn(60,0,1);
   if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
 }
-function flySetK(k){if(!fy)return;fy.k=k;flyPanel(`<div class="fyi">✅</div><h2>${pL('Got it! Let’s fly.','فهمیدم! بریم پرواز.')}</h2>`);fy.ph='wait';peAt(()=>{flyPanelHide();flyLevel()},900)}
-function flyLayout(){const w=$('fyw'),W=w.clientWidth,H=w.clientHeight,k=Math.max(.7,Math.min(1.5,H/420)),wx=Math.round(W*.68);return {W,H,k,ww:56,wx,gnd:Math.round(H*.9),wt:Math.round(H*.2),gy:Math.round(H*.62),x0:Math.round(W*.12),xe:wx-28}}
-function flyResetNote(){const n=$('fnote');if(!n)return;n.className='';n.style.transition='none';if(fy&&fy.L){n.style.left=(fy.L.x0-28)+'px';n.style.top=(fy.L.gy-28)+'px'}}
-function flyPlace(x,y){const n=$('fnote');n.style.left=(x-28)+'px';n.style.top=(y-28)+'px'}
-function flyY(c){const L=fy.L,a=Math.abs(c),p=a<=100?a*L.k:100*L.k+(a-100)*L.k*.12,y=L.gy-(c<0?-p:p);return Math.max(L.wt+20,Math.min(L.gnd-30,y))}
-function flyLevel(){
-  if(!fy)return;
-  const i=fy.lvl,L=flyLayout();fy.L=L;fy.tol=FLY_TOL[i];fy.tf=FLY_C0*Math.pow(2,fy.k+FLY_SEMI[i]/12);
-  const th=Math.round(fy.tol*L.k),col=PE_C[i];
-  const wt=$('fwt'),wb=$('fwb');
-  [wt,wb].forEach(e=>{e.style.left=L.wx+'px';e.style.width=L.ww+'px';e.style.setProperty('--wc',col)});
-  wt.style.top=L.wt+'px';wt.style.height=Math.max(8,L.gy-th-L.wt)+'px';
-  wb.style.top=(L.gy+th)+'px';wb.style.height=Math.max(8,L.gnd-(L.gy+th))+'px';
-  $('fnote').style.setProperty('--nc',col);
-  fy.ph='ref';fy.vc=[];fy.hist=[];fy.sil=0;fy.vy=0;fy.y=L.gy;fy.x=L.x0;fy.t0=0;fy.dur=5.2;fy.done=false;
-  flyResetNote();flyHud();flyDots();flyTunerZone();
-  $('fyb').textContent=pL('Listen: ','گوش کن: ')+FLY_SOL[flyF()][i]+' ('+'CDEFGAB'[i]+')';
-  $('fyre').disabled=false;
-  pn(60+12*fy.k+FLY_SEMI[i],0,1);
-  if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
-  peAt(()=>{if(fy&&fy.ph=='ref'){fy.ph='fly';fy.t0=performance.now();fy.tp=0;fy.vc=[];fy.hist=[];fy.sil=0}},1500);
+function flySetK(k){if(!fy)return;fy.k=k;flyK=k;flyPanel(`<div class="fyi">✅</div><h2>${pL('Got it!','فهمیدم!')}</h2>`);fy.ph='wait';peAt(flyReady,800)}
+function flyReady(){
+  if(!fy)return;fy.ph='ready';fy.i=0;fy.res=[];flyDots();
+  flyPanel(`<div class="fyi">🎵</div><h2>${pL('Ready?','آماده‌ای؟')}</h2><p>${pL('Sing the whole scale: Do Re Mi Fa Sol La Si Do↑. A wall comes for every note — higher notes have higher holes.','کل گام رو بخون: دو ر می فا سل لا سی دو↑. برای هر نت یه دیوار میاد و نت‌های زیرتر سوراخشون بالاتره.')}</p><button class="pill" onclick="flyHear()">🔊 ${pL('Hear the scale','گام رو بشنو')}</button><button class="big" onclick="flyGo()">▶ ${pL('Start','شروع')}</button><button class="pill" onclick="flyRecal()">🎤 ${pL('Recalibrate','کالیبره‌ی دوباره')}</button>`);
 }
-function flyListen(){if(!fy||(fy.ph!='fly'&&fy.ph!='ref'))return;peStop();flyLevel()}
-function flyTunerZone(){const z=$('fyz');z.style.width=(fy.tol/200*100)+'%'}
+function flyHear(){if(!fy)return;peStop();for(let i=0;i<FLY_N;i++)pn(60+12*fy.k+FLY_SEMI[i],i*.5,1)}
+function flyRecal(){flyK=null;if(fy){peStop();flyCalStart()}}
+function flyGo(){if(!fy)return;peStop();flyPanelHide();flyRun()}
+function flyLayout(){const w=$('fyw'),W=w.clientWidth,H=w.clientHeight,k=Math.max(.7,Math.min(1.5,H/420)),wt=Math.round(H*.15),gnd=Math.round(H*.9);return {W,H,k,ww:56,xN:Math.round(W*.2),wt,gnd,yH:wt+Math.round(64*k),yL:gnd-Math.round(64*k),v:W*.2}}
+function flyPlace(x,y){const n=$('fnote');n.style.left=(x-28)+'px';n.style.top=(y-28)+'px'}
+function flyHoleY(i){const L=fy.L;return L.yL-(FLY_SEMI[i]*100/1200)*(L.yL-L.yH)}
+function flyRel(c){const L=fy.L,a=Math.abs(c),p=a<=100?a*.8*L.k:80*L.k+(a-100)*.12*L.k;return c<0?-p:p}
+function flyRun(){
+  const L=flyLayout();fy.L=L;fy.ph='count';fy.i=0;fy.score=0;fy.lives=3;fy.acc=[];fy.res=[];fy.vy=0;fy.sil=0;fy.stun=0;fy.fin=false;fy.y=flyHoleY(0);fy.vc=[];fy.hist=[];fy.t0=0;fy.walls=[];
+  $('fyw').querySelectorAll('.fw').forEach(e=>e.remove());
+  const w=$('fyw'),g=$('fgrd');
+  for(let i=0;i<FLY_N;i++){
+    const hh=Math.round(FLY_TOL[i]*.8*L.k),cy=Math.round(flyHoleY(i)),d=document.createElement('div');
+    d.className='fw';d.style.setProperty('--wc',flyCol(i));d.style.transform='translateX('+(L.W+80)+'px)';
+    d.innerHTML=`<i class="fwp" style="top:${L.wt}px;height:${Math.max(6,cy-hh-L.wt)}px"></i><i class="fwp" style="top:${cy+hh}px;height:${Math.max(6,L.gnd-(cy+hh))}px"></i><b class="fwl" style="top:${L.wt+5}px">${FLY_SOL[flyF()][i]}</b>`;
+    w.insertBefore(d,g);fy.walls.push({el:d,T:FLY_LEAD+i*FLY_P});
+  }
+  $('fnote').className='';$('fnote').style.setProperty('--nc',flyCol(0));
+  flyHud();flyDots();
+  ['3','2','1'].forEach((t,j)=>peAt(()=>{if(fy&&fy.ph=='count')$('fyb').textContent=t},j*800));
+  peAt(()=>{if(fy&&fy.ph=='count'){fy.ph='run';fy.t0=performance.now();fy.sil=0;fy.vc=[];fy.hist=[];flyDots();$('fyb').textContent=pL('Sing! 🎤','بخون! 🎤')}},2400);
+  if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
+}
 function flyRead(now){
   if(fy.force!==undefined)return fy.force||0;
   if(!fy.an)return 0;
@@ -1716,8 +1729,8 @@ function flyLoop(now){
   const f=flyRead(now);
   fy.f=f;
   if(fy.ph=='cal')flyCal(f,now,dt);
-  else if(fy.ph=='fly')flyStep(f,now,dt);
-  flyMeter(f);
+  else if(fy.ph=='run'||fy.ph=='count')flyStep(f,now,dt);
+  if(fy)flyMeter(f,now);
 }
 function flyCal(f,now,dt){
   const lv=$('fycl'),pg=$('fycp');if(lv)lv.style.width=Math.min(100,(fy.rms||0)*900)+'%';
@@ -1730,63 +1743,59 @@ function flyCal(f,now,dt){
   }
 }
 function flyStep(f,now,dt){
-  const L=fy.L,el=(now-fy.t0)/1000,prog=Math.min(1,el/fy.dur);
+  const L=fy.L,run=fy.ph=='run',el=run?(now-fy.t0)/1000:0,a=Math.min(fy.i,FLY_N-1);
+  fy.tf=FLY_C0*Math.pow(2,fy.k+FLY_SEMI[a]/12);fy.tol=FLY_TOL[a];
+  for(const w of fy.walls)w.el.style.transform='translateX('+(L.xN+26+L.v*(w.T-el))+'px)';
   let c=null;
   if(f){c=1200*Math.log2(f/fy.tf);fy.sil=0;fy.vc.push([now,c]);while(fy.vc.length&&now-fy.vc[0][0]>400)fy.vc.shift()}else fy.sil+=dt;
   fy.c=c;
-  const oct=c!=null&&Math.abs(c-1200)<=fy.tol*1.4;
-  if(c!=null){fy.vy=0;fy.y+=((oct?L.wt-40:flyY(c))-fy.y)*Math.min(1,dt*14)}
-  else if(fy.sil>(el<1?1:.35)){fy.vy+=1100*L.k*dt;fy.y=Math.min(L.gnd-30,fy.y+fy.vy*dt)}
-  fy.x=L.x0+(L.xe-L.x0)*prog;
-  flyPlace(fy.x,fy.y);$('fnote').classList.toggle('vc',c!=null);
-  if(fy.y>=L.gnd-30-.5&&fy.sil>.35)return flyResolve('land',null);
-  if(prog>=1){
-    const r=fy.vc.filter(v=>now-v[0]<=300).map(v=>v[1]),a=(r.length?r:fy.vc.map(v=>v[1])).sort((p,q)=>p-q);
-    if(!a.length)return flyResolve('land',null);
-    const m=a[a.length>>1];
-    flyResolve(Math.abs(m-1200)<=fy.tol*1.4?'over':Math.abs(m)<=fy.tol?'pass':m>0?'high':'low',m);
+  if(fy.stun>0){fy.stun-=dt;fy.vy+=1100*L.k*dt;fy.y=Math.min(L.gnd-30,fy.y+fy.vy*dt);if(fy.stun<=0)$('fnote').classList.remove('dz')}
+  else{
+    const oct=c!=null&&Math.abs(c-1200)<=fy.tol*1.4;
+    if(c!=null){fy.vy=0;const ty=oct?L.wt-30:Math.max(L.wt+20,Math.min(L.gnd-30,flyHoleY(a)-flyRel(c)));fy.y+=(ty-fy.y)*Math.min(1,dt*10)}
+    else if(fy.sil>(run&&el>1?.35:1)){fy.vy+=1100*L.k*dt;fy.y=Math.min(L.gnd-30,fy.y+fy.vy*dt)}
   }
+  flyPlace(L.xN,fy.y);$('fnote').classList.toggle('vc',c!=null&&fy.stun<=0);$('fnote').style.setProperty('--nc',flyCol(a));
+  if(!run||fy.fin)return;
+  if(fy.i<FLY_N&&el>=fy.walls[fy.i].T){flyWall(fy.i,now);fy.i++;flyDots()}
+  if(fy.i>=FLY_N&&!fy.fin&&el>=fy.walls[FLY_N-1].T+1.4){fy.fin=true;flyEnd(true)}
 }
-function flyMeter(f){
+function flyWall(i,now){
+  const w=fy.walls[i],r=fy.vc.filter(v=>now-v[0]<=300).map(v=>v[1]),arr=(r.length?r:fy.vc.map(v=>v[1])).sort((p,q)=>p-q),L=fy.L;
+  let kind,m=null;
+  if(!arr.length)kind='land';else{m=arr[arr.length>>1];kind=Math.abs(m-1200)<=fy.tol*1.4?'over':Math.abs(m)<=fy.tol?'pass':m>0?'high':'low'}
+  const n=$('fnote');let msg;
+  if(kind=='pass'||kind=='over'){
+    const dev=Math.abs(kind=='over'?m-1200:m),pts=100+Math.max(0,Math.round(50-dev))+(kind=='over'?50:0);
+    fy.score+=pts;fy.acc.push(Math.min(100,dev));fy.res[i]='ok';w.el.classList.add('wpass');
+    msg=(kind=='over'?pL('Over the wall! Octave!','از بالای دیوار! اکتاو!'):pL('Through the hole!','از سوراخ رد شد!'))+' +'+pts;
+    flyFx('⭐ +'+pts);peChirp(1);
+  }else{
+    fy.res[i]='miss';fy.lives--;w.el.classList.add('brk');fy.stun=.8;fy.vy=-260*L.k;n.classList.add('dz');peChirp(0);
+    msg=kind=='high'?pL('Too high! It bumped the wall.','زیر بود! به دیوار خورد.'):kind=='low'?pL('Too low! It hit the wall.','بم بود! به دیوار خورد.'):pL('Silence… the note fell!','ساکت موندی… نت افتاد!');
+    if(fy.lives<=0){fy.fin=true;peAt(()=>flyEnd(false),1300)}
+  }
+  fy.mu=now+1300;$('fyb').textContent=msg;flyHud();
+}
+function flyMeter(f,now){
   const lv=$('fylv2');if(lv)lv.style.width=Math.min(100,(fy.rms||0)*900)+'%';
-  const nd=$('fyd'),nm=$('fynm');
-  if(fy.ph!='fly'||!f){nd.style.opacity=.25;nm.textContent=fy.ph=='fly'?'—':'';if(fy.ph=='fly'&&!f)$('fyb').textContent=pL('Sing! 🎤','بخون! 🎤');return}
+  if(fy.ph!='run'){return}
+  const nd=$('fyd'),nm=$('fynm'),hold=now<fy.mu;
+  if(!f){nd.style.opacity=.25;nm.textContent='—';if(!hold)$('fyb').textContent=pL('Sing! 🎤','بخون! 🎤');return}
   const c=fy.c,cc=Math.max(-200,Math.min(200,c));nd.style.opacity=1;nd.style.left=(50+cc/4)+'%';
   const midi=69+12*Math.log2(f/440),mi=Math.round(midi),ct=Math.round((midi-mi)*100),ix=((mi%12)+12)%12;
   nm.textContent=FLY_CHR[flyF()][ix]+'\u200E '+(ct>0?'+':'')+ct+'¢';
+  if(hold)return;
   const oct=Math.abs(c-1200)<=fy.tol*1.4;
   $('fyb').textContent=oct?pL('Octave! 🎉','اکتاو! 🎉'):Math.abs(c)<=fy.tol?pL('Perfect! ✓','عالی! ✓'):c>0?pL('A bit lower ▼','کمی بم‌تر ▼'):pL('A bit higher ▲','کمی زیرتر ▲');
 }
 function flyFx(t){const w=$('fyw'),f=document.createElement('div');f.className='dfx';f.textContent=t;w.appendChild(f);peAt(()=>f.remove(),1000)}
-function flyResolve(kind,c){
-  if(!fy||fy.done)return;fy.done=true;fy.ph='res';
-  const L=fy.L,n=$('fnote');n.classList.remove('vc');n.classList.add('tr');void n.offsetWidth;
-  let msg,pts=0,ok=false;
-  if(kind=='pass'||kind=='over'){
-    ok=true;pts=100+Math.max(0,Math.round(50-Math.abs(kind=='over'?c-1200:c)))+(kind=='over'?50:0);
-    n.style.top=(kind=='over'?L.wt-40:L.gy)+'px';n.style.left=(L.wx+L.ww+90)+'px';
-    msg=(kind=='over'?pL('Over the wall! Octave!','از بالای دیوار! اکتاو!'):pL('Through the gap!','از شکاف رد شد!'))+' +'+pts;
-    peAt(()=>peChirp(1),150);flyFx('⭐ +'+pts);
-    fy.score+=pts;fy.acc.push(Math.min(100,Math.abs(kind=='over'?c-1200:c)));
-  }else if(kind=='land'){
-    n.classList.add('sq');n.style.top=(L.gnd-30)+'px';msg=pL('Silence… the note fell!','ساکت موندی… نت افتاد!');peChirp(0);
-  }else{
-    n.classList.add('dz');n.style.left=(L.wx-60)+'px';peChirp(0);
-    peAt(()=>{if(fy)n.style.top=(L.gnd-30)+'px'},450);
-    msg=kind=='high'?pL('Too high! It bumped the wall.','زیر بود! به دیوار خورد.'):pL('Too low! It hit the wall.','بم بود! به دیوار خورد.');
-  }
-  $('fyb').textContent=msg;flyHud();
-  peAt(()=>{
-    if(!fy)return;
-    if(ok){fy.lvl++;try{if(fy.score>fy.best){fy.best=fy.score;localStorage.setItem('nf',fy.best)}}catch(e){}if(fy.lvl>=7)return flyEnd(true);flyLevel()}
-    else{fy.lives--;flyHud();if(fy.lives<=0)return flyEnd(false);flyLevel()}
-  },1900);
-}
 function flyEnd(win){
-  const sc=fy.score,bs=Math.max(fy.best,sc),a=fy.acc.length?Math.round(100-fy.acc.reduce((p,q)=>p+q,0)/fy.acc.length):0;
-  try{if(sc>+localStorage.getItem('nf'))localStorage.setItem('nf',sc)}catch(e){}
+  if(!fy)return;
+  const sc=fy.score,okn=fy.res.filter(x=>x=='ok').length,a=fy.acc.length?Math.round(100-fy.acc.reduce((p,q)=>p+q,0)/fy.acc.length):0;
+  let bs=fy.best;try{bs=Math.max(+localStorage.getItem('nf')||0,sc);localStorage.setItem('nf',bs)}catch(e){bs=Math.max(bs,sc)}
   flyStop();peStop();show('over');
-  $('over').innerHTML=`<p>${win?pL('You sang the whole scale!','کل گام رو خوندی!'):'Game over!'}</p><b>${sc}</b><p>Your score</p><p>🎯 ${pL('Accuracy','دقت')}: ${a}%</p><p>🏆 Best: ${bs}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
+  $('over').innerHTML=`<p>${win?pL('You sang the whole scale!','کل گام رو خوندی!'):'Game over!'}</p><b>${sc}</b><p>Your score</p><p>🧱 ${pL('Walls passed','دیوارهای رد شده')}: ${okn}/${FLY_N}</p><p>🎯 ${pL('Accuracy','دقت')}: ${a}%</p><p>🏆 Best: ${bs}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
 }
 
 /* ===== interstitial ad after a finished game ===== */
