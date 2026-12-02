@@ -8,7 +8,7 @@
 window.AD_CONFIG={
   enabled:true,
   seconds:10,
-  everyN:1,
+  everyN:3,
   image:'ad.jpg',
   link:'https://cafebazaar.ir/app/ir.solist.game'
 };
