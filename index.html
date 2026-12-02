@@ -423,6 +423,9 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #adc b{font-size:1.05rem;font-variant-numeric:tabular-nums}
 #adx{width:44px;height:44px;border-radius:50%;background:#fff;color:#2b2430;font-size:1.3rem;font-weight:900;padding:0;box-shadow:0 3px 0 #0006}
 #adv.rtl .adtop{flex-direction:row-reverse}
+/* 7 bell-coloured pads */
+#dpe .ppad,#pepad .ppad{padding:0 2px;font-size:.95rem;min-width:0}
+#dpe .ppad small,#pepad .ppad small{font-size:.7rem}
 .wrap.act{box-shadow:inset 0 0 0 7px #ffd23f}
 /* Parrot Duel v22: one parrot per player */
 #dpe .wrap.t{background:radial-gradient(circle at 15% 25%,#fff3 0 9%,transparent 10%),radial-gradient(circle at 85% 70%,#fff2 0 12%,transparent 13%),linear-gradient(#28d0ff,#0090d0)}
@@ -554,7 +557,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <h2 class="sec" id="s1">1 Player</h2>
   <div class="grid">
     <div class="gc" style="background:#fab005" onclick="start('echo')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(20 29) scale(.8)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#ff5f57"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#ff9f1c"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#ffd23f"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#37b24d"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#00b8f0"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(20 29) scale(.8)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M80 30Q68 8 82 4Q92 16 90 32Z" fill="#ff5f57"/><path d="M96 26Q94 2 110 2Q116 16 106 28Z" fill="#ff9f1c"/><path d="M112 30Q122 12 136 16Q130 32 120 38Z" fill="#00b8f0"/><circle cx="100" cy="58" r="38" fill="#37b24d"/><circle cx="86" cy="52" r="11" fill="#fff"/><circle cx="116" cy="52" r="11" fill="#fff"/><path d="M84 68Q102 56 120 68Q122 88 102 98Q86 88 84 68Z" fill="#f76707"/></g><rect x="14" y="146" width="28" height="24" rx="6" fill="#2f9bf0"/><rect x="48" y="134" width="28" height="36" rx="6" fill="#8b5cf6"/><rect x="82" y="122" width="28" height="48" rx="6" fill="#e8413b"/><rect x="116" y="110" width="28" height="60" rx="6" fill="#ff8a1f"/><rect x="150" y="98" width="28" height="72" rx="6" fill="#ffd51f"/></g><g transform="translate(0 14)"><circle cx="89" cy="55" r="5" fill="#1d1a24"/><circle cx="113" cy="55" r="5" fill="#1d1a24"/><ellipse cx="68" cy="68" rx="7" ry="5" fill="#ff8fab"/><ellipse cx="132" cy="68" rx="7" ry="5" fill="#ff8fab"/></g></g></svg>
       <em>Kids</em><b>Parrot Echo</b></div>
     <div class="gc" style="background:#20c997" onclick="start('cat')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(18 18) scale(.84)"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 14)"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3"/><path d="M100 34V24" fill="none" stroke-width="3"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3"/></g><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g><circle cx="88" cy="102" r="5" fill="#1d1a24"/><circle cx="112" cy="102" r="5" fill="#1d1a24"/></g></svg>
@@ -1271,7 +1274,7 @@ document.addEventListener('pointerdown',()=>{try{acx();loadSamples()}catch(e){}}
 Object.assign(TRD,{'Parrot Echo':'طوطی مقلد','Kids':'کودکان','Listen again':'دوباره گوش بده'});
 GI.set("start('echo')",['Pico the parrot sings a short tune. Listen, then copy it by tapping the coloured bars. Low notes are short, high notes are tall! Every round the tune grows by one note. You have 3 hearts.','پیکوی طوطی یه آهنگ کوتاه می‌خونه. خوب گوش کن و با لمس نوارهای رنگی تکرارش کن. نت‌های بم کوتاه‌ترن و نت‌های زیر بلندترن! هر دور آهنگ یه نت بلندتر می‌شه. ۳ تا قلب داری.']);
 var pe=null,peT=[];
-const PE_N=['Do','Re','Mi','Fa','Sol'],PE_L=['C','D','E','F','G'],PE_M=[60,62,64,65,67],PE_C=['#ff5f57','#ff9f1c','#ffd23f','#37b24d','#00b8f0'],PE_MAX=10;
+const PE_N=['Do','Re','Mi','Fa','Sol','La','Si'],PE_L=['C','D','E','F','G','A','B'],PE_M=[60,62,64,65,67,69,71],PE_C=['#2f9bf0','#8b5cf6','#e8413b','#ff8a1f','#ffd51f','#3dbb4a','#1b7f3b'],PE_MAX=100;
 const pL=(e,f)=>LANG=='fa'?f:e,pPick=a=>a[Math.floor(Math.random()*a.length)];
 const PE_OK=[['Squawk! Perfect!','You are a music star!','My feathers are tingling!','That tune was tweet-tastic!','Wow! Again, again!'],['قاقا! عالی بود!','تو یه ستاره‌ی موسیقی هستی!','پرهای من از خوشحالی سیخ شد!','این آهنگ حرف نداشت!','آفرین! خیلی خوب بود!']];
 const PE_BAD=[['Oopsie! My beak tripped!','Whoa, I am dizzy!','Not quite! Listen again.','Even parrots make mistakes!','Tweet-tweet... try again!'],['اوپس! منقارم لیز خورد!','وای، سرم گیج رفت!','نزدیک بود! دوباره گوش بده.','طوطی‌ها هم گاهی اشتباه می‌کنن!','جیک‌جیک... دوباره امتحان کن!']];
@@ -1285,8 +1288,8 @@ function peChirp(ok){try{const c=acx(),t=c.currentTime;
   if(ok){bl(900,1700,0,.09,'sine',.2);bl(1200,2200,.12,.09,'sine',.2);bl(1500,2600,.24,.14,'sine',.18)}
   else{bl(420,110,0,.5,'sawtooth',.14);bl(300,90,.05,.5,'triangle',.1)}}catch(e){}}
 function peHud(){$('peh').innerHTML='❤'.repeat(pe.lives)+(pe.lives<3?'<span style="opacity:.3">'+'❤'.repeat(3-pe.lives)+'</span>':'');$('pes').innerHTML='⭐ '+pe.stars}
-function peDots(){$('pep').innerHTML=pe.seq.map((k,i)=>`<i class="${i<pe.pos?'d':i==pe.pos&&pe.phase=='play'?'c':''}"></i>`).join('')}
-function peBuild(){$('pepad').innerHTML=Array.from({length:pe.n},(_,i)=>`<button class="ppad" data-k="${i}" aria-label="${PE_N[i]} (${PE_L[i]})" style="background:${PE_C[i]};height:${52+48*i/(pe.n-1)}%${i==2?';color:#2b2430;text-shadow:none':''}" onpointerdown="peTap(${i})">${PE_N[i]}<small>${PE_L[i]}</small></button>`).join('')}
+function peDots(){if(pe.seq.length>16){$('pep').innerHTML='<b style="color:#1d1a24;font-size:1.15rem">'+pe.pos+' / '+pe.seq.length+'</b>';return}$('pep').innerHTML=pe.seq.map((k,i)=>`<i class="${i<pe.pos?'d':i==pe.pos&&pe.phase=='play'?'c':''}"></i>`).join('')}
+function peBuild(){$('pepad').innerHTML=Array.from({length:pe.n},(_,i)=>`<button class="ppad" data-k="${i}" aria-label="${PE_N[i]} (${PE_L[i]})" style="background:${PE_C[i]};height:${52+48*i/(pe.n-1)}%${i==4?';color:#2b2430;text-shadow:none':''}" onpointerdown="peTap(${i})">${PE_N[i]}<small>${PE_L[i]}</small></button>`).join('')}
 function peNote(k,bird){pn(PE_M[k],0,.85);const b=document.querySelector('.ppad[data-k="'+k+'"]');if(b){b.classList.add('lit');peAt(()=>b.classList.remove('lit'),300)}if(bird)peBird('sing',320)}
 function peStart(){
   stop();st=null;let b=0;try{b=+localStorage.getItem('ne')||0}catch(e){}
@@ -1294,8 +1297,8 @@ function peStart(){
   show('pe');peHud();peRound();
 }
 function peRound(){
-  const re=pe.again;pe.n=Math.min(5,3+Math.floor((pe.len-2)/2));
-  if(!re){pe.seq=[];for(let i=0;i<pe.len;i++){let k;do k=Math.floor(Math.random()*pe.n);while(i>0&&k==pe.seq[i-1]);pe.seq.push(k)}}
+  const re=pe.again;pe.n=Math.min(7,3+Math.floor((pe.len-2)/2));
+  if(!re){if(!pe.seq.length){for(let i=0;i<pe.len;i++){let k;do k=Math.floor(Math.random()*pe.n);while(i>0&&k==pe.seq[i-1]);pe.seq.push(k)}}else{let k;do k=Math.floor(Math.random()*pe.n);while(k==pe.seq[pe.seq.length-1]);pe.seq.push(k)}}
   pe.again=false;pe.pos=0;pe.phase='listen';
   peBuild();peDots();peLock(true);
   peSay(pe.first?pL("Hi, I'm Pico! Copy my tune!",'سلام! من پیکوام. آهنگم رو تکرار کن!'):re?pL('Listen again!','دوباره گوش بده!'):pL('Listen to me!','خوب گوش کن!'));
@@ -1303,7 +1306,7 @@ function peRound(){
 }
 function peSeq(){
   pe.phase='listen';peLock(true);pe.pos=0;peDots();
-  const gap=pe.len>6?520:640;
+  const gap=pe.len>6?Math.max(300,520-(pe.len-6)*5):640;
   pe.seq.forEach((k,i)=>peAt(()=>peNote(k,true),i*gap));
   peAt(()=>{pe.phase='play';pe.pos=0;peDots();peSay(pL('Your turn!','نوبت توئه!'));peLock(false)},pe.seq.length*gap+300);
 }
@@ -1441,13 +1444,13 @@ const dpeSvg=(B,W,Y)=>`<svg class="pbird2" viewBox="0 0 220 262" aria-hidden="tr
 function dpeStart(){
   stop();st=null;
   DPE={chain:[],turn:0,phase:'wait',pos:0,sc:[0,0],round:1,starter:0};
-  [0,1].forEach(p=>{$('dpeb'+p).innerHTML=dpeSvg(...DPE_COL[p]);$('dpep'+p).innerHTML=Array.from({length:5},(_,i)=>`<button class="ppad" data-k="${i}" aria-label="${PE_N[i]}" style="background:${PE_C[i]};height:${52+48*i/4}%${i==2?';color:#2b2430;text-shadow:none':''}" onpointerdown="dpeTap(${p},${i})">${PE_N[i]}<small>${PE_L[i]}</small></button>`).join('')});
+  [0,1].forEach(p=>{$('dpeb'+p).innerHTML=dpeSvg(...DPE_COL[p]);$('dpep'+p).innerHTML=Array.from({length:PE_N.length},(_,i)=>`<button class="ppad" data-k="${i}" aria-label="${PE_N[i]}" style="background:${PE_C[i]};height:${52+48*i/(PE_N.length-1)}%${i==4?';color:#2b2430;text-shadow:none':''}" onpointerdown="dpeTap(${p},${i})">${PE_N[i]}<small>${PE_L[i]}</small></button>`).join('')});
   show('dpe');dpeRound();
 }
 function dpeHud(){
   [0,1].forEach(p=>{const w=Math.min(DPE.sc[p],2);$('dpes'+p).textContent='\u2605'.repeat(w)+'\u2606'.repeat(2-w)});
   $('dpec').textContent=pL('Notes','نت‌ها')+': '+DPE.chain.length;
-  $('dpebd').innerHTML=DPE.chain.map(()=>'<i></i>').join('')||'<i class="em"></i>';
+  {const n=DPE.chain.length,off=Math.max(0,n-12);$('dpebd').innerHTML=(off?'<u style="color:#fff;font-weight:900">\u2026</u>':'')+DPE.chain.slice(off).map(()=>'<i></i>').join('')||'<i class="em"></i>'}
 }
 function dpeUI(){
   [0,1].forEach(p=>{
@@ -1459,7 +1462,7 @@ function dpeUI(){
   dpeHud();
 }
 function dpeBird(p,c,ms){const b=document.querySelector('#dpeb'+p+' .pbird2');if(!b)return;b.classList.remove('sing','happy','dizzy');void b.getBoundingClientRect();b.classList.add(c);peAt(()=>b.classList.remove(c),ms)}
-function dpeNote(k,p,i){pn(PE_M[k],0,.85);document.querySelectorAll('#dpe .ppad[data-k="'+k+'"]').forEach(b=>{b.classList.add('lit');peAt(()=>b.classList.remove('lit'),300)});const e=document.querySelectorAll('#dpebd i')[i];if(e){e.classList.add('on');peAt(()=>e.classList.remove('on'),300)}dpeBird(p,'sing',320)}
+function dpeNote(k,p,i){pn(PE_M[k],0,.85);document.querySelectorAll('#dpe .ppad[data-k="'+k+'"]').forEach(b=>{b.classList.add('lit');peAt(()=>b.classList.remove('lit'),300)});const e=document.querySelectorAll('#dpebd i')[i-Math.max(0,DPE.chain.length-12)];if(e){e.classList.add('on');peAt(()=>e.classList.remove('on'),300)}dpeBird(p,'sing',320)}
 function dpeRound(){
   DPE.chain=[];DPE.turn=DPE.starter;DPE.phase='add';DPE.pos=0;dpeUI();
 }
@@ -1471,13 +1474,13 @@ function dpeTap(p,k){
     else dpeEnd(1-p,false);
   }else if(DPE.phase=='add'){
     DPE.chain.push(k);DPE.phase='listen';dpeUI();dpeNote(k,p,DPE.chain.length-1);
-    if(DPE.chain.length>=12)return dpeEnd(p,true);
+    if(DPE.chain.length>=100)return dpeEnd(p,true);
     peAt(dpePlay,600);
   }
 }
 function dpePlay(){
   DPE.phase='listen';dpeUI();
-  const s=DPE.turn,gap=DPE.chain.length>6?460:600;
+  const s=DPE.turn,L=DPE.chain.length,gap=L>6?Math.max(280,520-(L-6)*6):600;
   DPE.chain.forEach((k,i)=>peAt(()=>dpeNote(k,s,i),i*gap));
   peAt(()=>{DPE.turn=1-DPE.turn;DPE.phase='repeat';DPE.pos=0;dpeUI()},DPE.chain.length*gap+300);
 }
