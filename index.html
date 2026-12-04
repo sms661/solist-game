@@ -401,6 +401,21 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #pe .ppad{position:relative}
 #pe .ppad::after{content:'';position:absolute;top:6px;right:7px;width:9px;height:38%;border-radius:6px;background:#fff5;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#game::before,#game::after,#mem::before,#mem::after,#chd::before,#chd::after,#hm::before,#hm::after,.mc.o{animation:none}}
+/* menu footer: share / telegram / support / quit (v40) */
+.ovx{display:flex;flex-direction:column;gap:22px;margin:32px 0 calc(env(safe-area-inset-bottom,0px) + 18px)}
+.ovx .qt{background:#de9370;color:#fff;border:0;border-radius:14px;min-height:54px;font-size:1.1rem;box-shadow:0 4px 0 #a8613f;text-shadow:0 2px 0 #0003;width:56%;align-self:center;font-family:inherit}
+.ovx .pv{color:var(--mut);font-size:.82rem;font-weight:700;text-decoration:underline;text-align:center;justify-content:center}
+.ovx>*{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;font-family:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ovx .shr{background:#329FA9;border:5px solid #111;padding:12px 10px;line-height:1.15;flex-direction:row;font-size:1.05rem;text-shadow:0 2px 0 #0004;width:100%}
+.ovx .shr em{font-style:normal;color:#ff5f57;font-size:1.9rem;letter-spacing:.04em;display:block;line-height:1.3;text-shadow:0 3px 0 #0005}
+.ovx .shr span{display:block;text-align:center}
+.ovx .shr svg{width:30px;height:30px;flex:none}
+.ovx .tg,.ovx .sp{border:0;border-radius:14px;min-height:50px;padding:6px 12px;font-size:1rem}
+.ovx .tg{background:#1c75bc;box-shadow:0 4px 0 #0f4a7a}
+.ovx .sp{background:#fbc55f;color:#2b2430;box-shadow:0 4px 0 #b8892f;flex-direction:column;gap:0}
+.ovx .sp small{font-size:.75rem;font-weight:800;opacity:.85;direction:ltr}
+.ovx svg.ic{width:26px;height:26px;flex:none}
+#ovtoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);background:#111e;color:#fff;border-radius:14px;padding:10px 18px;font-weight:800;z-index:400;max-width:90%;text-align:center}
 /* interstitial ad page */
 #adv{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 30%,#12525c,#071a1f);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 58px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
 #adl{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
@@ -440,6 +455,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #fgrd{position:absolute;left:0;right:0;bottom:0;height:10%;z-index:1;background:linear-gradient(#6cbf5a,#4aa23d);border-top:4px solid #1d1a24}
 #fnote{position:absolute;z-index:4;width:56px;height:56px;filter:drop-shadow(0 3px 0 #0003)}
 #fnote.tr{transition:left .8s ease-in,top .8s ease-in-out}
+#fnote svg{overflow:visible}
 #fnote .wg{transform-box:fill-box;transform-origin:50% 100%;animation:flap .28s ease-in-out infinite alternate}
 @keyframes flap{to{transform:rotate(-24deg) scaleY(.8)}}
 #fnote .mo{transform-box:fill-box;transform-origin:center;transform:scaleY(.45)}
@@ -603,6 +619,12 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
     <div class="gc" style="background:#20c997" onclick="start('cat')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(45.39 39.96) scale(0.55)"><g stroke="#1d1a24" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.54"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3.4"/><path d="M100 34V24" fill="none" stroke-width="3.4"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3.4"/></g><circle cx="88" cy="88" r="5" fill="#1d1a24"/><circle cx="112" cy="88" r="5" fill="#1d1a24"/></g><g transform="translate(100 144) scale(0.55) translate(-100 -180.55)"><g stroke="#1d1a24" stroke-linejoin="round" stroke-linecap="round" stroke-width="5.09"><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g></g></svg>
       <em>Kids</em><b>Rocket Cat</b></div>
+    <div class="gc" style="background:#74b816" onclick="start('fly')">
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="120" y="54" width="34" height="52" rx="6" fill="#8b5cf6"/><rect x="120" y="136" width="34" height="46" rx="6" fill="#8b5cf6"/><path d="M14 150Q40 140 60 134" fill="none" stroke="#fff" stroke-dasharray="2 11" stroke-width="5"/><g transform="translate(40 69) scale(1.25)"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 0V38" stroke-width="5"/><path d="M38 1Q51 5 54 30Q45 22 38 24Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></g></g><g fill="#ffd23f" stroke="#1d1a24" stroke-width="3"><path d="M176 108l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/></g></svg>
+      <em>Voice</em><b>Note Flyer</b></div>
+    <div class="gc" style="background:#f76707" onclick="start('solo',false,'iv')">
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#fff" stroke="#1d1a24" stroke-width="4"><ellipse cx="60" cy="88" rx="15" ry="10"/><ellipse cx="60" cy="56" rx="15" ry="10"/></g><text x="140" y="84" font-size="44" font-weight="900" text-anchor="middle" fill="#fff">5th</text><circle cx="150" cy="156" r="27" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 156V138M150 156l13 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
+      <b>Interval Sprint</b></div>
     <div class="gc" style="background:#00b8f0" onclick="start('solo',false)">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#1d1a24"><ellipse cx="40" cy="88" rx="13" ry="9"/><ellipse cx="85" cy="64" rx="13" ry="9"/><ellipse cx="130" cy="48" rx="13" ry="9"/></g><circle cx="150" cy="156" r="27" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 156V138M150 156l13 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
       <b>Note Sprint</b></div>
@@ -621,15 +643,9 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
     <div class="gc" style="background:#37b24d" onclick="start('chordbot')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#1d1a24"><ellipse cx="60" cy="104" rx="15" ry="10"/><ellipse cx="60" cy="88" rx="15" ry="10"/><ellipse cx="60" cy="72" rx="15" ry="10"/></g><path d="M74 104V30" stroke="#1d1a24" stroke-width="5"/><text x="140" y="96" font-size="60" text-anchor="middle">🤖</text></svg>
       <b>Chord Guess vs Bot</b></div>
-    <div class="gc" style="background:#f76707" onclick="start('solo',false,'iv')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#fff" stroke="#1d1a24" stroke-width="4"><ellipse cx="60" cy="88" rx="15" ry="10"/><ellipse cx="60" cy="56" rx="15" ry="10"/></g><text x="140" y="84" font-size="44" font-weight="900" text-anchor="middle" fill="#fff">5th</text><circle cx="150" cy="156" r="27" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 156V138M150 156l13 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
-      <b>Interval Sprint</b></div>
     <div class="gc" style="background:#7048e8" onclick="start('hm')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g stroke="#1d1a24" stroke-width="4"><ellipse cx="60" cy="40" rx="13" ry="9" fill="#ff5f57"/><ellipse cx="60" cy="64" rx="13" ry="9" fill="#ff9f1c"/><ellipse cx="60" cy="88" rx="13" ry="9" fill="#00b8f0"/><ellipse cx="60" cy="112" rx="13" ry="9" fill="#37b24d"/><ellipse cx="130" cy="48" rx="13" ry="9" fill="#ff5f57"/><ellipse cx="130" cy="72" rx="13" ry="9" fill="#ff9f1c"/><ellipse cx="130" cy="96" rx="13" ry="9" fill="#00b8f0"/><ellipse cx="130" cy="120" rx="13" ry="9" fill="#37b24d"/></g></svg>
       <b>Harmony Challenge</b></div>
-    <div class="gc" style="background:#e64980" onclick="start('fly')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="120" y="54" width="34" height="52" rx="6" fill="#8b5cf6"/><rect x="120" y="136" width="34" height="46" rx="6" fill="#8b5cf6"/><path d="M14 150Q40 140 60 134" fill="none" stroke="#fff" stroke-dasharray="2 11" stroke-width="5"/><g transform="translate(40 69) scale(1.25)"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 8V38" stroke-width="5"/><path d="M38 8Q50 12 52 28Q44 22 38 22Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></g></g><g fill="#ffd23f" stroke="#1d1a24" stroke-width="3"><path d="M176 108l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/></g></svg>
-      <em>Voice</em><b>Note Flyer</b></div>
   </div>
 </div>
 
@@ -750,7 +766,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <div id="fyw"><b class="fc" style="left:6%;top:9%"></b><b class="fc" style="left:50%;top:22%;transform:scale(.7)"></b><b class="fsun"></b>
     <div id="fyb" role="status"></div>
     <div id="fgrd"></div>
-    <div id="fnote"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 8V38" stroke-width="5"/><path d="M38 8Q50 12 52 28Q44 22 38 22Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></svg></div>
+    <div id="fnote"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><path d="M38 0V38" stroke-width="5"/><path d="M38 1Q51 5 54 30Q45 22 38 24Z" style="fill:var(--nc,#2f9bf0)"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></svg></div>
   </div>
   <div id="fym"><div id="fytn"><i id="fyz"></i><i id="fyd"></i></div><div class="fyx"><span>Lower</span><b id="fynm"></b><span>Higher</span></div><div class="fyf"><div class="fylv"><i id="fylv2"></i></div></div></div>
   <div id="fyc" class="fyp hide"></div>
@@ -1192,8 +1208,7 @@ function end(){
   st=null;
   $('over').innerHTML=h+'<button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show(\'menu\')">Exit</button>';
 }
-$('menu').insertAdjacentHTML('beforeend',`<div style='text-align:center;color:var(--mut);font-size:.85rem;line-height:1.9;margin:24px 0 8px'>Developer: <b>M.Sadr</b><br>📷 Instagram: <a href='https://instagram.com/mohammad.sadr.music' target='_blank' rel='noopener' style='color:var(--ac);font-weight:700;text-decoration:none'>mohammad.sadr.music</a><br><a href='privacy.html' style='color:var(--mut);text-decoration:underline'>Privacy Policy</a></div>`);
-tab(document.querySelector('.tabs button.on'),'s2');
+tab(document.querySelectorAll('.tabs button')[1],'s1');
 const O=`stroke='#1d1a24' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'`;
 const PA=(d,f)=>`<path d='${d}' fill='${f}' ${O}/>`,CI=(x,y,r,f)=>`<circle cx='${x}' cy='${y}' r='${r}' fill='${f}' ${O}/>`,RE=(x,y,w,h,r,f)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${r}' fill='${f}' ${O}/>`;
 const EY=y=>`<circle cx='23' cy='${y}' r='3.5' fill='#1d1a24'/><circle cx='41' cy='${y}' r='3.5' fill='#1d1a24'/>`,LN=d=>`<path d='${d}' fill='none' ${O}/>`;
@@ -1259,6 +1274,7 @@ function setLang(l){
   all('[data-tip]',b=>b.dataset.tip=l=='fa'?'برای خروج نگه دار':'Hold to exit');
   mo.disconnect();
   if(l!='fa'){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)if(ORG.has(n)){n.nodeValue=ORG.get(n);ORG.delete(n)}all('svg text[data-o]',t=>{t.textContent=t.dataset.o;delete t.dataset.o})}
+  menuFoot();
   trans();mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 const mo=new MutationObserver(()=>{mo.disconnect();conv();mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
@@ -1639,7 +1655,8 @@ function flyStop(){if(!fy)return;cancelAnimationFrame(fy.raf);try{fy.stream&&fy.
 function flyPanel(h){const p=$('fyc');p.innerHTML=h;p.classList.remove('hide')}
 function flyPanelHide(){$('fyc').classList.add('hide')}
 function flyHud(){$('fyh').innerHTML='❤'.repeat(fy.lives)+(fy.lives<3?'<span style="opacity:.3">'+'❤'.repeat(3-fy.lives)+'</span>':'');$('fys').innerHTML='⭐ '+fy.score}
-function flyDots(){const run=fy.ph=='run'||fy.ph=='count';$('fyl').innerHTML=FLY_SOL[flyF()].map((n,i)=>`<i class="${fy.res[i]=='ok'?'d':fy.res[i]=='miss'?'m':run&&i==fy.i?'c':''}" style="--c:${flyCol(i)}">${n}</i>`).join('')}
+function flyCur(){const w=fy.walls&&fy.walls[fy.i];return w?w.n:-1}
+function flyDots(){const run=fy.ph=='run'||fy.ph=='count';$('fyl').innerHTML=FLY_SOL[flyF()].map((n,i)=>`<i class="${fy.res[i]=='ok'?'d':fy.res[i]=='miss'?'m':run&&i==flyCur()?'c':''}" style="--c:${flyCol(i)}">${n}</i>`).join('')}
 function flyStart(){
   stop();st=null;let b=0;try{b=+localStorage.getItem('nf')||0}catch(e){}
   fy={ph:'init',lives:3,score:0,i:0,res:[],walls:[],k:0,best:b,acc:[],hist:[],vc:[],cv:[],lt:0,lf:0,rms:0,sil:0,vy:0,y:0,tp:0,tol:70,tf:FLY_C0,stun:0,mu:0};
@@ -1687,10 +1704,10 @@ function flyRun(){
   $('fyw').querySelectorAll('.fw').forEach(e=>e.remove());
   const w=$('fyw'),g=$('fgrd');
   for(let i=0;i<FLY_N;i++){
-    const hh=Math.round(FLY_TOL[i]*.8*L.k)+24,cy=Math.round(flyHoleY(i)),d=document.createElement('div');
+    const hh=Math.round(FLY_TOL[i]*.8*L.k)+34,cy=Math.round(flyHoleY(i)),d=document.createElement('div');
     d.className='fw';d.style.setProperty('--wc',flyCol(i));d.style.transform='translateX('+(L.W+80)+'px)';
     d.innerHTML=`<i class="fwp" style="top:${L.wt}px;height:${Math.max(6,cy-hh-L.wt)}px"></i><i class="fwp" style="top:${cy+hh}px;height:${Math.max(6,L.gnd-(cy+hh))}px"></i><b class="fwl" style="top:${L.wt+5}px">${FLY_SOL[flyF()][i]}</b>`;
-    w.insertBefore(d,g);fy.walls.push({el:d,T:FLY_LEAD+i*FLY_P});
+    w.insertBefore(d,g);fy.walls.push({el:d,T:FLY_LEAD+i*FLY_P,n:i});
   }
   $('fnote').className='';$('fnote').style.setProperty('--nc',flyCol(0));
   flyHud();flyDots();
@@ -1732,7 +1749,7 @@ function flyCal(f,now,dt){
   }
 }
 function flyStep(f,now,dt){
-  const L=fy.L,run=fy.ph=='run',el=run?(now-fy.t0)/1000:0,a=Math.min(fy.i,FLY_N-1);
+  const L=fy.L,run=fy.ph=='run',el=run?(now-fy.t0)/1000:0,a=fy.walls[Math.min(fy.i,fy.walls.length-1)].n;
   fy.tf=FLY_C0*Math.pow(2,fy.k+FLY_SEMI[a]/12);fy.tol=FLY_TOL[a];
   for(const w of fy.walls)w.el.style.transform='translateX('+(L.xN+26+L.v*(w.T-el))+'px)';
   let c=null;
@@ -1747,24 +1764,32 @@ function flyStep(f,now,dt){
   if(fy.lock){if(run&&el<fy.lock.until){const cl=Math.max(fy.lock.lo,Math.min(fy.lock.hi,fy.y));fy.y+=(cl-fy.y)*Math.min(1,dt*20)}else fy.lock=null}
   flyPlace(L.xN,fy.y);$('fnote').classList.toggle('vc',c!=null&&fy.stun<=0);$('fnote').style.setProperty('--nc',flyCol(a));
   if(!run||fy.fin)return;
-  if(fy.i<FLY_N&&el>=fy.walls[fy.i].T){flyWall(fy.i,now);fy.i++;flyDots()}
-  if(fy.i>=FLY_N&&!fy.fin&&el>=fy.walls[FLY_N-1].T+1.4){fy.fin=true;flyEnd(true)}
+  if(fy.i<fy.walls.length&&el>=fy.walls[fy.i].T){flyWall(fy.i,now);fy.i++;flyDots()}
+  if(fy.i>=fy.walls.length&&!fy.fin&&el>=fy.walls[fy.walls.length-1].T+1.4){fy.fin=true;flyEnd(true)}
 }
-function flyWall(i,now){
-  const w=fy.walls[i],r=fy.vc.filter(v=>now-v[0]<=300).map(v=>v[1]),arr=(r.length?r:fy.vc.map(v=>v[1])).sort((p,q)=>p-q),L=fy.L;
+function flyWall(idx,now){
+  const w=fy.walls[idx],i=w.n,r=fy.vc.filter(v=>now-v[0]<=300).map(v=>v[1]),arr=(r.length?r:fy.vc.map(v=>v[1])).sort((p,q)=>p-q),L=fy.L;
   let kind,m=null;
   if(!arr.length)kind='land';else{m=arr[arr.length>>1];kind=Math.abs(m-1200)<=fy.tol*1.4?'over':Math.abs(m)<=fy.tol?'pass':m>0?'high':'low'}
   const n=$('fnote');let msg;
   if(kind=='pass'||kind=='over'){
     const dev=Math.abs(kind=='over'?m-1200:m),pts=100+Math.max(0,Math.round(50-dev))+(kind=='over'?50:0);
     fy.score+=pts;fy.acc.push(Math.min(100,dev));fy.res[i]='ok';w.el.classList.add('wpass');
-    {const band=FLY_TOL[i]*.8*L.k,cy=flyHoleY(i);fy.lock={until:w.T+(L.ww+56+6)/L.v,lo:kind=='over'?0:cy-band,hi:kind=='over'?L.wt-30:cy+band}}
+    {const band=FLY_TOL[i]*.8*L.k*.45,cy=flyHoleY(i);fy.lock={until:w.T+(L.ww+56+6)/L.v,lo:kind=='over'?0:cy-band,hi:kind=='over'?L.wt-30:cy+band}}
     msg=(kind=='over'?pL('Over the wall! Octave!','از بالای دیوار! اکتاو!'):pL('Through the hole!','از سوراخ رد شد!'))+' +'+pts;
     flyFx('⭐ +'+pts);peChirp(1);
   }else{
     fy.res[i]='miss';fy.lives--;w.el.classList.add('brk');fy.stun=.8;fy.vy=-260*L.k;n.classList.add('dz');peChirp(0);
     msg=kind=='high'?pL('Too high! It bumped the wall.','زیر بود! به دیوار خورد.'):kind=='low'?pL('Too low! It hit the wall.','بم بود! به دیوار خورد.'):pL('Silence… the note fell!','ساکت موندی… نت افتاد!');
     if(fy.lives<=0){fy.fin=true;peAt(()=>flyEnd(false),1300)}
+    else{
+      /* v42: a missed note is NOT skipped - the same wall comes again; later walls shift back by one slot */
+      const c=w.el.cloneNode(true);c.classList.remove('brk','wpass');c.style.transform='translateX('+(L.W+80)+'px)';
+      w.el.parentNode.insertBefore(c,$('fgrd'));
+      for(let j=idx+1;j<fy.walls.length;j++)fy.walls[j].T+=FLY_P;
+      fy.walls.splice(idx+1,0,{el:c,T:w.T+FLY_P,n:i});
+      msg+=' '+pL('Same note again!','دوباره همین نت!');
+    }
   }
   fy.mu=now+1300;$('fyb').textContent=msg;flyHud();
 }
@@ -1818,6 +1843,57 @@ function flyEnd(win){
     e.stopImmediatePropagation();e.preventDefault();
     open(()=>fn.call(b));
   },true);
+})();
+/* ===== menu footer (bottom of the games list): share / telegram channel / support & ads / quit ===== */
+const SITE_URL='https://cafebazaar.ir/app/ir.solist.game',CH_URL='https://t.me/solist_game',SUP_URL='https://t.me/solist_ir';
+function menuToast(t){
+  let e=$('ovtoast');if(!e){e=document.createElement('div');e.id='ovtoast';document.body.appendChild(e)}
+  e.textContent=t;e.classList.remove('hide');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hide'),2600);
+}
+async function menuCopy(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+}
+async function menuShare(){
+  const text=pL('Try Solist Game - music note reading, ear training and chord games!','بازی سولیست رو امتحان کن؛ بازی خوندن نت، تمرین گوش و آکورد!');
+  if(navigator.share){try{await navigator.share({title:'Solist Game',text,url:SITE_URL});return}catch(e){if(e&&e.name=='AbortError')return}}
+  if(await menuCopy(text+'\n'+SITE_URL))menuToast(pL('Link copied','لینک دانلود کپی شد'));
+  else window.open('https://t.me/share/url?url='+encodeURIComponent(SITE_URL)+'&text='+encodeURIComponent(text),'_blank','noopener');
+}
+function menuQuit(){
+  const C=window.Capacitor;
+  try{if(C&&C.isNativePlatform&&C.isNativePlatform()){C.Plugins.App.exitApp();return}}catch(e){}
+  try{window.close()}catch(e){}
+  setTimeout(()=>menuToast(pL('You can close the app now','می‌تونی برنامه رو ببندی')),250);
+}
+function menuFoot(){
+  const menu=$('menu');if(!menu)return;
+  const old=menu.querySelector('.ovx');if(old)old.remove();
+  const shareIc='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#111" stroke-width="1.5" d="M18 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM6 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM18 15a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM8.8 10.2l6.4-3.7M8.8 13.8l6.4 3.7"/></svg>';
+  const tgIc='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.5 3.3 2.7 10.6c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.4-1.5zM8.2 13.2l9.6-6c.5-.3.9-.1.5.2l-7.9 7.1-.3 3.3z"/></svg>';
+  const chIc='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>';
+  const bubble='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.3 3.1 5.8L4 21l4.6-2.2c1 .3 2.2.4 3.4.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>';
+  const d=document.createElement('div');d.className='ovx';
+  d.innerHTML=
+    `<a class="shr" role="button" id="ovshare">${shareIc}<span><em>${pL('SHARE','اشتراک‌گذاری')}</em></span>${shareIc}</a>`+
+    `<a class="tg" href="${CH_URL}" target="_blank" rel="noopener">${chIc}${tgIc}<span>${pL('Telegram Channel','کانال تلگرام')}</span>${chIc}</a>`+
+    `<a class="sp" href="${SUP_URL}" target="_blank" rel="noopener"><span>${bubble}${pL('Support &amp; Ads','پشتیبانی و تبلیغات')}</span><small>@solist_ir</small></a>`+
+    `<button class="qt" id="ovquit" type="button">${pL('Quit','خروج')}</button>`+
+    `<a class="pv" href="privacy.html">${pL('Privacy Policy','حریم خصوصی')}</a>`;
+  d.querySelector('#ovshare').onclick=e=>{e.preventDefault();menuShare()};
+  d.querySelector('#ovquit').onclick=menuQuit;
+  menu.appendChild(d);
+}
+/* ===== full screen: on the first touch ask the browser to hide its bars (Android Chrome); installed app uses manifest "fullscreen" ===== */
+(function(){
+  const de=document.documentElement;
+  if(!matchMedia('(pointer:coarse)').matches||!de.requestFullscreen)return;
+  const go=()=>{
+    if(document.fullscreenElement||matchMedia('(display-mode:fullscreen)').matches||window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())return;
+    try{de.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}
+  };
+  document.addEventListener('pointerup',go,{once:true,passive:true});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.addEventListener('pointerup',go,{once:true,passive:true})});
 })();
 setLang(LANG);
 </script>
