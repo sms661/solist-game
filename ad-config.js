@@ -7,8 +7,8 @@
    After changing this file or the image, raise the cache number in sw.js. */
 window.AD_CONFIG={
   enabled:true,
-  seconds:10,
+  seconds:5,
   everyN:3,
   image:'ad.jpg',
-  link:'https://cafebazaar.ir/app/ir.solist.game'
+  link:'https://t.me/solist_game'
 };
