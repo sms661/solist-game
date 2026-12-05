@@ -478,6 +478,9 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 .fyp .big.alt{background:#fff}
 .fyi{font-size:3.2rem}
 .fys{font-size:.85rem;opacity:.8}
+.fycn{font-size:4.6rem;font-weight:900;line-height:1;color:#ffd23f;text-shadow:0 4px 0 #0004;min-height:1em}
+.fycn.pop{animation:fypop .9s ease-out}
+@keyframes fypop{0%{transform:scale(1.5);opacity:.4}40%{transform:scale(1);opacity:1}100%{transform:scale(1)}}
 .fypg{width:70%;max-width:260px;height:12px;border-radius:8px;background:#fff3;overflow:hidden}
 .fypg i{display:block;height:100%;width:0;background:#ffd23f}
 .fyp .fylv{width:70%;max-width:260px;max-height:12px}
@@ -1682,12 +1685,20 @@ async function flyBegin(mock){
   }
 }
 function flyCalStart(){
-  fy.ph='cal';fy.cv=[];fy.calWait=1.5;fy.k=0;
-  flyPanel(`<h2>${pL('Sing along: Do (C)','همراه من بخون: دو (C)')}</h2><p>${pL('Sing “laaa” on the note you hear, in your comfy voice.','روی نتی که می‌شنوی «لااا» بخون، با صدای راحت خودت.')}</p><div class="fylv"><i id="fycl"></i></div><div class="fypg"><i id="fycp"></i></div><button class="pill" onclick="flyCalStart()">🔊 ${pL('Listen again','دوباره گوش بده')}</button><p class="fys">${pL('Or pick your voice:','یا صدات رو انتخاب کن:')}</p><div class="fyk"><button class="pill" onclick="flySetK(-1)">${pL('Deep','بم')}</button><button class="pill" onclick="flySetK(0)">${pL('Medium','متوسط')}</button><button class="pill" onclick="flySetK(1)">${pL('High','زیر')}</button></div>`);
-  pn(60,0,1);
+  /* v46: Do is played 3 times, one per second, with a big 3-2-1 on screen; only then the player sings "laaa" (mic starts listening after calWait) */
+  peStop();
+  fy.ph='cal';fy.cv=[];fy.calWait=3.3;fy.k=0;
+  flyPanel(`<h2 id="fyct">${pL('Listen: Do (C)','گوش بده: دو (C)')}</h2><div class="fycn" id="fycn">3</div><p id="fycx">${pL('Get ready to sing “laaa” on this note.','آماده شو تا روی همین نت «لااا» بخونی.')}</p><div class="fylv" id="fyvl" style="visibility:hidden"><i id="fycl"></i></div><div class="fypg" id="fyvp" style="visibility:hidden"><i id="fycp"></i></div><button class="pill" onclick="flyCalStart()">🔊 ${pL('Listen again','دوباره گوش بده')}</button><p class="fys">${pL('Or pick your voice:','یا صدات رو انتخاب کن:')}</p><div class="fyk"><button class="pill" onclick="flySetK(-1)">${pL('Deep','بم')}</button><button class="pill" onclick="flySetK(0)">${pL('Medium','متوسط')}</button><button class="pill" onclick="flySetK(1)">${pL('High','زیر')}</button></div>`);
+  const tick=n=>{const e=$('fycn');if(!fy||fy.ph!='cal'||!e)return;e.textContent=n;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');pn(60,0,1)};
+  tick(3);peAt(()=>tick(2),1000);peAt(()=>tick(1),2000);
+  peAt(()=>{
+    if(!fy||fy.ph!='cal')return;const t=$('fyct'),c=$('fycn'),x=$('fycx'),l=$('fyvl'),g=$('fyvp');if(!t||!c||!x||!l||!g)return;
+    t.textContent=pL('Now sing: “laaa” on Do (C)','حالا بخون: «لااا» روی دو (C)');c.classList.remove('pop');c.textContent='🎤';
+    x.textContent=pL('Sing “laaa” on the same note, in your comfy voice.','روی همان نت «لااا» بخون، با صدای راحت خودت.');l.style.visibility=g.style.visibility='visible';
+  },3000);
   if(!fy.raf)fy.raf=requestAnimationFrame(flyLoop);
 }
-function flySetK(k){if(!fy)return;fy.k=k;flyK=k;flyPanel(`<div class="fyi">✅</div><h2>${pL('Got it!','فهمیدم!')}</h2>`);fy.ph='wait';peAt(flyReady,800)}
+function flySetK(k){if(!fy)return;fy.k=k;flyK=k;flyPanel(`<div class="fyi">✅</div><h2>${pL('Got it!','فهمیدم!')}</h2>`);fy.ph='wait';peStop();peAt(flyReady,800)}
 function flyReady(){
   if(!fy)return;fy.ph='ready';fy.i=0;fy.res=[];flyDots();
   flyPanel(`<div class="fyi">🎵</div><h2>${pL('Ready?','آماده‌ای؟')}</h2><p>${pL('Sing the whole scale: Do Re Mi Fa Sol La Si Do↑. A wall comes for every note — higher notes have higher holes.','کل گام رو بخون: دو ر می فا سل لا سی دو↑. برای هر نت یه دیوار میاد و نت‌های زیرتر سوراخشون بالاتره.')}</p><button class="pill" onclick="flyHear()">🔊 ${pL('Hear the scale','گام رو بشنو')}</button><button class="big" onclick="flyGo()">▶ ${pL('Start','شروع')}</button><button class="pill" onclick="flyRecal()">🎤 ${pL('Recalibrate','کالیبره‌ی دوباره')}</button>`);
