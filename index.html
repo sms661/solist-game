@@ -436,14 +436,23 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 #fyt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
 #fyh{font-size:1.5rem;filter:drop-shadow(0 2px 0 #0003)}
 #fyl{display:flex;gap:6px;justify-content:center;padding:2px 10px 8px;direction:ltr}
-#fyl i{font-style:normal;font-size:.66rem;font-weight:900;min-width:33px;text-align:center;padding:3px 0;border-radius:999px;border:3px solid #1d1a24;background:#fff8;color:#2b2430;opacity:.6}
+#fyl i{font-style:normal;font-size:.66rem;font-weight:900;min-width:0;flex:1 1 0;max-width:46px;text-align:center;padding:3px 0;border-radius:999px;border:3px solid #1d1a24;background:#fff8;color:#2b2430;opacity:.6}
+#fyl.sm{gap:3px}
+#fyl.sm i{font-size:.54rem;border-width:2px}
 #fyl i.d{background:var(--c);color:#fff;opacity:1;text-shadow:0 1px 0 #0005}
 #fyl i.m{background:#c9ced6;color:#6b7280;opacity:1;text-decoration:line-through}
 #fyl i.c{background:#fff;opacity:1;box-shadow:0 0 0 3px var(--c);transform:scale(1.1)}
-#fyw{position:relative;flex:1;min-height:230px;margin:0 10px;border:4px solid #1d1a24;border-radius:22px;overflow:hidden;background:linear-gradient(#4fc0ff 0,#a9e4ff 62%,#e6f7ff 100%);box-shadow:0 6px 0 #1d1a24}
-.fc{position:absolute;width:62px;height:22px;background:#fff;border-radius:20px;box-shadow:18px -10px 0 5px #fff,36px 0 0 0 #fff;opacity:.9;animation:fcl 24s linear infinite alternate}
+#fyw{position:relative;flex:1;min-height:230px;margin:0 10px;border:4px solid #1d1a24;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sk1,#4fc0ff) 0,var(--sk2,#e6f7ff) 100%);box-shadow:0 6px 0 #1d1a24}
+.fc{position:absolute;width:62px;height:22px;background:#fff;border-radius:20px;box-shadow:18px -10px 0 5px #fff,36px 0 0 0 #fff;opacity:var(--cl,.9);animation:fcl 24s linear infinite alternate}
 @keyframes fcl{to{margin-left:30px}}
-.fsun{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9bf,#ffd23f);border:3px solid #1d1a24;box-shadow:0 0 0 5px #ffe06655}
+.fsun{display:none}
+#fcel{position:absolute;right:12px;top:6px;font-size:2.1rem;line-height:1;z-index:1;filter:drop-shadow(0 2px 0 #0003)}
+#fdec{position:absolute;left:0;right:0;bottom:10%;height:0;z-index:1;pointer-events:none}
+#fdec span{position:absolute;bottom:0;font-size:1.5rem;line-height:1}
+#fhome{position:absolute;left:0;bottom:calc(10% - 4px);z-index:3;font-size:3.5rem;line-height:1;width:78px;text-align:center;transform:translateX(130%);transition:filter .5s}
+#fhome.glow{filter:drop-shadow(0 0 16px #ffd23f) brightness(1.2)}
+#fyw.bright{animation:fbr 1.2s ease-out forwards}
+@keyframes fbr{to{filter:brightness(1.3) saturate(1.2)}}
 #fyb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;background:#0005;color:#fff;font-weight:800;border-radius:16px;padding:5px 14px;white-space:nowrap;font-size:.98rem;max-width:94%;overflow:hidden;text-overflow:ellipsis}
 #fyb:empty{display:none}
 .fw{position:absolute;left:0;top:0;width:56px;height:100%;z-index:2}
@@ -452,17 +461,24 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 .fw.wpass .fwp{filter:brightness(1.18)}
 .fw.brk{animation:fbrk .6s forwards}
 @keyframes fbrk{30%{filter:brightness(1.7)}100%{opacity:.2}}
-#fgrd{position:absolute;left:0;right:0;bottom:0;height:10%;z-index:1;background:linear-gradient(#6cbf5a,#4aa23d);border-top:4px solid #1d1a24}
+#fgrd{position:absolute;left:0;right:0;bottom:0;height:10%;z-index:1;background:linear-gradient(var(--g1,#6cbf5a),var(--g2,#4aa23d));border-top:4px solid #1d1a24}
 #fnote{position:absolute;z-index:4;width:56px;height:56px;filter:drop-shadow(0 3px 0 #0003)}
 #fnote.tr{transition:left .8s ease-in,top .8s ease-in-out}
 #fnote svg{overflow:visible}
 #fnote .wg{transform-box:fill-box;transform-origin:50% 100%;animation:flap .28s ease-in-out infinite alternate}
 @keyframes flap{to{transform:rotate(-24deg) scaleY(.8)}}
-#fnote .mo{transform-box:fill-box;transform-origin:center;transform:scaleY(.45)}
-#fnote.vc .mo{transform:scaleY(1.5)}
+#fnote .mo{transform-box:fill-box;transform-origin:50% 0;transform:scale(calc(.8 + var(--mo,.45)*.3),var(--mo,.45))}
 #fnote.dz svg{animation:fspin .6s linear infinite}
 @keyframes fspin{to{transform:rotate(360deg)}}
 #fnote.sq svg{transform:scaleY(.6);transform-origin:50% 100%}
+#fnote.r1{animation:frb 1.2s ease-out}
+#fnote.r3{animation:fsit 1.2s ease-in-out}
+#fnote.r5{animation:fslp 1.2s ease-in-out}
+#fnote.r4::after{content:'⭐ ⭐ ⭐';position:absolute;left:-14px;top:-16px;width:84px;text-align:center;font-size:.8rem;animation:fstr 1s linear infinite}
+@keyframes frb{0%{transform:translateX(0)}20%{transform:translateX(-38px)}45%{transform:translateX(0)}65%{transform:translateX(-16px)}85%{transform:translateX(0)}}
+@keyframes fsit{0%{transform:rotate(0)}30%{transform:rotate(-26deg) translateY(10px)}70%{transform:rotate(20deg) translateY(10px)}100%{transform:rotate(0)}}
+@keyframes fslp{0%{transform:rotate(0)}25%{transform:rotate(-32deg) translateX(-10px)}55%{transform:rotate(30deg) translate(12px,8px)}100%{transform:rotate(0)}}
+@keyframes fstr{to{transform:rotate(360deg)}}
 #fym{padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-direction:column;gap:6px;align-items:center}
 #fytn{position:relative;width:100%;max-width:380px;height:22px;border-radius:12px;background:#33415c;border:3px solid #1d1a24;direction:ltr;overflow:hidden}
 #fyz{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:35%;background:linear-gradient(#8ce99a,#37b24d)}
@@ -485,6 +501,25 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
 .fypg i{display:block;height:100%;width:0;background:#ffd23f}
 .fyp .fylv{width:70%;max-width:260px;max-height:12px}
 .fyk{display:flex;gap:8px}
+#fsel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:#faf6ee;padding-top:env(safe-area-inset-top,0px);overflow:hidden}
+#fsel .fsh{display:flex;align-items:center;gap:10px;padding:10px 14px 4px}
+#fsel h1{margin:0;font-size:1.2rem;flex:1}
+#fsop{display:flex;gap:8px;padding:4px 14px 6px;flex-wrap:wrap}
+#fsl{flex:1;overflow-y:auto;padding:2px 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.fsf{font-weight:900;color:var(--mut);font-size:.8rem;letter-spacing:.05em;margin:16px 4px 8px}
+.fsg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fsc{position:relative;border:3px solid #1d1a24;border-radius:16px;aspect-ratio:.8;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 4px;color:#fff;box-shadow:0 4px 0 #1d1a24;background:linear-gradient(var(--a),var(--b));-webkit-tap-highlight-color:transparent}
+.fsc .n{align-self:flex-start;background:#1d1a24;border-radius:999px;font-size:.68rem;font-weight:900;padding:1px 7px}
+.fsc .e{font-size:2.1rem;line-height:1}
+.fsc .t{font-size:.68rem;font-weight:900;line-height:1.2;text-align:center;text-shadow:0 1px 0 #000a}
+.fsc .s{font-size:.8rem;color:#ffd23f;text-shadow:0 1px 0 #000a;min-height:1em}
+.fsc.lk{filter:grayscale(.85) brightness(.65);cursor:default}
+.fsc.lk::after{content:'🔒';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.fcp{display:inline-block;min-width:38px;padding:4px 9px;margin:3px;border-radius:999px;border:3px solid #fff5;background:#fff2;font-weight:900;direction:ltr;transition:.15s}
+.fcp.on{background:#ffd23f;color:#2b2430;transform:scale(1.18);border-color:#fff}
+.fyp .fymd{opacity:.92;font-size:.92rem}
+.fyp{overflow-y:auto}
+#fyt .pill#fyhint{padding:4px 10px}
 @media (prefers-reduced-motion:reduce){.fc,#fnote .wg{animation:none}}
 .wrap.act{box-shadow:inset 0 0 0 7px #ffd23f}
 /* Parrot Duel v22: one parrot per player */
@@ -623,7 +658,7 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g transform="translate(45.39 39.96) scale(0.55)"><g stroke="#1d1a24" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.54"><path d="M62 64L56 30L92 52Z" fill="#ff9f1c"/><path d="M138 64L144 30L108 52Z" fill="#ff9f1c"/><circle cx="100" cy="86" r="40" fill="#ff9f1c"/><path d="M76 56Q100 24 124 56Z" fill="#3b5bdb"/><circle cx="100" cy="38" r="5" fill="#e03131" stroke-width="3.4"/><path d="M100 34V24" fill="none" stroke-width="3.4"/><ellipse cx="100" cy="22" rx="22" ry="5" fill="#ffd23f"/><circle cx="85" cy="86" r="11" fill="#fff"/><circle cx="115" cy="86" r="11" fill="#fff"/><path d="M95 100L105 100L100 107Z" fill="#ff6b81" stroke-width="3.4"/></g><circle cx="88" cy="88" r="5" fill="#1d1a24"/><circle cx="112" cy="88" r="5" fill="#1d1a24"/></g><g transform="translate(100 144) scale(0.55) translate(-100 -180.55)"><g stroke="#1d1a24" stroke-linejoin="round" stroke-linecap="round" stroke-width="5.09"><path d="M30 178L50 150L70 178Z" fill="#fff"/><path d="M130 178L150 150L170 178Z" fill="#fff" transform="rotate(180 150 164)"/></g></g></svg>
       <em>Kids</em><b>Rocket Cat</b></div>
     <div class="gc" style="background:#f783ac" onclick="start('fly')">
-      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="120" y="54" width="34" height="52" rx="6" fill="#8b5cf6"/><rect x="120" y="136" width="34" height="46" rx="6" fill="#8b5cf6"/><path d="M14 150Q40 140 60 134" fill="none" stroke="#fff" stroke-dasharray="2 11" stroke-width="5"/><g transform="translate(40 69) scale(1.25)"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M38 -12V38" stroke-width="5"/><path d="M38 -11Q51 -7 54 16Q45 9 38 12Z" style="fill:var(--nc,#2f9bf0)"/><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></g></g><g fill="#ffd23f" stroke="#1d1a24" stroke-width="3"><path d="M176 108l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/></g></svg>
+      <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#1d1a24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="120" y="54" width="34" height="52" rx="6" fill="#8b5cf6"/><rect x="120" y="136" width="34" height="46" rx="6" fill="#8b5cf6"/><path d="M14 150Q40 140 60 134" fill="none" stroke="#fff" stroke-dasharray="2 11" stroke-width="5"/><g transform="translate(40 69) scale(1.25)"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M38 -12V38" stroke-width="5"/><path d="M38 -11Q51 -7 54 16Q45 9 38 12Z" style="fill:var(--nc,#2f9bf0)"/><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="46.5" rx="3.2" ry="2.2" fill="#1d1a24" stroke="none"/></g></g><g fill="#ffd23f" stroke="#1d1a24" stroke-width="3"><path d="M176 108l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/></g></svg>
       <em>Voice</em><b>Note Flyer</b></div>
     <div class="gc" style="background:#f76707" onclick="start('solo',false,'iv')">
       <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="3" opacity=".8"><path d="M0 40H200M0 56H200M0 72H200M0 88H200M0 104H200"/></g><g fill="#fff" stroke="#1d1a24" stroke-width="4"><ellipse cx="60" cy="88" rx="15" ry="10"/><ellipse cx="60" cy="56" rx="15" ry="10"/></g><text x="140" y="84" font-size="44" font-weight="900" text-anchor="middle" fill="#fff">5th</text><circle cx="150" cy="156" r="27" fill="#fff" stroke="#1d1a24" stroke-width="5"/><path d="M150 156V138M150 156l13 8" stroke="#e0413a" stroke-width="5" stroke-linecap="round"/></svg>
@@ -764,16 +799,17 @@ button{transition:transform .08s,box-shadow .08s,filter .12s}
   <div id="mzz"><div class="bt"><button id="mzu" onclick="mzAns(1)"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 3L31 26H3Z" fill="#fff" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/></svg>Higher</button><button id="mzn" onclick="mzAns(-1)"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 27L31 4H3Z" fill="#fff" stroke="#1d1a24" stroke-width="3" stroke-linejoin="round"/></svg>Lower</button></div><button id="mzr" class="pill" onclick="mzRep()">🔊 Listen again</button></div>
 </div>
 <div id="fy" class="hide">
-  <div id="fyt"><button class="pill" onclick="exitGame()">EXIT</button><span id="fyh"></span><span class="pill" id="fys"></span></div>
+  <div id="fyt"><button class="pill" onclick="flySelect()">EXIT</button><span id="fyh"></span><button class="pill" id="fyhint" onclick="flyHint()" aria-label="Hint">💡</button><span class="pill" id="fys"></span></div>
   <div id="fyl"></div>
-  <div id="fyw"><b class="fc" style="left:6%;top:9%"></b><b class="fc" style="left:50%;top:22%;transform:scale(.7)"></b><b class="fsun"></b>
+  <div id="fyw"><b class="fc" style="left:6%;top:9%"></b><b class="fc" style="left:50%;top:22%;transform:scale(.7)"></b><b id="fcel"></b><div id="fdec"></div><div id="fhome"></div>
     <div id="fyb" role="status"></div>
     <div id="fgrd"></div>
-    <div id="fnote"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M38 -12V38" stroke-width="5"/><path d="M38 -11Q51 -7 54 16Q45 9 38 12Z" style="fill:var(--nc,#2f9bf0)"/><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="48" rx="3.2" ry="2.4" fill="#1d1a24" stroke="none"/></svg></div>
+    <div id="fnote"><svg viewBox="0 0 60 60" aria-hidden="true"><g stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M38 -12V38" stroke-width="5"/><path d="M38 -11Q51 -7 54 16Q45 9 38 12Z" style="fill:var(--nc,#2f9bf0)"/><path class="wg" d="M12 36Q0 30 3 20Q13 21 19 33Z" fill="#fff"/><path class="wg" d="M37 36Q49 30 46 20Q36 21 30 33Z" fill="#fff"/><ellipse cx="25" cy="42" rx="16" ry="13" style="fill:var(--nc,#2f9bf0)"/></g><circle cx="19" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="31" cy="39" r="4" fill="#fff" stroke="none"/><circle cx="20" cy="40" r="2" fill="#1d1a24" stroke="none"/><circle cx="32" cy="40" r="2" fill="#1d1a24" stroke="none"/><ellipse class="mo" cx="25.5" cy="46.5" rx="3.2" ry="2.2" fill="#1d1a24" stroke="none"/></svg></div>
   </div>
   <div id="fym"><div id="fytn"><i id="fyz"></i><i id="fyd"></i></div><div class="fyx"><span>Lower</span><b id="fynm"></b><span>Higher</span></div><div class="fyf"><div class="fylv"><i id="fylv2"></i></div></div></div>
   <div id="fyc" class="fyp hide"></div>
 </div>
+<div id="fsel" class="hide"><div class="fsh"><button class="pill" onclick="exitGame()">←</button><h1 id="fsti"></h1></div><div id="fsop"></div><div id="fsl"></div></div>
 <div id="dpe" class="hide dscr">
   <div class="wrap t" id="dpew1"><div class="half t"><div class="dbr"><div class="dbird" id="dpeb1"></div><div class="dbm"><div class="msg" id="dpem1"></div><span class="dst" id="dpes1"></span></div></div><div class="dpads" id="dpep1"></div></div></div>
   <div class="dmid"><button class="pill" onclick="exitGame()">EXIT</button><div class="dbeads" id="dpebd"></div><span class="pill" id="dpec"></span></div>
@@ -1112,12 +1148,12 @@ function tugQ(){
 }
 function rend(){$('trk').innerHTML=Array.from({length:2*TN+1},(_,j)=>{const k=j-TN;return `<i style="background:${k<0?'#00c2f0':k>0?'#ff5f57':'#fff'};opacity:${k==st.m?1:.5}">${k==st.m?'<u></u>':Math.abs(k)==TN?'🏁':''}</i>`}).join('')}
 function push(q){st.m+=q?-1:1;rend();if(Math.abs(st.m)>=TN)st.out=[1,1]}
-function show(id){['menu','game','duel','mem','chd','hm','gi','pe','mz','fy','dpe','dcr','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
+function show(id){['menu','game','duel','mem','chd','hm','gi','pe','mz','fy','fsel','dpe','dcr','over'].forEach(x=>$(x).classList.toggle('hide',x!=id));musicSync(id)}
 function stop(){cancelAnimationFrame(raf);clearTimeout(timer);locked=true;peStop();flyStop()}
 function exitGame(){stop();st=null;show('menu')}
 
 let lastGame=['solo',false];
-function start(mode,ear,sym){lastGame=[mode,ear,sym];gameTheme(mode,ear,sym);if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();if(mode=='fly')return flyStart();if(mode=='echo2')return dpeStart();if(mode=='cat2')return dcrStart();
+function start(mode,ear,sym){lastGame=[mode,ear,sym];gameTheme(mode,ear,sym);if(mode=='hm'||mode=='hm2')return hStart(mode=='hm2');if(mode=='chord'||mode=='chordbot')return cStart(mode=='chordbot');if(mode=='mem'||mode=='membot')return memStart(mode=='membot');if(mode=='echo')return peStart();if(mode=='cat')return mzStart();if(mode=='fly')return flySelect();if(mode=='echo2')return dpeStart();if(mode=='cat2')return dcrStart();
   $('keys').innerHTML=sym?'':keyHtml(0);$('keys').classList.toggle('w2',!!sym);
   $('dk0').innerHTML=mode=='tug'?'':keyHtml(0);$('dk1').innerHTML=mode=='tug'?'':keyHtml(1);['dk0','dk1'].forEach(id=>$(id).classList.toggle('w2',mode=='tug'));
   stop();
@@ -1639,10 +1675,50 @@ function dcrReveal(w){
 /* ===== Note Flyer: sing the C major scale (Do..Do↑) while walls fly toward the note ===== */
 Object.assign(TRD,{'Note Flyer':'نت پرنده','Voice':'خوانش'});
 GI.set("start('fly')",["Sing the C major scale into the microphone! One wall comes toward the flying note for every note: Do, Re, Mi, Fa, Sol, La, Si and the high Do. Every wall has a hole, and higher notes have higher holes. Sing the right note to fly through the hole. Too low and you hit the wall under the hole, too high and you hit the wall above it. Stay silent and the note drops to the ground. Sing the same note one octave higher and it flies over the wall! You have 3 hearts. Headphones work best.","گام دو ماژور رو جلوی میکروفون بخون! برای هر نت یه دیوار به سمت نت پرنده میاد: دو، ر، می، فا، سل، لا، سی و دوی بالا. هر دیوار یه سوراخ داره و هرچی نت زیرتر باشه سوراخش بالاتره. نت درست رو بخون تا از سوراخ رد بشی. بم‌تر بخونی به دیوار زیر سوراخ می‌خوری، زیرتر بخونی به دیوار بالای سوراخ. ساکت بمونی نت روی زمین می‌افته. همون نت رو یک اکتاو بالاتر بخونی از بالای دیوار رد می‌شه! ۳ تا قلب داری. با هدفون بهتر کار می‌کنه."]);
-const FLY_SEMI=[0,2,4,5,7,9,11,12],FLY_TOL=[70,65,60,55,50,45,40,40],FLY_C0=261.6256,FLY_P=2.4,FLY_LEAD=3.4,FLY_N=8;
-const FLY_SOL=[['Do','Re','Mi','Fa','Sol','La','Si','Do↑'],['دو','ر','می','فا','سل','لا','سی','دو↑']];
+const FLY_C0=261.6256,FLY_P=2.4,FLY_LEAD=3.4;
 const FLY_CHR=[['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],['دو','دو♯','ر','می♭','می','فا','فا♯','سل','لا♭','لا','سی♭','سی']];
-const flyCol=i=>PE_C[i%7],flyLet=i=>i==7?'C↑':'CDEFGAB'[i];
+const flyCol=i=>PE_C[i%7];
+/* ===== Scale Worlds (v47): 27 data-driven stages. One engine; a stage only changes notes + look. =====
+   Notes are written as "C D Eb F# ... C^" (b = flat, # = sharp, ^ = the C an octave up). flyParse() turns them into
+   {semi, en, fa}; the SAME array makes the gates, the labels, the demo sound, the pitch target and the result list. */
+const FLY_BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11},FLY_FA={C:'دو',D:'ر',E:'می',F:'فا',G:'سل',A:'لا',B:'سی'};
+function flyParse(str){return str.split(' ').map(t=>{const up=t.endsWith('^');if(up)t=t.slice(0,-1);const ac=t[1]=='b'?-1:t[1]=='#'?1:0,m=ac<0?'♭':ac>0?'♯':'';return{semi:FLY_BASE[t[0]]+ac+(up?12:0),en:t[0]+m+(up?'↑':''),fa:m+FLY_FA[t[0]]+(up?'↑':'')}})}
+/* [fa, en, family, notes, skyTop, skyBottom, ground1, ground2, sun/moon, decor, home, homeFa, homeEn, moodFa, moodEn, night] */
+const FLY_RAW=[
+['دو ماژور','C Major',0,'C D E F G A B C^','#4fc0ff','#e6f7ff','#6cbf5a','#4aa23d','☀️','🌼🌷🌸','🏰','قلعه‌ی طلایی','Golden castle','شادی و تعادل در یک دشت آفتابی','Joyful and balanced, on a sunny meadow',0],
+['دو مینور طبیعی','C Natural Minor',0,'C D Eb F G Ab Bb C^','#141a3a','#3b3f7a','#1f3b2f','#14281f','🌕','🌲🌲🌫️','🛖','کلبه‌ی نورانی','Glowing cabin','اندوه و تأمل در جنگل شب مهتابی','Sad and thoughtful, in a moonlit forest',1],
+['دو مینور هارمونیک','C Harmonic Minor',0,'C D Eb F G Ab B C^','#2a0f2e','#7a1f3d','#3b1a2a','#241018','🌘','🦇🕯️🦇','🏰','دروازه‌ی طلایی قلعه','Golden castle gate','درام و تنش در قلعه‌ای اسرارآمیز','Drama and tension in a mysterious castle',1],
+['دو مینور ملودیک','C Melodic Minor',0,'C D Eb F G A B C^','#6a3fc2','#ffb36b','#a05a8a','#5d3a6e','🌅','⛰️⛰️✨','🏯','قصر نورانی','Shining palace','امید و پویایی در مسیر کوهستان','Hopeful and flowing, on a mountain path at dusk',0],
+['دو یونین','C Ionian',1,'C D E F G A B C^','#6ec6ff','#ffffff','#e8e2d0','#cfc6ad','☀️','🏛️🕊️🏛️','🏛️','معبد سفید','White temple','شکوه و نظم در شهر باستانی یونان','Grand and orderly, in a classic Greek city',0],
+['دو دورین','C Dorian',1,'C D Eb F G A Bb C^','#6b7a3a','#d9b66b','#6b5a3a','#4a3d28','🌤️','🏺🔥🗿','🛕','معبد سنگی باستانی','Ancient stone temple','رمزآلود و باوقار میان ویرانه‌های باستانی','Mysterious and noble among ancient ruins',0],
+['دو فریژین','C Phrygian',1,'C Db Eb F G Ab Bb C^','#6b1d1d','#ff8c42','#a86b3c','#7a4a28','🔥','🏜️🔥🌵','🕌','کاخ سنگی','Stone palace','تنش و رازآلودگی در بیابان شرقی','Tense and mysterious, in a desert by firelight',0],
+['دو لیدین','C Lydian',1,'C D E F# G A B C^','#7fe0ff','#ffffff','#bfe9ff','#8fd0f0','☁️','☁️🏝️✨','🏰','قلعه‌ی معلق','Floating castle','رؤیایی و شناور در جزیره‌های آسمانی','Dreamy and floating, among sky islands',0],
+['دو میکسولیدین','C Mixolydian',1,'C D E F G A Bb C^','#ff9f43','#54a0ff','#f1c27d','#d89b4a','🌅','🎺🎸🎉','🏟️','آمفی‌تئاتر موسیقی','Music amphitheater','شاد و آزاد در جشنواره‌ی ساحلی','Free and playful, at a seaside festival',0],
+['دو ائولین','C Aeolian',1,'C D Eb F G Ab Bb C^','#8d8f95','#d9a066','#7a4b2a','#5a3820','☁️','🍂🍁🌳','🏡','خانه‌ی چوبی','Wooden house','احساسی و عمیق در جنگل پاییزی','Deep and wistful, in an autumn forest',0],
+['دو لوکرین','C Locrian',1,'C Db Eb F Gb Ab Bb C^','#2a2a35','#6b3b5e','#4a4a52','#2f2f36','⛈️','🪨⚡🪨','⛺','پناهگاه سنگی','Stone shelter','ناپایدار و پرتعلیق در سرزمین طوفانی','Unstable and uneasy, in a stormy rocky land',1],
+['دو پنتاتونیک ماژور','C Major Pentatonic',2,'C D E G A C^','#8fe388','#d7f7c8','#7ed957','#4aa23d','☀️','🦜🌿🌸','🏡','کلبه‌ی رنگارنگ','Colorful cottage','ساده و دلنشین کنار رودخانه‌ی بهاری','Simple and sweet, by a spring river',0],
+['دو پنتاتونیک مینور','C Minor Pentatonic',2,'C Eb F G Bb C^','#ff9248','#ffd68a','#c98b4a','#8a5a2b','🌇','🌵🐎🤠','🏚️','سالن موسیقی غرب وحشی','Wild West music hall','ماجراجو و بلوزگونه در غرب وحشی','Adventurous and bluesy, in the Wild West',0],
+['دو بلوز مینور','C Minor Blues',2,'C Eb F Gb G Bb C^','#0f1c3a','#3d2a5e','#2a2f45','#171a2a','🌃','🌧️🎷💡','🏢','کلوب بلوز','Blues club','عمیق و احساسی در شب بارانی شیکاگو','Deep and soulful, on a rainy Chicago night',1],
+['دو بلوز ماژور','C Major Blues',2,'C D Eb E G A C^','#ffd84a','#4fe3d0','#f6a63b','#d9842b','☀️','🎷🎺🎈','🎪','سکوی اجرا','Music stage','سرزنده و بازیگوش در جشن خیابانی','Lively and playful, at a street party',0],
+['دو کروماتیک','C Chromatic',3,'C Db D Eb E F Gb G Ab A Bb B C^','#0a0a1f','#27285b','#1a1a3d','#0f0f28','✨','🌈🔷🔶','🌀','دروازه‌ی مرکزی نور','Central gate of light','دوازده دروازه‌ی نور؛ هر نیم‌پرده یک قدم','Twelve gates of light, one semitone at a time',1],
+['دو تمام‌پرده','C Whole Tone',3,'C D E F# G# A# C^','#b8d8ff','#e6ccff','#c8c8e8','#9a9ac8','🌙','🔷🔺💠','🔮','سکوی شناور','Floating platform','شناور و رؤیایی روی پله‌های هوا','Floating and dreamlike, on stairs in the air',0],
+['دو اکتاتونیک (تمام‌پرده-نیم‌پرده)','C Diminished (Whole-Half)',3,'C D Eb F Gb Ab A B C^','#150a2e','#0e6e7a','#2a1a4a','#150a2e','🟣','🔲🔷🔳','🧿','هسته‌ی هزارتو','Heart of the maze','تقارن و تعلیق در هزارتوی هندسی','Symmetry and suspense, in a geometric maze',1],
+['دو اکتاتونیک (نیم‌پرده-تمام‌پرده)','C Diminished (Half-Whole)',3,'C Db Eb E F# G A Bb C^','#0c2a4a','#c0392b','#4a4f57','#2c2f35','⚡','🔬⚙️🔴','⚛️','هسته‌ی انرژی','Energy core','پیچیده و پرتنش در آزمایشگاه آینده','Complex and tense, in a lab of the future',1],
+['دو آگوستمنتد','C Augmented',3,'C Eb E G Ab B C^','#3a1a5a','#ffb3e6','#c9a0e8','#8a5ab8','💎','💎🔮✨','💎','کریستال مرکزی','Central crystal','جادویی و کریستالی','Magical and crystalline',0],
+['دو هارمونیک ماژور','C Harmonic Major',4,'C D E F G Ab B C^','#2fd0c8','#ffffff','#d8c07a','#b89a4a','☀️','🌴⛲🌴','🕌','کاخ طلایی','Golden palace','شکوه شرقی در کاخی با باغ هندسی','Eastern splendor, in a palace with geometric gardens',0],
+['دو دوبل هارمونیک ماژور','C Double Harmonic Major',4,'C Db E F G Ab B C^','#1c2e7a','#e0a030','#9a5a2a','#6a3a1a','🌙','🕌🌙🏮','🕌','کاخ گنبددار','Domed palace','شرقی و پرکشش در شهر تاریخی','Eastern and dramatic, in a historic city',1],
+['دو فریژین دامینانت','C Phrygian Dominant',4,'C Db E F G Ab Bb C^','#ff8a3d','#7a1f1f','#8a4a2a','#4a2a1a','🌙','🏮🕯️🏮','🏯','دروازه‌ی قصر شرقی','Gate of an eastern palace','پرشور و دراماتیک در بازار شرقی','Fiery and dramatic, in an eastern bazaar',1],
+['دو مجار مینور','C Hungarian Minor',4,'C D Eb F# G Ab B C^','#10281f','#5a3a7a','#2a3a30','#18241e','🌕','🦇🌲🌫️','🏰','قلعه‌ی سنگی','Stone castle','تاریک و حماسی در قلعه‌ای گوتیک','Dark and epic, in a gothic mountain castle',1],
+['دو ناپلی مینور','C Neapolitan Minor',4,'C Db Eb F G Ab B C^','#0f1a44','#b8860b','#3a3a4a','#22222e','🌙','🏮⛲🕯️','🏛️','قصر تاریخی','Historic palace','دراماتیک و مرموز در شب مدیترانه','Dramatic and mysterious, on a Mediterranean night',1],
+['دو ناپلی ماژور','C Neapolitan Major',4,'C Db Eb F G A B C^','#f6e7c8','#7ec0ee','#e8dcc0','#c9bb98','☀️','⛲🏛️🕊️','🏛️','عمارت سفید','White mansion','کلاسیک و باشکوه در میدانی ایتالیایی','Classic and grand, in an Italian square',0],
+['دو پرشین','C Persian',4,'C Db E F Gb Ab B C^','#1e3f8a','#4fd1c5','#a98a4a','#7a5a2a','☀️','🏔️🏛️🦁','🏛️','دروازه‌ی کاخ باستانی','Gate of an ancient palace','حماسی و باستانی در ایران کهن','Epic and ancient, in old Persia',0]
+];
+const FLY_ST=FLY_RAW.map((r,i)=>({id:i+1,fa:r[0],en:r[1],fam:r[2],nt:flyParse(r[3]),sk:[r[4],r[5]],g:[r[6],r[7]],cel:r[8],deco:r[9],home:r[10],hfa:r[11],hen:r[12],mfa:r[13],men:r[14],night:r[15]}));
+const FLY_FAM=[['ماژور و مینور','Major & Minor'],['مُدهای کلیسایی','Church modes'],['پنتاتونیک و بلوز','Pentatonic & Blues'],['گام‌های متقارن و خاص','Symmetric & special'],['گام‌های شرقی','Eastern scales']];
+/* short teaching notes: same notes, different idea (Ionian = major, Aeolian = natural minor) */
+const FLY_X={2:['مینور طبیعی: می‌بمل، لا‌بمل و سی‌بمل نسبت به ماژور پایین‌ترند.','Natural minor: E♭, A♭ and B♭ are lowered compared with major.'],4:['اینجا فرم صعودیِ مینور ملودیک را می‌خوانی.','You sing the ascending form of melodic minor.'],5:['یونین همان نت‌های دو ماژور است؛ اینجا به‌عنوان «مُد» (گام با مرکزیت نت دو) معرفی می‌شود.','Ionian has the same notes as C major; here it is introduced as a "mode" (a scale centred on C).'],10:['ائولین همان نت‌های دو مینور طبیعی است؛ اینجا به‌عنوان «مُد» با فضایی متفاوت معرفی می‌شود.','Aeolian has the same notes as C natural minor; here it is introduced as a mode with a different mood.']};
+const FLY_FUN=[['Oops! Not that one!','Try once more!','My wings said no!','Find the right note!'],['اوه! این یکی نبود!','یه بار دیگه امتحان کن!','بال‌هام گفتن نه!','نت درست رو پیدا کن!']];
+const FLY_RX=['dz','r1','r3','r4','r5'];
 var fy=null,flyK=null;
 const flyF=()=>LANG=='fa'?1:0;
 function flyYin(b,sr){
@@ -1657,15 +1733,47 @@ function flyYin(b,sr){
 function flyStop(){if(!fy)return;cancelAnimationFrame(fy.raf);try{fy.stream&&fy.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{fy.src&&fy.src.disconnect()}catch(e){}fy=null}
 function flyPanel(h){const p=$('fyc');p.innerHTML=h;p.classList.remove('hide')}
 function flyPanelHide(){$('fyc').classList.add('hide')}
-function flyHud(){$('fyh').innerHTML='❤'.repeat(fy.lives)+(fy.lives<3?'<span style="opacity:.3">'+'❤'.repeat(3-fy.lives)+'</span>':'');$('fys').innerHTML='⭐ '+fy.score}
+function flyStars(){return fy.hint?1:(fy.mist?2:3)}
+function flyLab(i){return fy.nt[i][LANG=='fa'?'fa':'en']}
+function flyHud(){const n=flyStars();$('fyh').innerHTML='<span style="color:#ffb703;text-shadow:0 2px 0 #0003">'+'★'.repeat(n)+'</span><span style="opacity:.3">'+'★'.repeat(3-n)+'</span>';$('fys').textContent='🎵 '+fy.score}
+function flyTol(i){const nt=fy.nt,N=nt.length,b=70-30*i/Math.max(1,N-1),a=i>0?nt[i].semi-nt[i-1].semi:99,c=i<N-1?nt[i+1].semi-nt[i].semi:99;return Math.round(Math.min(b,Math.min(a,c)*45)*(fy.sens||1))}
+function flyProg(){try{return JSON.parse(localStorage.getItem('nfp')||'{}')||{}}catch(e){return {}}}
+const flyOpt=(()=>{const o={snd:1,sens:1};try{Object.assign(o,JSON.parse(localStorage.getItem('nfo')||'{}'))}catch(e){}return o})();
+function flyOptSave(){try{localStorage.setItem('nfo',JSON.stringify(flyOpt))}catch(e){}}
+function flySensIx(){const i=[1.3,1,.75].indexOf(flyOpt.sens);return i<0?1:i}
+function flyOptSnd(){flyOpt.snd=flyOpt.snd?0:1;flyOptSave();flySelect()}
+function flyOptSens(){flyOpt.sens=[1.3,1,.75][(flySensIx()+1)%3];flyOptSave();flySelect()}
+function flyUnlocked(i,p){return i==0||((p||flyProg())[FLY_ST[i-1].id]||0)>0}
+function flySelect(){
+  stop();st=null;show('fsel');
+  const p=flyProg(),fa=LANG=='fa';
+  $('fsti').textContent=pL('Note Flyer – Scale Worlds','نت پرنده – جهان گام‌ها');
+  $('fsop').innerHTML=`<button class="pill" onclick="flyOptSnd()">${flyOpt.snd?'🔊':'🔇'} ${pL('Fun sounds','صدای بامزه')}: ${flyOpt.snd?pL('On','روشن'):pL('Off','خاموش')}</button><button class="pill" onclick="flyOptSens()">🎚 ${pL('Sensitivity','حساسیت')}: ${[pL('Easy','آسان'),pL('Normal','معمولی'),pL('Strict','دقیق')][flySensIx()]}</button>`;
+  let h='',fam=-1;
+  FLY_ST.forEach((sc,i)=>{
+    if(sc.fam!=fam){if(fam>=0)h+='</div>';fam=sc.fam;h+=`<div class="fsf">${FLY_FAM[fam][fa?0:1]}</div><div class="fsg">`}
+    const ok=flyUnlocked(i,p),n=p[sc.id]||0;
+    h+=`<div class="fsc${ok?'':' lk'}" style="--a:${sc.sk[0]};--b:${sc.g[1]}"${ok?` onclick="flyEnter(${i})"`:''}><span class="n">${sc.id}</span><span class="e">${sc.home}</span><span class="t">${fa?sc.fa:sc.en}</span><span class="s">${ok?'★'.repeat(n)+'☆'.repeat(3-n):''}</span></div>`;
+  });
+  $('fsl').innerHTML=h+'</div>';$('fsl').scrollTop=0;
+}
+function flyTheme(sc){
+  const w=$('fyw');w.style.setProperty('--sk1',sc.sk[0]);w.style.setProperty('--sk2',sc.sk[1]);w.style.setProperty('--g1',sc.g[0]);w.style.setProperty('--g2',sc.g[1]);w.style.setProperty('--cl',sc.night?.28:.9);
+  $('fcel').textContent=sc.cel;
+  const em=Array.from(sc.deco),pos=[3,16,29,43,57,70,84];
+  $('fdec').innerHTML=pos.map((x,i)=>`<span style="left:${x}%">${em[i%em.length]}</span>`).join('');
+  $('fhome').textContent=sc.home;$('fhome').className='';
+}
 function flyCur(){const w=fy.walls&&fy.walls[fy.i];return w?w.n:-1}
-function flyDots(){const run=fy.ph=='run'||fy.ph=='count';$('fyl').innerHTML=FLY_SOL[flyF()].map((n,i)=>`<i class="${fy.res[i]=='ok'?'d':fy.res[i]=='miss'?'m':run&&i==flyCur()?'c':''}" style="--c:${flyCol(i)}">${n}</i>`).join('')}
-function flyStart(){
-  stop();st=null;let b=0;try{b=+localStorage.getItem('nf')||0}catch(e){}
-  fy={ph:'init',lives:3,score:0,i:0,res:[],walls:[],k:0,best:b,acc:[],hist:[],vc:[],cv:[],lt:0,lf:0,rms:0,sil:0,vy:0,y:0,tp:0,tol:70,tf:FLY_C0,stun:0,mu:0};
+function flyDots(){const run=fy.ph=='run'||fy.ph=='count',cur=run?flyCur():(fy.ph=='ready'&&fy.hl>=0?fy.hl:-1),e=$('fyl');e.classList.toggle('sm',fy.nt.length>9);e.innerHTML=fy.nt.map((n,i)=>`<i class="${fy.res[i]=='ok'?'d':fy.res[i]=='miss'?'m':i==cur?'c':''}" style="--c:${flyCol(i)}">${flyLab(i)}</i>`).join('')}
+function flyEnter(idx){
+  stop();st=null;const sc=FLY_ST[idx];
+  fy={ph:'init',idx,sc,nt:sc.nt,score:0,i:0,res:[],walls:[],k:0,acc:[],hist:[],vc:[],cv:[],lt:0,lf:0,rms:0,sil:0,vy:0,y:0,tp:0,tol:70,tf:FLY_C0,stun:0,mu:0,mist:0,hint:0,mo:.45,hl:-1,sens:flyOpt.sens};
   $('fyw').querySelectorAll('.fw').forEach(e=>e.remove());
-  show('fy');flyHud();flyDots();$('fyb').textContent='';
-  fy.L=flyLayout();fy.y=fy.L.yL;flyPlace(fy.L.xN,fy.y);$('fnote').className='';$('fnote').style.setProperty('--nc',PE_C[0]);
+  show('fy');$('fyw').classList.remove('bright');flyTheme(sc);flyHud();flyDots();$('fyb').textContent='';
+  const n=$('fnote');n.className='';n.style.cssText='';
+  fy.L=flyLayout();fy.y=fy.L.yL;flyPlace(fy.L.xN,fy.y);n.style.setProperty('--nc',PE_C[0]);
+  if(flyK!==null)return flyBegin();
   flyPanel(`<div class="fyi">🎤</div><h2>${pL('Note Flyer','نت پرنده')}</h2><p>${pL('Sing the whole scale and fly the note through the walls! Headphones work best.','کل گام رو بخون و نت رو از دیوارها رد کن! با هدفون بهتر کار می‌کنه.')}</p><button class="big" onclick="flyBegin()">🎤 ${pL('Start','شروع')}</button><p class="fys">${pL('The microphone is only used live to hear your pitch. Nothing is recorded.','میکروفون فقط لحظه‌ای برای تشخیص صدات استفاده می‌شه. چیزی ضبط نمی‌شه.')}</p>`);
 }
 async function flyBegin(mock){
@@ -1700,27 +1808,43 @@ function flyCalStart(){
 }
 function flySetK(k){if(!fy)return;fy.k=k;flyK=k;flyPanel(`<div class="fyi">✅</div><h2>${pL('Got it!','فهمیدم!')}</h2>`);fy.ph='wait';peStop();peAt(flyReady,800)}
 function flyReady(){
-  if(!fy)return;fy.ph='ready';fy.i=0;fy.res=[];flyDots();
-  flyPanel(`<div class="fyi">🎵</div><h2>${pL('Ready?','آماده‌ای؟')}</h2><p>${pL('Sing the whole scale: Do Re Mi Fa Sol La Si Do↑. A wall comes for every note — higher notes have higher holes.','کل گام رو بخون: دو ر می فا سل لا سی دو↑. برای هر نت یه دیوار میاد و نت‌های زیرتر سوراخشون بالاتره.')}</p><button class="pill" onclick="flyHear()">🔊 ${pL('Hear the scale','گام رو بشنو')}</button><button class="big" onclick="flyGo()">▶ ${pL('Start','شروع')}</button><button class="pill" onclick="flyRecal()">🎤 ${pL('Recalibrate','کالیبره‌ی دوباره')}</button>`);
+  if(!fy)return;fy.ph='ready';fy.i=0;fy.res=[];fy.hl=-1;flyDots();
+  const sc=fy.sc,x=FLY_X[sc.id],fa=LANG=='fa';
+  flyPanel(`<div class="fys">${sc.id} / ${FLY_ST.length}</div><h2>${sc.fa}</h2><p style="direction:ltr;opacity:.85;margin-top:-6px">${sc.en}</p><p class="fymd">${fa?sc.mfa:sc.men}${x?'<br>'+(fa?x[0]:x[1]):''}</p><div id="fysc">${fy.nt.map((n,i)=>`<span class="fcp" id="fcp${i}">${flyLab(i)}</span>`).join('')}</div><p id="fyim">${pL('Base note: Do (C). Listen to the scale.','نت پایه: دو (C)\u200F — به گام گوش بده')}</p><div><button class="pill" onclick="flyIntro(false)">🔊 ${pL('Listen again','دوباره گوش کن')}</button> <button class="pill" onclick="flyRecal()">🎤 ${pL('Recalibrate','کالیبره‌ی دوباره')}</button></div><button class="big" onclick="flyGo()">▶ ${pL('Start','شروع')}</button>`);
+  flyIntro(true);
 }
-function flyHear(){if(!fy)return;peStop();for(let i=0;i<FLY_N;i++)pn(60+12*fy.k+FLY_SEMI[i],i*.5,1)}
+/* the scale is played once, rising from Do; the mic is not read while ph=='ready' (so the demo is never heard as the player) */
+function flyIntro(auto){
+  if(!fy||fy.ph!='ready')return;peStop();
+  const N=fy.nt.length,T0=700,D=560,chips=on=>document.querySelectorAll('.fcp').forEach((e,j)=>e.classList.toggle('on',j==on));
+  chips(-1);fy.hl=-1;flyDots();
+  fy.nt.forEach((n,i)=>peAt(()=>{if(!fy||fy.ph!='ready')return;pn(60+12*fy.k+n.semi,0,1);fy.hl=i;flyDots();chips(i)},T0+i*D));
+  peAt(()=>{if(!fy||fy.ph!='ready')return;fy.hl=-1;flyDots();chips(-1)},T0+N*D+300);
+  peAt(()=>{const e=$('fyim');if(e&&fy&&fy.ph=='ready')e.textContent=pL('Now it is your turn: sing the scale from Do.','حالا نوبت توست؛ گام را از دو بخوان.')},T0+N*D+900);
+  if(auto)peAt(()=>{if(fy&&fy.ph=='ready')flyGo()},T0+N*D+2600);
+}
+function flyHint(){
+  if(!fy||fy.ph!='run'||fy.fin||fy.home)return;
+  const w=fy.walls[Math.min(fy.i,fy.walls.length-1)];fy.hint=1;fy.hm=performance.now()+1300;
+  pn(60+12*fy.k+fy.nt[w.n].semi,0,1);flyHud();fy.mu=performance.now()+1500;$('fyb').textContent=pL('Hint: ','راهنما: ')+flyLab(w.n)+' 🔊';
+}
 function flyRecal(){flyK=null;if(fy){peStop();flyCalStart()}}
 function flyGo(){if(!fy)return;peStop();flyPanelHide();flyRun()}
-function flyLayout(){const w=$('fyw'),W=w.clientWidth,H=w.clientHeight,k=Math.max(.7,Math.min(1.5,H/420)),wt=Math.round(H*.15),gnd=Math.round(H*.9);return {W,H,k,ww:56,xN:Math.round(W*.2),wt,gnd,yH:wt+Math.round(32*k+34),yL:gnd-Math.round(56*k+30),v:W*.2}}
+function flyLayout(){const w=$('fyw'),W=w.clientWidth,H=w.clientHeight,k=Math.max(.7,Math.min(1.5,H/420)),wt=Math.round(H*.15),gnd=Math.round(H*.9);return {W,H,k,ww:56,xN:Math.round(W*.2),wt,gnd,yH:wt+Math.round(32*k+34),yL:gnd-Math.round(56*k+30),v:W*.2,hw:78}}
 function flyPlace(x,y){const n=$('fnote');n.style.left=(x-28)+'px';n.style.top=(y-28)+'px'}
-function flyHoleY(i){const L=fy.L;return L.yL-(FLY_SEMI[i]*100/1200)*(L.yL-L.yH)}
+function flyHoleY(i){const L=fy.L;return L.yL-(fy.nt[i].semi/12)*(L.yL-L.yH)}
 function flyRel(c){const L=fy.L,a=Math.abs(c),p=a<=100?a*.8*L.k:80*L.k+(a-100)*.12*L.k;return c<0?-p:p}
 function flyRun(){
-  const L=flyLayout();fy.L=L;fy.ph='count';fy.i=0;fy.score=0;fy.lives=3;fy.acc=[];fy.res=[];fy.vy=0;fy.sil=0;fy.stun=0;fy.fin=false;fy.y=flyHoleY(0);fy.vc=[];fy.hist=[];fy.t0=0;fy.walls=[];
-  $('fyw').querySelectorAll('.fw').forEach(e=>e.remove());
-  const w=$('fyw'),g=$('fgrd');
-  for(let i=0;i<FLY_N;i++){
-    const hh=Math.round(FLY_TOL[i]*.8*L.k)+34,cy=Math.round(flyHoleY(i)),d=document.createElement('div');
+  const L=flyLayout();fy.L=L;fy.ph='count';fy.i=0;fy.score=0;fy.mist=0;fy.hint=0;fy.acc=[];fy.res=[];fy.vy=0;fy.sil=0;fy.stun=0;fy.fin=false;fy.home=0;fy.vc=[];fy.hist=[];fy.t0=0;fy.walls=[];fy.hl=-1;fy.hm=0;
+  const w=$('fyw'),g=$('fgrd'),n=$('fnote');w.querySelectorAll('.fw').forEach(e=>e.remove());w.classList.remove('bright');$('fhome').className='';
+  n.className='';n.style.cssText='';fy.y=flyHoleY(0);flyPlace(L.xN,fy.y);
+  for(let i=0;i<fy.nt.length;i++){
+    const hh=Math.round(flyTol(i)*.8*L.k)+34,cy=Math.round(flyHoleY(i)),d=document.createElement('div');
     d.className='fw';d.style.setProperty('--wc',flyCol(i));d.style.transform='translateX('+(L.W+80)+'px)';
-    d.innerHTML=`<i class="fwp" style="top:${L.wt}px;height:${Math.max(6,cy-hh-L.wt)}px"></i><i class="fwp" style="top:${cy+hh}px;height:${Math.max(6,L.gnd-(cy+hh))}px"></i><b class="fwl" style="top:${L.wt+5}px">${FLY_SOL[flyF()][i]}</b>`;
+    d.innerHTML=`<i class="fwp" style="top:${L.wt}px;height:${Math.max(6,cy-hh-L.wt)}px"></i><i class="fwp" style="top:${cy+hh}px;height:${Math.max(6,L.gnd-(cy+hh))}px"></i><b class="fwl" style="top:${L.wt+5}px">${flyLab(i)}</b>`;
     w.insertBefore(d,g);fy.walls.push({el:d,T:FLY_LEAD+i*FLY_P,n:i});
   }
-  $('fnote').className='';$('fnote').style.setProperty('--nc',flyCol(0));
+  n.style.setProperty('--nc',flyCol(0));
   flyHud();flyDots();
   ['3','2','1'].forEach((t,j)=>peAt(()=>{if(fy&&fy.ph=='count')$('fyb').textContent=t},j*800));
   peAt(()=>{if(fy&&fy.ph=='count'){fy.ph='run';fy.t0=performance.now();fy.sil=0;fy.vc=[];fy.hist=[];flyDots();$('fyb').textContent=pL('Sing! 🎤','بخون! 🎤')}},2400);
@@ -1739,14 +1863,22 @@ function flyRead(now){
   fy.lf=v.length>=2?v[v.length>>1]:0;
   return fy.lf;
 }
+function flyMouth(f,dt){
+  /* the mouth opens wider the higher the sung note is (0..14 semitones above Do) - funnier on the high notes */
+  let t=.45;
+  if(fy.stun>0)t=2.3;
+  else if((fy.ph=='cal'||fy.ph=='run'||fy.ph=='count')&&f>0){const sm=Math.max(0,Math.min(14,12*Math.log2(f/(FLY_C0*Math.pow(2,fy.k||0)))));t=Math.min(2.5,.75+sm*.13+Math.min(.4,(fy.rms||0)*6))}
+  fy.mo+=(t-fy.mo)*Math.min(1,dt*14);$('fnote').style.setProperty('--mo',fy.mo.toFixed(2));
+}
 function flyLoop(now){
   if(!fy)return;
   fy.raf=requestAnimationFrame(flyLoop);
   const dt=fy.tp?Math.min(.05,(now-fy.tp)/1000):.016;fy.tp=now;
-  const f=flyRead(now);
+  let f=flyRead(now);if(fy.hm&&now<fy.hm)f=0;
   fy.f=f;
   if(fy.ph=='cal')flyCal(f,now,dt);
   else if(fy.ph=='run'||fy.ph=='count')flyStep(f,now,dt);
+  if(fy)flyMouth(f,dt);
   if(fy)flyMeter(f,now);
 }
 function flyCal(f,now,dt){
@@ -1759,14 +1891,22 @@ function flyCal(f,now,dt){
     if(spread<=160){flySetK(Math.max(-1,Math.min(1,Math.round(Math.log2(med/FLY_C0))))+0)}else fy.cv=fy.cv.slice(-10);
   }
 }
+function flyClearRx(){const n=$('fnote');FLY_RX.forEach(c=>n.classList.remove(c))}
+function flyReact(){
+  const n=$('fnote');flyClearRx();const c=FLY_RX[Math.floor(Math.random()*FLY_RX.length)];n.classList.add(c);fy.rx=c;
+  if(flyOpt.snd){peChirp(0);flyBoing()}
+}
+function flyBoing(){try{const c=acx(),t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(140,t+.18);o.frequency.exponentialRampToValueAtTime(330,t+.38);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.45)}catch(e){}}
 function flyStep(f,now,dt){
-  const L=fy.L,run=fy.ph=='run',el=run?(now-fy.t0)/1000:0,a=fy.walls[Math.min(fy.i,fy.walls.length-1)].n;
-  fy.tf=FLY_C0*Math.pow(2,fy.k+FLY_SEMI[a]/12);fy.tol=FLY_TOL[a];
+  if(fy.home)return;
+  const L=fy.L,run=fy.ph=='run',el=run?(now-fy.t0)/1000*(window.FLY_TS||1):0,N=fy.walls.length,a=fy.walls[Math.min(fy.i,N-1)].n;
+  fy.tf=FLY_C0*Math.pow(2,fy.k+fy.nt[a].semi/12);fy.tol=flyTol(a);
   for(const w of fy.walls)w.el.style.transform='translateX('+(L.xN+26+L.v*(w.T-el))+'px)';
+  $('fhome').style.transform='translateX('+Math.max(L.W-L.hw,L.xN+26+L.v*(fy.walls[N-1].T+4.2-el))+'px)';
   let c=null;
   if(f){c=1200*Math.log2(f/fy.tf);fy.sil=0;fy.vc.push([now,c]);while(fy.vc.length&&now-fy.vc[0][0]>400)fy.vc.shift()}else fy.sil+=dt;
   fy.c=c;
-  if(fy.stun>0){fy.stun-=dt;fy.vy+=1100*L.k*dt;fy.y=Math.min(L.gnd-30,fy.y+fy.vy*dt);if(fy.stun<=0)$('fnote').classList.remove('dz')}
+  if(fy.stun>0){fy.stun-=dt;fy.vy+=1100*L.k*dt;fy.y=Math.min(L.gnd-30,fy.y+fy.vy*dt);if(fy.stun<=0)flyClearRx()}
   else{
     const oct=c!=null&&Math.abs(c-1200)<=fy.tol*1.4;
     if(c!=null){fy.vy=0;const ty=oct?Math.max(L.wt-30,46):Math.max(L.wt+20,Math.min(L.gnd-30,flyHoleY(a)-flyRel(c)));fy.y+=(ty-fy.y)*Math.min(1,dt*10)}
@@ -1775,32 +1915,28 @@ function flyStep(f,now,dt){
   if(fy.lock){if(run&&el<fy.lock.until){const cl=Math.max(fy.lock.lo,Math.min(fy.lock.hi,fy.y));fy.y+=(cl-fy.y)*Math.min(1,dt*20)}else fy.lock=null}
   flyPlace(L.xN,fy.y);$('fnote').classList.toggle('vc',c!=null&&fy.stun<=0);$('fnote').style.setProperty('--nc',flyCol(a));
   if(!run||fy.fin)return;
-  if(fy.i<fy.walls.length&&el>=fy.walls[fy.i].T){flyWall(fy.i,now);fy.i++;flyDots()}
-  if(fy.i>=fy.walls.length&&!fy.fin&&el>=fy.walls[fy.walls.length-1].T+1.4){fy.fin=true;flyEnd(true)}
+  if(fy.i<N&&el>=fy.walls[fy.i].T){flyWall(fy.i,now);fy.i++;flyDots()}
+  if(fy.i>=fy.walls.length&&!fy.fin&&el>=fy.walls[fy.walls.length-1].T+1.5){fy.fin=true;flyHome()}
 }
 function flyWall(idx,now){
   const w=fy.walls[idx],i=w.n,r=fy.vc.filter(v=>now-v[0]<=300).map(v=>v[1]),arr=(r.length?r:fy.vc.map(v=>v[1])).sort((p,q)=>p-q),L=fy.L;
   let kind,m=null;
   if(!arr.length)kind='land';else{m=arr[arr.length>>1];kind=Math.abs(m-1200)<=fy.tol*1.4?'over':Math.abs(m)<=fy.tol?'pass':m>0?'high':'low'}
-  const n=$('fnote');let msg;
+  let msg;
   if(kind=='pass'||kind=='over'){
     const dev=Math.abs(kind=='over'?m-1200:m),pts=100+Math.max(0,Math.round(50-dev))+(kind=='over'?50:0);
     fy.score+=pts;fy.acc.push(Math.min(100,dev));fy.res[i]='ok';w.el.classList.add('wpass');
-    {const band=FLY_TOL[i]*.8*L.k*.45,cy=flyHoleY(i);fy.lock={until:w.T+(L.ww+56+6)/L.v,lo:kind=='over'?0:cy-band,hi:kind=='over'?Math.max(L.wt-30,46):cy+band}}
+    {const band=flyTol(i)*.8*L.k*.45,cy=flyHoleY(i);fy.lock={until:w.T+(L.ww+56+6)/L.v,lo:kind=='over'?0:cy-band,hi:kind=='over'?Math.max(L.wt-30,46):cy+band}}
     msg=(kind=='over'?pL('Over the wall! Octave!','از بالای دیوار! اکتاو!'):pL('Through the hole!','از سوراخ رد شد!'))+' +'+pts;
     flyFx('⭐ +'+pts);peChirp(1);
   }else{
-    fy.res[i]='miss';fy.lives--;w.el.classList.add('brk');fy.stun=.8;fy.vy=-260*L.k;n.classList.add('dz');peChirp(0);
-    msg=kind=='high'?pL('Too high! It bumped the wall.','زیر بود! به دیوار خورد.'):kind=='low'?pL('Too low! It hit the wall.','بم بود! به دیوار خورد.'):pL('Silence… the note fell!','ساکت موندی… نت افتاد!');
-    if(fy.lives<=0){fy.fin=true;peAt(()=>flyEnd(false),1300)}
-    else{
-      /* v42: a missed note is NOT skipped - the same wall comes again; later walls shift back by one slot */
-      const c=w.el.cloneNode(true);c.classList.remove('brk','wpass');c.style.transform='translateX('+(L.W+80)+'px)';
-      w.el.parentNode.insertBefore(c,$('fgrd'));
-      for(let j=idx+1;j<fy.walls.length;j++)fy.walls[j].T+=FLY_P;
-      fy.walls.splice(idx+1,0,{el:c,T:w.T+FLY_P,n:i});
-      msg+=' '+pL('Same note again!','دوباره همین نت!');
-    }
+    /* wrong note: the gate stays closed, the bird reacts funnily (random), the SAME note comes again */
+    fy.res[i]='miss';fy.mist++;w.el.classList.add('brk');fy.stun=1.2;fy.vy=-260*L.k;flyReact();
+    const fun=FLY_FUN[flyF()];msg=fun[Math.floor(Math.random()*fun.length)]+' · '+pL('Find: ','پیدا کن: ')+flyLab(i);
+    const c=w.el.cloneNode(true);c.classList.remove('brk','wpass');c.style.transform='translateX('+(L.W+80)+'px)';
+    w.el.parentNode.insertBefore(c,$('fgrd'));
+    for(let j=idx+1;j<fy.walls.length;j++)fy.walls[j].T+=FLY_P;
+    fy.walls.splice(idx+1,0,{el:c,T:w.T+FLY_P,n:i});
   }
   fy.mu=now+1300;$('fyb').textContent=msg;flyHud();
 }
@@ -1817,14 +1953,24 @@ function flyMeter(f,now){
   $('fyb').textContent=oct?pL('Octave! 🎉','اکتاو! 🎉'):Math.abs(c)<=fy.tol?pL('Perfect! ✓','عالی! ✓'):c>0?pL('A bit lower ▼','کمی بم‌تر ▼'):pL('A bit higher ▲','کمی زیرتر ▲');
 }
 function flyFx(t){const w=$('fyw'),f=document.createElement('div');f.className='dfx';f.textContent=t;w.appendChild(f);peAt(()=>f.remove(),1000)}
-function flyEnd(win){
-  if(!fy)return;
-  const sc=fy.score,okn=fy.res.filter(x=>x=='ok').length,a=fy.acc.length?Math.round(100-fy.acc.reduce((p,q)=>p+q,0)/fy.acc.length):0;
-  let bs=fy.best;try{bs=Math.max(+localStorage.getItem('nf')||0,sc);localStorage.setItem('nf',bs)}catch(e){bs=Math.max(bs,sc)}
-  flyStop();peStop();show('over');
-  $('over').innerHTML=`<p>${win?pL('You sang the whole scale!','کل گام رو خوندی!'):'Game over!'}</p><b>${sc}</b><p>Your score</p><p>🧱 ${pL('Walls passed','دیوارهای رد شده')}: ${okn}/${FLY_N}</p><p>🎯 ${pL('Accuracy','دقت')}: ${a}%</p><p>🏆 Best: ${bs}</p><button class="big" onclick="start(...lastGame)">Play again</button><button class="big alt" onclick="show('menu')">Exit</button>`;
+/* all gates passed: the bird flies into the scale home, the world brightens, then the result screen */
+function flyHome(){
+  const L=fy.L,n=$('fnote'),h=$('fhome');fy.home=1;fy.ph='home';
+  $('fyb').textContent=pL('Almost home!','نزدیکه، رسیدیم!');
+  fy.walls.forEach(w=>{w.el.style.transition='opacity .4s';w.el.style.opacity=0});
+  n.classList.add('tr');flyPlace(L.W-L.hw/2,L.gnd-42);
+  peAt(()=>{if(!fy)return;h.classList.add('glow');n.style.transition='transform .5s ease-in,opacity .5s';n.style.transform='scale(.15)';n.style.opacity=0;$('fyw').classList.add('bright');peChirp(1);flyFx('🎉 ⭐ ✨');peAt(()=>flyFx('✨ 🎶 ✨'),350)},900);
+  peAt(()=>flyWin(),2600);
 }
-
+function flyWin(){
+  if(!fy)return;
+  const sc=fy.sc,idx=fy.idx,stars=flyStars(),score=fy.score,a=fy.acc.length?Math.round(100-fy.acc.reduce((p,q)=>p+q,0)/fy.acc.length):0,fa=LANG=='fa';
+  const p=flyProg();p[sc.id]=Math.max(p[sc.id]||0,stars);try{localStorage.setItem('nfp',JSON.stringify(p))}catch(e){}
+  let bs=0;try{bs=Math.max(+localStorage.getItem('nf')||0,score);localStorage.setItem('nf',bs)}catch(e){bs=score}
+  const seq=fy.nt.map((n,i)=>flyLab(i)).join(' – '),next=idx<FLY_ST.length-1;
+  flyStop();peStop();show('over');
+  $('over').innerHTML=`<p>🏠 ${pL('Scale played successfully!','گام با موفقیت اجرا شد!')}</p><p style="direction:ltr">${fa?sc.fa:sc.en} · ${fa?sc.hfa:sc.hen}</p><p style="direction:ltr;font-size:.95rem">${seq}</p><b>${score}</b><p>Your score</p><p style="font-size:1.6rem;color:#ffb703">${'★'.repeat(stars)}<span style="opacity:.3">${'★'.repeat(3-stars)}</span></p><p>🎯 ${pL('Accuracy','دقت')}: ${a}% · 🏆 Best: ${bs}</p>${next?`<button class="big" onclick="flyEnter(${idx+1})">${pL('Next stage','مرحله‌ی بعد')} ▶</button>`:''}<button class="big" onclick="flyEnter(${idx})">${pL('Play again','دوباره')}</button><button class="big alt" onclick="flySelect()">${pL('Stages','مرحله‌ها')}</button>`;
+}
 /* ===== interstitial ad after a finished game ===== */
 (function(){
   const C=Object.assign({enabled:true,seconds:10,everyN:1,image:'ad.jpg',link:''},window.AD_CONFIG||{});
